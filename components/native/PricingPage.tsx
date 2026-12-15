@@ -29,7 +29,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
-        <section id="plans" className="acr-row acr-row--alt">
+        <section id="plans" className="acr-row acr-row--single acr-row--alt">
           <div className="acr-shell">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
@@ -68,7 +68,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
-        <section id="comparison" className="acr-row">
+        <section id="comparison" className="acr-row acr-row--single">
           <div className="acr-shell">
             <h2 className="acr-h2">{comparison?.title}</h2>
             <p className="acr-smallprint">{inline(comparison?.body ?? "", "cmp")}</p>

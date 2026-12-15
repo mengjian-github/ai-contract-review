@@ -2,7 +2,7 @@
   "title": "Pricing – AI Contract Review",
   "description": "A free offline contract reader for everyone, plus an optional AI deep review from $1 for your first month. Monthly, yearly, or one review at a time.",
   "h1": "Pricing",
-  "heroText": "For people who sign English contracts themselves and want them explained, not just scanned. Reading stays free; paying buys AI deep reviews only.",
+  "heroText": "For people who sign English contracts themselves and want them explained, not just scanned. Reading stays free; paying buys AI deep reviews only. Last updated 15 December 2026.",
   "ctas": [
     {
       "label": "Start free",
@@ -34,7 +34,7 @@
           "badge": "Coming soon",
           "price": "$120/year",
           "period": "billed yearly — a $10/month equivalent, 17% saved",
-          "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month. One payment of $120 covers the year."
+          "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month, billed as a single payment."
         },
         {
           "title": "Single Review",

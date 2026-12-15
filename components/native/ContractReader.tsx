@@ -288,26 +288,6 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 }}
               />
             </label>
-            <label className="reader-drop ss-drop" data-tool-input="revised-files">
-              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M8 4h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
-                <path d="M8 12h8M8 16h5" />
-              </svg>
-              <span className="reader-drop-text">
-                {state.fileB ? `${strings.selectedSecondFile}: ${state.fileB.name}` : strings.dropTwoFiles}
-              </span>
-              <span className="ss-secondary reader-choose">{state.fileB ? strings.changeFile : strings.chooseSecondFile}</span>
-              <input
-                type="file"
-                className="reader-file-input"
-                accept=".pdf,.docx,.txt,.md,application/pdf"
-                onChange={(event) => {
-                  const file = event.target.files?.[0] ?? null;
-                  patch({ fileB: file });
-                  event.target.value = "";
-                }}
-              />
-            </label>
           </div>
 
           <div className="reader-pastes" hidden={state.mode !== "paste"}>
@@ -345,11 +325,16 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
           >
             {working ? strings.working : hasInput ? (compare ? strings.runCompare : strings.runReview) : strings.addContract}
           </button>
-          <button type="button" className="reader-toggle" onClick={toggleCompare} aria-pressed={state.compare}>
-            <span className="reader-check" aria-hidden="true">{state.compare ? "✓" : ""}</span>
-            {strings.compareToggle}
-          </button>
-          <button type="button" className="reader-toggle" onClick={loadSample}>{strings.sample}</button>
+          <details className="reader-advanced">
+            <summary>{strings.moreOptions}</summary>
+            <div className="reader-advanced-actions">
+              <button type="button" className="reader-toggle" onClick={toggleCompare} aria-pressed={state.compare}>
+                <span className="reader-check" aria-hidden="true">{state.compare ? "✓" : ""}</span>
+                {strings.compareToggle}
+              </button>
+              <button type="button" className="reader-toggle" onClick={loadSample}>{strings.sample}</button>
+            </div>
+          </details>
         </div>
         {state.compare ? <p className="reader-hint">{strings.compareHint}</p> : null}
 

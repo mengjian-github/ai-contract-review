@@ -80,6 +80,7 @@
 
 /* Rows / columns */
 .acr-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); padding-block: 48px; align-items: start; }
+.acr-row--single { grid-template-columns: minmax(0, 1fr); }
 .acr-row--steps { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .acr-col { min-width: 0; }
 .acr-row > .acr-col > .acr-prose > p { margin: 0; }
@@ -250,7 +251,7 @@
 .acr-row--accent .acr-btn:hover { background: #fbe9f1; border-color: #fbe9f1; }
 
 /* Pricing plans */
-.acr-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.acr-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
 .acr-plan { background: var(--surface, #fff); border-radius: 14px; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px; }
 .acr-plan--featured { border: 2px solid var(--accent); }
 .acr-plan:not(.acr-plan--featured) { border: 1.5px solid var(--line, #d9d3d7); }

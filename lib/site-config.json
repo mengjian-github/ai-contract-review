@@ -1121,6 +1121,10 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-2CC08KRNB6"
+    "ga4": "G-2CC08KRNB6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aicontractreview.net"
+    }
   }
 }
