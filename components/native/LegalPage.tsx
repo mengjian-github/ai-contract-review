@@ -25,7 +25,7 @@ export default function LegalPage({
 
         <div className="acr-shell acr-inner acr-legal">
           {content.sections.map((s, i) => (
-            <section className="acr-legal__section" key={s.id}>
+            <section className="acr-legal__section" key={s.id} id={s.id}>
               <h2 className="acr-h2">{s.title}</h2>
               {s.body
                 ? s.body.split("\n\n").map((para, j) => (

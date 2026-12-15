@@ -29,7 +29,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
-        <section className="acr-row acr-row--alt">
+        <section id="plans" className="acr-row acr-row--alt">
           <div className="acr-shell">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
@@ -49,7 +49,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     ) : null}
                     <p className="acr-plan__body">{inline(item.body, `plan-${item.title}`)}</p>
                     {comingSoon ? (
-                      <p className="acr-plan__soon">Coming soon — reviews run free until paid plans launch.</p>
+                      <p className="acr-plan__soon">
+                        {recommended
+                          ? "Coming soon — reviews run free until paid plans launch."
+                          : item.title === "Plus, yearly"
+                            ? "One payment covers the year — there is no monthly bill to manage or cancel."
+                            : "No subscription behind it — nothing renews, so there is nothing to cancel."}
+                      </p>
                     ) : (
                       <a className="acr-btn" href="/">
                         Start free
@@ -62,7 +68,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
-        <section className="acr-row">
+        <section id="comparison" className="acr-row">
           <div className="acr-shell">
             <h2 className="acr-h2">{comparison?.title}</h2>
             <p className="acr-smallprint">{inline(comparison?.body ?? "", "cmp")}</p>
@@ -99,14 +105,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   </table>
                 </div>
                 <p className="acr-smallprint">
-                  Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+                  Prices and limits are this site's own plan terms.
                 </p>
               </>
             ) : null}
           </div>
         </section>
 
-        <section className="acr-row acr-row--alt">
+        <section id="faq" className="acr-row acr-row--alt">
           <div className="acr-shell acr-inner">
             <h2 className="acr-h2">{section(content, "faq")?.title}</h2>
             <p className="acr-smallprint">{inline(section(content, "faq")?.body ?? "", "faq")}</p>

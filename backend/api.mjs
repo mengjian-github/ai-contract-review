@@ -38,9 +38,18 @@ async function handleContact(request, env) {
   if (!message || message.length > 5000) return json(400, { ok: false, error: "bad_message", detail: "Write a message of up to 5000 characters." });
   if (!env.DB) return json(503, { ok: false, error: "storage_not_connected", detail: "The message could not be stored. Please try again later." });
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM contact_messages WHERE created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-10 minutes')").first();
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > strftime('%Y-%m-%dT%H:%M:%SZ','now','-10 minutes')").first();
   if ((recent?.n ?? 0) >= 20) return tooMany();
-  await env.DB.prepare("INSERT INTO contact_messages (email, message) VALUES (?1, ?2)").bind(email, message).run();
+  let path = "/contact/";
+  try {
+    const ref = new URL(request.headers.get("referer") ?? "");
+    if (ref.origin === new URL(request.url).origin && ref.pathname.startsWith("/")) path = ref.pathname;
+  } catch { /* no usable referer: keep /contact/ */ }
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const payload = JSON.stringify({ email, message });
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?1, ?2, ?3)")
+    .bind(id, path, payload).run();
   return json(200, { ok: true, message: "Message received. We usually reply within two business days." });
 }
 
