@@ -1,0 +1,66 @@
+{
+  "title": "Contact AI Contract Review",
+  "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question — through the form on this page.",
+  "h1": "Contact",
+  "heroText": "The form on this page goes straight to the site's owner, who reads and answers every message in the order received.",
+  "ctas": [
+    {
+      "label": "Back to the reader",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Whatever brought you here is easier to act on with a few details attached.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the contract text (or the part of it) and what you expected the tool to find. A clause the reader missed is exactly the kind of report that gets the rules fixed."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and where you got stuck. Plain descriptions beat feature names."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the plan you bought from the [pricing page](/pricing/) and roughly when you paid, so the payment record can be found."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want done and use the same email you bought the plan with, if you have one."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "Two things the owner has to decline, so you are not waiting on an answer that will not come.",
+      "items": [
+        {
+          "title": "Legal advice",
+          "body": "The owner is not a lawyer and does not read contracts for visitors. The tool explains what a document says; judgment on whether to sign stays with you and, when you need one, a professional."
+        },
+        {
+          "title": "A hand-reviewed contract",
+          "body": "Reviews are done by the tool, not by a person. There is no service where the owner checks your document by hand, at any price."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Contract Review",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Contract Review"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Contract Review"
+    }
+  }
+}

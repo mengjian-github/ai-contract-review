@@ -1,0 +1,86 @@
+{
+  "title": "AI Contract Review | Refund and Cancellation Policy",
+  "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "This policy covers Plus subscriptions and Single Review purchases. The free browser reader involves no charge. Last updated 15 December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "purchases-and-renewals",
+      "title": "Purchases and renewals",
+      "body": "Both Plus options include 10 ai_deep_reviews a month. New purchases are made on [Pricing](/pricing/); the figures below explain the charge each option creates.",
+      "items": [
+        {
+          "title": "Plus monthly",
+          "body": "$1 for your first month (first month for new customers, then $12/mo). It renews monthly until cancelled."
+        },
+        {
+          "title": "Plus yearly",
+          "body": "$120 a year. It renews yearly until cancelled."
+        },
+        {
+          "title": "Single Review",
+          "body": "$19 once for 1 ai_deep_review. The paid review never expires, and there is no renewal."
+        }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "How cancellation works",
+      "body": "Cancel Plus in your account before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
+    },
+    {
+      "id": "failed-delivery",
+      "title": "If a paid review is not delivered",
+      "body": "If the site cannot deliver a paid AI deep review after taking payment, the owner will deliver the owed review or refund the affected charge. Use the [contact form](/contact/) with the plan, purchase date, transaction reference and a description of the failure; do not attach the contract to the first message."
+    },
+    {
+      "id": "other-refund-requests",
+      "title": "Other refund requests",
+      "body": "A cancellation does not automatically reverse a charge already made. Except where applicable law gives you a refund right, change-of-mind requests and unused review allowances are not refundable, and no partial-period refund is promised.",
+      "items": [
+        {
+          "title": "Duplicate or incorrect charges",
+          "body": "Report the issue promptly with the transaction references and the amount you expected. A verified duplicate charge will be returned to the original payment method."
+        },
+        {
+          "title": "Refund processing",
+          "body": "An approved refund is sent through the original payment method. The payment provider’s processing time can vary."
+        },
+        {
+          "title": "Consumer rights",
+          "body": "Nothing here limits a statutory right that cannot be excluded. Include the purchase details needed to assess any mandatory cooling-off or other remedy."
+        }
+      ]
+    },
+    {
+      "id": "refund-privacy",
+      "title": "Purchase records",
+      "body": "The [privacy policy](/privacy/) explains how transaction and support records are used and retained. Only provide contract content if support later confirms it is necessary to investigate the failed delivery."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/refund/#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/refund/"
+        },
+        "headline": "Refund and Cancellation Policy",
+        "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
+        "dateModified": "2026-12-15",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        }
+      }
+    ]
+  }
+}

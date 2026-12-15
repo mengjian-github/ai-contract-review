@@ -1,0 +1,68 @@
+{
+  "title": "AI Contract Review | Cookie Policy",
+  "description": "How AI Contract Review uses essential browser storage for sign-in and checkout while keeping the free editor free of tracking cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "AI Contract Review uses limited browser storage for essential site functions. The free editor does not use analytics, advertising or session-replay cookies. Last updated 15 December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-reading",
+      "title": "Free reading without tracking",
+      "body": "Free contract parsing and comparison run in the browser after page load. File contents, extracted findings and the local report are not sent to an analytics or advertising service, and no account cookie is needed for the free reader."
+    },
+    {
+      "id": "essential-storage",
+      "title": "Essential storage",
+      "body": "Some storage may be necessary when you choose an account or paid feature. It supports the function you requested rather than cross-site advertising.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "Keeps the account session available and protects account access after a purchase."
+        },
+        {
+          "title": "Checkout and security",
+          "body": "Helps the payment flow retain transaction state, prevent fraud and protect the service."
+        }
+      ]
+    },
+    {
+      "id": "paid-uploads",
+      "title": "Paid AI review data",
+      "body": "An AI deep review sends the selected contract input to the server only after paid entitlement and explicit upload consent. That upload is a processing request, not an analytics cookie; the [privacy policy](/privacy/) explains the two data paths and privacy requests."
+    },
+    {
+      "id": "browser-controls",
+      "title": "Your browser controls",
+      "body": "You can delete or block cookies through browser settings. Blocking essential storage may interrupt sign-in or checkout; the [free contract reader](/) remains available without a purchase."
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Updates and questions",
+      "body": "Any change to the categories described here will be posted with a revised date. For a storage question, use the [contact form](/contact/) and name the browser and page involved; do not send full card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/cookies/#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/cookies/"
+        },
+        "headline": "Cookie Policy",
+        "description": "How AI Contract Review uses essential browser storage for sign-in and checkout while keeping the free editor free of tracking cookies.",
+        "dateModified": "2026-12-15",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        }
+      }
+    ]
+  }
+}

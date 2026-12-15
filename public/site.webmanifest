@@ -1,0 +1,16 @@
+{
+  "name": "AI Contract Review",
+  "short_name": "AI Contract Review",
+  "description": "Review any English contract free in your browser. Extract payment, date, renewal and termination clauses with exact source excerpts. No upload, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f3f5",
+  "theme_color": "#f7f3f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

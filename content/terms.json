@@ -1,0 +1,111 @@
+{
+  "title": "AI Contract Review | Terms of Service",
+  "description": "The terms of use for AI Contract Review, including local reading, paid AI reviews, billing, acceptable use and legal boundaries.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern AI Contract Review. The service helps you locate contract language; it is not legal advice and does not decide what you should sign. By using it, you agree to these terms. Last updated 15 December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service-scope",
+      "title": "What the reader does",
+      "body": "The free rules-based reader can surface payment amounts, dates, renewal and termination language with exact source excerpts. Its findings can support your contract review checklist, but they are not a legal verdict.",
+      "items": [
+        {
+          "title": "Clause matches",
+          "body": "An auto renewal clause match shows wording found in the document and where it appears. It does not establish enforceability, interpret the whole agreement or tell you whether to cancel."
+        },
+        {
+          "title": "Unsupported scans",
+          "body": "“Scanned PDF not supported” means the free reader cannot obtain usable text from that file. Paste readable text or use a text-based copy; an unreadable file must not be treated as a contract with no relevant clauses."
+        },
+        {
+          "title": "Version comparison",
+          "body": "The contract comparison tool identifies text differences for your review. It does not decide which version is legally safer or whether a change affects your rights."
+        }
+      ]
+    },
+    {
+      "id": "your-responsibilities",
+      "title": "Your documents and decisions",
+      "body": "Use only documents you may lawfully process. Verify names, dates, amounts, context and source excerpts against the original before acting; for a consequential decision, consult a qualified professional who can consider your circumstances.",
+      "items": [
+        {
+          "title": "Lawful use",
+          "body": "Do not use the service to violate law, infringe rights, distribute malicious code, probe security or interfere with other visitors."
+        },
+        {
+          "title": "No professional relationship",
+          "body": "Using the reader or buying a review does not create a lawyer-client relationship, and no communication through the site is a legal opinion."
+        }
+      ]
+    },
+    {
+      "id": "paid-reviews",
+      "title": "Paid reviews and billing",
+      "body": "The free reader needs no sign-in or payment. Buying Plus or Single Review creates an account; an AI deep review is optional, requires paid entitlement and explicit upload consent, and sends the selected input to the server.",
+      "items": [
+        {
+          "title": "Plans and renewals",
+          "body": "Current prices, review allowances and billing periods appear on [Pricing](/pricing/). Plus renews for the selected billing period until cancelled; Single Review does not renew."
+        },
+        {
+          "title": "Cancellation",
+          "body": "Cancel before the next renewal to stop that charge. Paid access continues to the end of the current paid period; the [refund policy](/refund/) explains failed delivery and other requests."
+        },
+        {
+          "title": "Used allowance",
+          "body": "When a monthly paid allowance is used, the tool reports that state rather than inventing a result. You can make another eligible purchase or continue with the free on-device reader."
+        }
+      ]
+    },
+    {
+      "id": "ownership-independence",
+      "title": "Ownership and independence",
+      "body": "You retain your rights in documents you process. AI Contract Review is an independent site run by its owner and is not affiliated with, sponsored by or endorsed by any third-party company, law firm or product named on the site."
+    },
+    {
+      "id": "availability-liability",
+      "title": "Availability and responsibility",
+      "body": "The service is provided on an “as available” basis. Rule-based extraction and paid AI review can miss or misread language, so no completeness, accuracy or legal outcome is guaranteed; mandatory consumer rights are unaffected.",
+      "items": [
+        {
+          "title": "Limits of liability",
+          "body": "To the extent permitted by law, the owner is not liable for indirect or consequential loss arising from reliance on a result instead of the original contract and professional advice."
+        },
+        {
+          "title": "Changes",
+          "body": "Material changes will be posted here with a revised date. Continued use after the effective date means the updated terms apply, subject to applicable law."
+        }
+      ]
+    },
+    {
+      "id": "terms-contact",
+      "title": "Questions about these terms",
+      "body": "Send a question through the [contact form](/contact/) and include the page, plan or result concerned, what happened and what you expected. Do not include full payment card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://site.example/terms/#article",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/terms/"
+        },
+        "headline": "Terms of Service",
+        "description": "The terms of use for AI Contract Review, including local reading, paid AI reviews, billing, acceptable use and legal boundaries.",
+        "dateModified": "2026-12-15",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        }
+      }
+    ]
+  }
+}

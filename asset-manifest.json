@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/comp-anycontract.svg",
+    "/images/entities/comp-readmycontract.svg",
+    "/images/entities/comp-legesgpt.svg",
+    "/images/entities/cmp-reviews.svg",
+    "/images/entities/cmp-billing.svg",
+    "/images/entities/cmp-reader.svg",
+    "/images/entities/cmp-upload.svg",
+    "/images/entities/cmp-expiry.svg"
+  ],
+  "missing": []
+}
