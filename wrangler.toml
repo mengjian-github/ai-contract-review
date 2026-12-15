@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
 
 [env.preview]
 name = "ai-contract-review-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
 
 [env.production]
 name = "ai-contract-review"
@@ -61,3 +63,14 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "acr-preview"
+database_id = "ecbe1f66-3528-409e-aa4a-8f03c9bfb1f6"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "acr-production"
+database_id = "35c9c20c-c48d-4131-bfe9-2b9e32efaa2a"

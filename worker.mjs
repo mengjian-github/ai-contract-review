@@ -1,3 +1,6 @@
+// The site's own API: sign-in config, payments, deep reviews and the
+// contact form (backend/api.mjs, D1-bound).
+import { handleApi } from "./backend/api.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -196,12 +199,29 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// API responses carry the same transport headers as pages: a preview (any
+// host but production's) is noindex, every https answer is HSTS + nosniff.
+function previewHeaders(request, response, env) {
+  const headers = new Headers(response.headers);
+  const isPreview = env.SHIPSITE_ENVIRONMENT !== "production";
+  if (isPreview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (new URL(request.url).protocol === "https:") {
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+    headers.set("X-Content-Type-Options", "nosniff");
+  }
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env);
+      return previewHeaders(request, apiResponse, env);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
