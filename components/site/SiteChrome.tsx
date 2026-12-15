@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { AccountArea } from "@/components/AccountArea";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
 
 function Mark({ size = 32 }: { size?: number }) {
@@ -15,24 +15,35 @@ function Mark({ size = 32 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?: string }) {
+export function SiteHeader({ config, route = "/", currentPath }: { config: SiteConfig; route?: string; currentPath?: string }) {
+  const pathname = usePathname();
+  const here = currentPath ?? pathname ?? route;
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [route]);
+  useEffect(() => setOpen(false), [here]);
+  const normalize = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  const activeFor = (href: string) => {
+    const hereN = normalize(here);
+    const hrefN = normalize(href);
+    return hrefN === "/" ? hereN === "/" || hereN === "/index" : hereN === hrefN || hereN.startsWith(`${hrefN}/`);
+  };
   return (
     <header className="acr-header">
       <a className="ss-skip-link" href="#main-content">Skip to content</a>
       <div className="acr-shell acr-header__inner">
         <a className="acr-brand" href="/" aria-label="AI Contract Review home">
-          <span className="acr-brand__mark"><Mark /></span>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+          ) : (
+            <span className="acr-brand__mark"><Mark /></span>
+          )}
           <span>{config.brandName}</span>
         </a>
         <nav className="acr-nav" aria-label={DEFAULT_UI_STRINGS.navLabel}>
           {config.nav.map((item) => {
-            const active = item.href === "/" ? route === "/" : route.startsWith(item.href);
+            const active = activeFor(item.href);
             return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined}>{item.label}</a>;
           })}
         </nav>
-        <div className="acr-header__action"><AccountArea /></div>
         <button className="acr-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? DEFAULT_UI_STRINGS.menuClose : DEFAULT_UI_STRINGS.menuOpen} onClick={() => setOpen((value) => !value)}>
           <span>{open ? "Close" : "Menu"}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={open ? "M4 4l12 12M16 4L4 16" : "M3 5h14M3 10h14M3 15h14"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -41,8 +52,7 @@ export function SiteHeader({ config, route = "/" }: { config: SiteConfig; route?
       {open && (
         <div className="acr-mobile-menu" id="site-menu">
           <nav className="acr-shell" aria-label="Mobile navigation">
-            {config.nav.map((item) => <a key={item.href} href={item.href} aria-current={(item.href === "/" ? route === "/" : route.startsWith(item.href)) ? "page" : undefined}>{item.label}</a>)}
-            <AccountArea layout="list" />
+            {config.nav.map((item) => <a key={item.href} href={item.href} aria-current={activeFor(item.href) ? "page" : undefined}>{item.label}</a>)}
           </nav>
         </div>
       )}

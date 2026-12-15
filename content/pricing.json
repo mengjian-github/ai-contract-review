@@ -7,31 +7,7 @@
     {
       "label": "Start free",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get my first month for $1",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start yearly at $10/mo",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Review one contract — $19",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "single-review",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
