@@ -290,3 +290,4 @@
   .acr-plans { grid-template-columns: 1fr; }
   .acr-contact { grid-template-columns: 1fr; }
 }
+.reader-diff__kind { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ss-accent, #8a5a2b); }

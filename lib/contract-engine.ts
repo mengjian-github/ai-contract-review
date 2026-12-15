@@ -80,9 +80,9 @@ export function splitSentences(text: string): SourceSentence[] {
     const before = text.slice(Math.max(0, i - 8), i + 1);
     if (/\b(?:No|Mr|Mrs|Ms|Dr|Inc|Ltd|LLC|e\.g|i\.e)\.$/i.test(before)) continue;
     let next = i + 1;
-    while ("\"')]}".includes(text[next] || "")) next += 1;
+    while (text[next] !== undefined && "\"')]}".includes(text[next])) next += 1;
     if (!/\s/.test(text[next] || "") && next < text.length) continue;
-    while (/\s/.test(text[next] || "")) next += 1;
+    while (text[next] !== undefined && /\s/.test(text[next])) next += 1;
     if (next >= text.length || /[A-Z0-9“‘"‘(\[]/.test(text[next])) {
       push(Math.min(next, text.length));
       i = Math.max(i, next - 1);

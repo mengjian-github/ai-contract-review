@@ -2,7 +2,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
 
-type PlanItem = { title: string; body: string };
+type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
 
 // The paid tiers launch later: this build is free-first (site-config
 // freeFirstLaunch), so paid plan cards carry no checkout control today.
@@ -40,6 +40,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 return (
                   <article key={item.title} className={`acr-plan${recommended ? " acr-plan--featured" : ""}`}>
                     <h3 className="acr-plan__name">{item.title}</h3>
+                    {item.badge ? <p className="acr-plan__badge">{item.badge}</p> : null}
+                    {item.price ? (
+                      <p className="acr-plan__price">
+                        {item.price}
+                        {item.period ? <span className="acr-plan__period"> — {item.period}</span> : null}
+                      </p>
+                    ) : null}
                     <p className="acr-plan__body">{inline(item.body, `plan-${item.title}`)}</p>
                     {comingSoon ? (
                       <p className="acr-plan__soon">Coming soon — reviews run free until paid plans launch.</p>

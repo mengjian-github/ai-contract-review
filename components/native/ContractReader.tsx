@@ -130,29 +130,29 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     try {
       let textA = "";
       let textB = "";
-      if (state.mode === "file") {
-        textA = await extractContractFile(state.fileA as File);
+      if (state.fileA) {
+        textA = await extractContractFile(state.fileA);
         setSourceText(textA);
         setProgress(40);
-        if (state.compare && state.fileB) {
+        if (compare && state.fileB) {
           setStage(strings.parsing);
           textB = await extractContractFile(state.fileB);
           setRevisedText(textB);
         }
       } else {
         textA = state.pasteA;
-        textB = state.compare ? state.pasteB : "";
+        textB = compare ? state.pasteB : "";
         setSourceText(textA);
         setRevisedText(textB);
       }
-      setProgress(state.compare ? 62 : 68);
+      setProgress(compare ? 62 : 68);
       setPhase("reviewing");
-      setStage(state.compare ? strings.comparing : strings.finding);
+      setStage(compare ? strings.comparing : strings.finding);
       await new Promise((resolve) => setTimeout(resolve, 250));
       if (!textA || textA.trim().length < 80) throw new Error(strings.tooShort);
-      const review = reviewContract(textA, state.mode === "file" ? (state.fileA as File).name : "Pasted contract");
+      const review = reviewContract(textA, state.fileA ? state.fileA.name : "Pasted contract");
       setResult(review);
-      if (state.compare) {
+      if (compare) {
         if (!textB || textB.trim().length < 80) throw new Error(strings.compareRequired);
         setDiffs(compareVersions(textA, textB));
       }
@@ -243,7 +243,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
       data-state={phase === "done" ? "success" : phase === "error" ? "error" : working ? "working" : "idle"}
     >
       <p className="reader-privacy" data-tool-status role="status">
-        {working ? stage || strings.working : error ? error : strings.localNote}
+        {toast || (working ? stage || strings.working : error ? error : strings.localNote)}
       </p>
 
       <div className="reader-inputs">
@@ -268,8 +268,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
           </button>
         </div>
 
-        {state.mode === "file" ? (
-          <div className="reader-files">
+        <div className="reader-files" hidden={state.mode !== "file"}>
             <label className="reader-drop ss-drop" data-primary-upload>
               <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
@@ -282,7 +281,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 className="reader-file-input"
                 accept=".pdf,.docx,.txt,.md,application/pdf"
                 multiple
-                data-tool-input="source-files"
+                data-tool-input="source_files"
                 onChange={(event) => {
                   pickFiles(event.target.files);
                   event.target.value = "";
@@ -310,8 +309,8 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
               />
             </label>
           </div>
-        ) : (
-          <div className="reader-pastes">
+
+          <div className="reader-pastes" hidden={state.mode !== "paste"}>
             <label className="reader-paste">
               <span className="ss-field-label">{strings.pasteLabel}</span>
               <textarea
@@ -323,20 +322,17 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 onChange={(event) => patch({ pasteA: event.target.value })}
               />
             </label>
-            {state.compare ? (
-              <label className="reader-paste">
-                <span className="ss-field-label">{strings.secondPasteLabel}</span>
-                <textarea
-                  data-tool-input="comparison-text"
-                  rows={6}
-                  value={state.pasteB}
-                  placeholder={strings.secondPastePlaceholder}
-                  onChange={(event) => patch({ pasteB: event.target.value })}
-                />
-              </label>
-            ) : null}
+            <label className="reader-paste" hidden={!state.compare}>
+              <span className="ss-field-label">{strings.secondPasteLabel}</span>
+              <textarea
+                data-tool-input="comparison-text"
+                rows={6}
+                value={state.pasteB}
+                placeholder={strings.secondPastePlaceholder}
+                onChange={(event) => patch({ pasteB: event.target.value })}
+              />
+            </label>
           </div>
-        )}
 
         <div className="reader-actions">
           <button
@@ -344,10 +340,10 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
             className="ss-primary primary reader-run"
             data-jtbd-action="review"
             onClick={run}
-            aria-disabled={!hasInput || working}
+            aria-disabled={working ? true : undefined}
             aria-busy={working}
           >
-            {working ? strings.working : hasInput ? (state.compare ? strings.runCompare : strings.runReview) : strings.addContract}
+            {working ? strings.working : hasInput ? (compare ? strings.runCompare : strings.runReview) : strings.addContract}
           </button>
           <button type="button" className="reader-toggle" onClick={toggleCompare} aria-pressed={state.compare}>
             <span className="reader-check" aria-hidden="true">{state.compare ? "✓" : ""}</span>
@@ -373,8 +369,8 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
         <div ref={resultRef} className="reader-result" data-tool-output>
           <div className="reader-result-head">
             <p className="reader-result-count">
-              {state.compare && diffs ? changeCount : excerptCount}{" "}
-              {state.compare && diffs ? strings.resultCompareSummary : strings.resultSummary}
+              {compare && diffs ? changeCount : excerptCount}{" "}
+              {compare && diffs ? strings.resultCompareSummary : strings.resultSummary}
               <span className="reader-result-meta">
                 {result.sourceName} · {formatCount(result)}
               </span>
@@ -462,7 +458,10 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                     if (row.kind === "unchanged") return null;
                     return (
                       <tr key={row.id} data-diff={row.kind}>
-                        <td>{row.before ?? ""}</td>
+                        <td>
+                          {row.before ?? ""}
+                          {row.kind === "changed" ? <span className="reader-diff__kind">{strings.changed}</span> : null}
+                        </td>
                         <td>{row.after ?? ""}</td>
                       </tr>
                     );

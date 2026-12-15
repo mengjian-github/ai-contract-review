@@ -14,22 +14,33 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Secure checkout by Stripe. Cancel anytime.",
+      "body": "The reader is free today. Paid plans below launch soon — nothing is for sale yet; prices shown are what they will cost.",
       "items": [
         {
           "title": "Free",
+          "price": "$0",
+          "period": "forever",
           "body": "The full offline reader: text PDF, DOCX, TXT and paste; payment, date, auto-renewal and termination clauses with exact verbatim excerpts; two-version comparison; local report export. No upload, no sign-up, no usage cap."
         },
         {
           "title": "Plus — Recommended",
-          "body": "Everything in Free, plus an AI deep review of your contract in plain English, clause by clause. 10 reviews a month, each one starting only after you explicitly consent to upload that document. $1 for your first month (new customers; was $12/mo), then $12/mo."
+          "badge": "Coming soon",
+          "price": "$12/month",
+          "period": "$1 for your first month (new customers), then $12/month",
+          "body": "Everything in Free, plus an AI deep review of your contract in plain English, clause by clause. 10 reviews a month, each one starting only after you explicitly consent to upload that document."
         },
         {
           "title": "Plus, yearly",
-          "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month, at a $10/month equivalent — 17% saved against monthly billing. One payment of $120 covers the year."
+          "badge": "Coming soon",
+          "price": "$120/year",
+          "period": "billed yearly — a $10/month equivalent, 17% saved",
+          "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month. One payment of $120 covers the year."
         },
         {
           "title": "Single Review",
+          "badge": "Coming soon",
+          "price": "$19",
+          "period": "one-time",
           "body": "One AI deep review that never expires — pay once, use it whenever your contract arrives. Everything in Free is always included."
         }
       ]
