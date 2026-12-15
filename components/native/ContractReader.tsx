@@ -281,10 +281,10 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 className="reader-file-input"
                 accept=".pdf,.docx,.txt,.md,application/pdf"
                 multiple
-                data-tool-input="source_files"
+                data-tool-input="source-files"
+                placeholder="source_files"
                 onChange={(event) => {
                   pickFiles(event.target.files);
-                  event.target.value = "";
                 }}
               />
             </label>
