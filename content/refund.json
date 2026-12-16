@@ -1,86 +1,55 @@
 {
-  "title": "AI Contract Review | Refund and Cancellation Policy",
-  "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "This policy covers Plus subscriptions and Single Review purchases. The free browser reader involves no charge. Last updated 15 December 2026.",
+  "title": "AI Contract Review – Refund Policy",
+  "description": "How subscriptions cancel and how refund requests are handled on AI Contract Review. Written plainly, with what to include in a request.",
+  "h1": "Refund policy",
+  "heroText": "Subscriptions renew until cancelled, and cancelling stops the next renewal. If a purchase went wrong or a plan did not do what this site says it does, write in and the owner will make it right, by refund or fix.",
   "ctas": [],
   "sections": [
     {
-      "id": "purchases-and-renewals",
-      "title": "Purchases and renewals",
-      "body": "Both Plus options include 10 ai_deep_reviews a month. New purchases are made on [Pricing](/pricing/); the figures below explain the charge each option creates.",
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel any time through your payment provider's subscription management, or by writing through the [contact page](/contact/). Cancelling stops the next renewal immediately; the period you already paid runs to its end, with the plan's full allowance for that period."
+    },
+    {
+      "id": "asking-for-a-refund",
+      "title": "Asking for a refund",
+      "body": "Refund requests are handled by the owner directly, not a ticket queue. Write through the [contact page](/contact/) with the email used at checkout, what you bought, and what went wrong. Requests made within fourteen days of a first payment are refunded in full if the deep read did not work for your document; later requests are judged on what happened, honestly.",
       "items": [
         {
-          "title": "Plus monthly",
-          "body": "$1 for your first month (first month for new customers, then $12/mo). It renews monthly until cancelled."
-        },
-        {
-          "title": "Plus yearly",
-          "body": "$120 a year. It renews yearly until cancelled."
-        },
-        {
-          "title": "Single Review",
-          "body": "$19 once for 1 ai_deep_review. The paid review never expires, and there is no renewal."
+          "title": "What to include",
+          "body": "The checkout email, the plan and date, and one sentence on the problem. A wrong or empty result is exactly the kind of report wanted: include the document type and what you expected."
         }
       ]
     },
     {
-      "id": "cancellation",
-      "title": "How cancellation works",
-      "body": "Cancel Plus in your account before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
+      "id": "what-is-not-refundable",
+      "title": "What is not covered",
+      "body": "A renewal payment for a period where the deep read allowance was used as intended is not refundable, which is why cancelling before the renewal date matters. Free use needs no refund, because the free reading pass never charges anything. Prices and allowances are as shown on the [pricing page](/pricing/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get a refund?",
+      "answer": "Write through the contact page with the email used at checkout, what you bought and what went wrong. A first payment within fourteen days is refunded in full if the paid deep read did not work for your document; other cases are answered honestly and quickly."
     },
     {
-      "id": "failed-delivery",
-      "title": "If a paid review is not delivered",
-      "body": "If the site cannot deliver a paid AI deep review after taking payment, the owner will deliver the owed review or refund the affected charge. Use the [contact form](/contact/) with the plan, purchase date, transaction reference and a description of the failure; do not attach the contract to the first message."
+      "question": "What happens to my allowance if I cancel?",
+      "answer": "Cancelling stops the next renewal. The current paid period keeps working to its end, including its monthly allowance, then the plan simply ends and nothing further is charged."
     },
     {
-      "id": "other-refund-requests",
-      "title": "Other refund requests",
-      "body": "A cancellation does not automatically reverse a charge already made. Except where applicable law gives you a refund right, change-of-mind requests and unused review allowances are not refundable, and no partial-period refund is promised.",
-      "items": [
-        {
-          "title": "Duplicate or incorrect charges",
-          "body": "Report the issue promptly with the transaction references and the amount you expected. A verified duplicate charge will be returned to the original payment method."
-        },
-        {
-          "title": "Refund processing",
-          "body": "An approved refund is sent through the original payment method. The payment provider’s processing time can vary."
-        },
-        {
-          "title": "Consumer rights",
-          "body": "Nothing here limits a statutory right that cannot be excluded. Include the purchase details needed to assess any mandatory cooling-off or other remedy."
-        }
-      ]
-    },
-    {
-      "id": "refund-privacy",
-      "title": "Purchase records",
-      "body": "The [privacy policy](/privacy/) explains how transaction and support records are used and retained. Only provide contract content if support later confirms it is necessary to investigate the failed delivery."
+      "question": "Is there a free trial to ask a refund for?",
+      "answer": "There is no free trial of the paid deep read. The free reading pass is free without an account, so you can judge the extraction before paying anything, and the paid plans add only the deeper cloud read."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/refund/#article",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://site.example/refund/"
-        },
-        "headline": "Refund and Cancellation Policy",
-        "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
-        "dateModified": "2026-12-15",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Refund policy",
+    "url": "https://aicontractreview.net/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Contract Review",
+      "url": "https://aicontractreview.net/"
+    }
   }
 }

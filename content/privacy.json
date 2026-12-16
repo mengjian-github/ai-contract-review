@@ -1,93 +1,69 @@
 {
-  "title": "AI Contract Review | Privacy Policy",
-  "description": "How AI Contract Review handles local files, paid AI uploads, account records, support messages and privacy requests.",
-  "h1": "Privacy Policy",
-  "heroText": "AI Contract Review keeps free contract reading on your device after the page loads. This policy explains the separate data path for an optional paid AI review, purchases and support. Last updated 15 December 2026.",
+  "title": "AI Contract Review – Privacy",
+  "description": "How the free contract reading works without uploads, and what the paid deep read sends where. What this site stores, and how to clear a session.",
+  "h1": "Privacy",
+  "heroText": "The free tool runs in your browser: your file is never uploaded. The optional paid deep read sends text to the site's server, and only after you agree. This page says exactly what happens in each case.",
   "ctas": [],
   "sections": [
     {
-      "id": "local-processing",
-      "title": "Local files stay local",
-      "body": "The free reader parses text PDF, DOCX, TXT and pasted text in your browser, with no account required. Your source file is not uploaded, and the free editor makes no model calls, remote OCR requests, analytics recordings or session replays.",
+      "id": "free-reading",
+      "title": "The free reading pass",
+      "body": "When you open a text PDF, DOCX or TXT file or paste text, the parsing happens on your own device. The file is not uploaded, not stored and not sent anywhere. Closing the tab or clearing the session ends it; nothing remains on the site.",
       "items": [
         {
-          "title": "Offline use",
-          "body": "Once the page has loaded, free extraction, version comparison and local report export can continue without a network connection."
+          "title": "No account",
+          "body": "The free tool works without signing in, and no email address is collected to use it."
         },
         {
-          "title": "Working session",
-          "body": "Use “clear session data” to remove current files, findings, comparisons and the report from the tool. A downloaded report remains in your own file storage until you delete it."
+          "title": "No analytics on your document",
+          "body": "The site does not record what you opened, what was extracted or what you exported. The report export is created in your browser and saved by you."
         }
       ]
     },
     {
-      "id": "paid-ai-processing",
-      "title": "Paid AI processing",
-      "body": "An AI deep review is available only with a paid entitlement. Starting one requires separate, explicit upload consent; the selected input then leaves your browser and is sent to the site’s server so the requested review can be returned."
-    },
-    {
-      "id": "purchases-and-support",
-      "title": "Purchases and support",
-      "body": "Buying a plan creates an account and requires billing details at checkout. Transaction, entitlement and allowance records are used to deliver the plan, prevent misuse, handle refunds and meet accounting obligations.",
+      "id": "paid-deep-read",
+      "title": "The paid deep read",
+      "body": "The optional deep read on a paid plan sends the text you chose to the site's server so a stronger cloud model can read it. It runs only when you explicitly agree to the upload; the free path never sends anything.",
       "items": [
         {
-          "title": "Payment information",
-          "body": "The payment provider processes card details. AI Contract Review uses payment status and transaction references; never send a full card number through the contact form."
+          "title": "Consent first",
+          "body": "Before any deep read, the tool asks you to confirm the upload. Without that confirmation nothing leaves your device."
         },
         {
-          "title": "Support messages",
-          "body": "Provide only the details needed to investigate your request. A privacy or deletion request does not require a contract attachment."
+          "title": "Server handling",
+          "body": "Uploaded text is processed to produce the deep read and is not used to train models or shared with other services."
         }
       ]
     },
     {
-      "id": "browser-storage",
-      "title": "Browser storage",
-      "body": "The free editor does not use advertising cookies. Essential storage may support sign-in, checkout and security when you choose those functions; the [cookie policy](/cookies/) explains the categories and browser controls."
+      "id": "contact-and-requests",
+      "title": "Contact and deletion requests",
+      "body": "If you write to the owner through the [contact page](/contact/), the message itself is kept so it can be answered. Ask there if you want a message or a purchase record deleted, and it will be handled. The full rules for the paid plans are in the [terms](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to give an email address to use the free tool?",
+      "answer": "No. The free reading pass needs no account and no email. A purchase on a paid plan is the only thing that collects contact details, so receipts can be delivered."
     },
     {
-      "id": "retention-and-rights",
-      "title": "Retention and your choices",
-      "body": "Account and transaction records are kept while needed for the service, dispute handling and legal obligations. To request access, correction or deletion of personal data associated with an account or message, use the [contact form](/contact/) and include the identifying details needed to locate the record.",
-      "items": [
-        {
-          "title": "Legal retention",
-          "body": "Some transaction records may need to be retained after an account request because of accounting, fraud-prevention or legal duties."
-        },
-        {
-          "title": "Service terms",
-          "body": "The [Terms of Service](/terms/) govern use of the reader, paid reviews and the responsibilities that remain yours."
-        }
-      ]
+      "question": "Is my contract uploaded when I use the free tool?",
+      "answer": "No. The free pass reads the file on your own device and nothing is uploaded. Only the paid deep read sends text to the server, and it asks for your explicit consent first."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "question": "What happens to my document when I close the page?",
+      "answer": "Nothing is kept. The site stores no copy of your file or its extracted data. Use the clear session control if you want the browser-side state wiped without closing the tab."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/privacy/#article",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://site.example/privacy/"
-        },
-        "headline": "Privacy Policy",
-        "description": "How AI Contract Review handles local files, paid AI uploads, account records, support messages and privacy requests.",
-        "dateModified": "2026-12-15",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Privacy",
+    "url": "https://aicontractreview.net/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Contract Review",
+      "url": "https://aicontractreview.net/"
+    }
   }
 }

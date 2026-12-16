@@ -1,66 +1,44 @@
 {
   "title": "Contact AI Contract Review",
-  "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question — through the form on this page.",
+  "description": "Write to the owner of AI Contract Review through the message form: a wrong result, a missing feature, a billing question or a privacy request.",
   "h1": "Contact",
-  "heroText": "The form on this page goes straight to the site's owner, who reads and answers every message in the order received.",
-  "ctas": [
-    {
-      "label": "Back to the reader",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "heroText": "Write through the message form on this page — each message goes straight to the site's owner. Whatever you are writing about, say what you were doing in the tool and what you expected; that is what makes a message answerable.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Whatever brought you here is easier to act on with a few details attached.",
+      "id": "write-about",
+      "title": "What people write about",
+      "body": "Four kinds of message cover almost everything that arrives here. Include the details listed with each one and the reply can be concrete.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Include the contract text (or the part of it) and what you expected the tool to find. A clause the reader missed is exactly the kind of report that gets the rules fixed."
-        },
-        {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and where you got stuck. Plain descriptions beat feature names."
-        },
-        {
-          "title": "A billing question",
-          "body": "Include the plan you bought from the [pricing page](/pricing/) and roughly when you paid, so the payment record can be found."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want done and use the same email you bought the plan with, if you have one."
+          "title": "A privacy request",
+          "body": "Say what you want done. The free path gives nothing to delete: the analysis ran on your device and no copy of the file reached a server. If your question is about a paid cloud read, name the plan so it can be looked up."
         }
       ]
     },
     {
-      "id": "limits",
+      "id": "not-covered",
       "title": "What this site cannot help with",
-      "body": "Two things the owner has to decline, so you are not waiting on an answer that will not come.",
-      "items": [
-        {
-          "title": "Legal advice",
-          "body": "The owner is not a lawyer and does not read contracts for visitors. The tool explains what a document says; judgment on whether to sign stays with you and, when you need one, a professional."
-        },
-        {
-          "title": "A hand-reviewed contract",
-          "body": "Reviews are done by the tool, not by a person. There is no service where the owner checks your document by hand, at any price."
-        }
-      ]
+      "body": "The owner cannot read your contract for you, judge a clause, or tell you what to sign — that is legal advice, and it is outside what this site does. If you want a deeper machine reading of a document, the paid plans offer a stronger cloud model on [the pricing page](/pricing/); for judgment on the words themselves, consult a lawyer. If you want to know how the extraction works before you write, [the methodology page](/methodology/) answers most rule questions."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact AI Contract Review",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Contract Review"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Contract Review"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact AI Contract Review",
+        "url": "https://aicontractreview.net/contact/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Contract Review",
+          "url": "https://aicontractreview.net/"
+        }
+      }
+    ]
   }
 }

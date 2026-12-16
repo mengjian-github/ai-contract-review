@@ -17,7 +17,10 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-16 · 首页首屏仍未渲染：两轮 render_draft 均因 owner_browser_unavailable 失败，契约已通过（check_design passes:true）、草稿源码自检已通过，但像素/响应式/截图从未实测。 — why: 下一轮浏览器可用时应优先 render_draft 画首页首屏并按反模板清单核对，不得引用任何截图实测声明。 (from run_b0bf042c-c1b-design)
 - 2026-12-15 · 站长浏览器不可用时应保留首页草稿与源码自检结果，但不能声称完成截图、响应式或像素实测。 — why: render_draft 明确返回 owner_browser_unavailable；本轮只能取得 self_check_draft 的源码检查与 check_design 的契约通过结果。 (from run_05d78682-ebc-design)
 
 ## Lessons
+- 2026-12-16 · render_draft/self_check_draft 的 pages 参数只认引擎路由表里的路由，首页必须留空（不传 pages）；route_compositions 树内不得混入非法杂键（如 "group": true），会被 sanitizer 静默丢弃。 — why: 本站两次以 pages:"/" 调用被拒；法律页树改为 shell 直下 children 形态后通过。 (from run_b0bf042c-c1b-design)
+- 2026-12-16 · tool 节点的 capability 只认 capability_bindings 的 id；tool_specs 与绑定并用时 id 必须不同（tool_specs 留验收案例，绑定供树与 route_states 引用），否则报 "composition_ast declares no tool node"。 — why: 本站 check_design 曾反复返回该发现；改树指向 bench-review/bench-compare 绑定 id 后才通过。 (from run_b0bf042c-c1b-design)
 - 2026-12-15 · 控件与状态规格必须写进实际设计正文；仅在机器契约里增加顶层 components 字段不能解除校验器的组件说明发现。 — why: 本轮多次只改 components 字段仍返回同一发现，恢复包含 primary、secondary、not-ready、upload、input、select、slider 及状态的完整中文正文后才通过。 (from run_05d78682-ebc-design)
