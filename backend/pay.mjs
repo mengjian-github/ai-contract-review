@@ -6,7 +6,7 @@
 // platform; this module charges with those price ids and records verified
 // webhook grants in D1. No contract text or review results are ever stored.
 
-import { userFromRequest } from "./auth.mjs";
+import { userFromRequest, googleSignInReady } from "./auth.mjs";
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -118,18 +118,55 @@ export function handlePayReturn(url) {
   return Response.redirect(target.toString(), 302);
 }
 
+// Answer a signed-out caller by how it asked: a browser opening the link
+// (Sec-Fetch-Mode navigate, or an Accept that takes text/html) gets a redirect
+// or a real page; a script's fetch gets JSON.
+function wantsBrowser(request) {
+  const accept = request.headers.get("accept") ?? "";
+  if (accept.includes("text/html")) return true;
+  const mode = (request.headers.get("sec-fetch-mode") ?? "").toLowerCase();
+  return mode === "navigate";
+}
+
+function redirect302(location) {
+  return new Response(null, { status: 302, headers: { location, "cache-control": "no-store" } });
+}
+
+function page(html) {
+  return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
+function shell(title, bodyHtml) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · AI Contract Review</title></head><body><main style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6"><h1>${title}</h1>${bodyHtml}<p><a href="/">Back to AI Contract Review</a></p></main></body></html>`;
+}
+
+function notConnectedPage() {
+  return page(shell("Billing is not connected yet", "<p>Subscription management is being set up. If you already have a plan, you can cancel or change it any time from your Stripe account, or write to us and we will help.</p>"));
+}
+
+function howToFindPurchasePage(signInNeeded) {
+  const first = signInNeeded
+    ? "<p>Sign in with Google first — after signing in you come straight back to your billing page.</p>"
+    : "<p>Your account does not have an active plan yet.</p>";
+  return page(shell("Manage your plan", `${first}<p>How to find your purchase:</p><ul><li>Plans are billed through Stripe, so every receipt and invoice comes from Stripe by email — search your inbox for your Stripe receipt.</li><li>From the receipt you can open Stripe's own billing page to change or cancel the plan.</li><li>Or sign in here with the Google address you paid with, and this page opens your Stripe billing portal directly.</li></ul>`));
+}
+
 // The buyer's own cancel / manage page: a Stripe billing portal session for
 // the signed-in customer (the pricing page's data-shipsite-billing-portal
 // control and the account menu both point here).
 export async function handlePortal(request, env) {
+  const wantsHtml = wantsBrowser(request);
   const key = secretKey(env);
-  if (!key) return json(503, { ok: false, error: "payment_not_connected", detail: "Billing management is not connected yet." });
+  if (!key) return wantsHtml ? notConnectedPage() : json(503, { ok: false, error: "payment_not_connected", detail: "Billing management is not connected yet." });
   const session = await userFromRequest(request, env);
-  if (!session) return json(401, { ok: false, error: "sign_in_required", detail: "Sign in with Google to manage your subscription." });
+  if (!session) {
+      if (wantsHtml && googleSignInReady(env)) return redirect302(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`);
+    return wantsHtml ? howToFindPurchasePage(true) : json(401, { ok: false, error: "sign_in_required", detail: "Sign in with Google to manage your subscription." });
+  }
   const row = await env.DB?.prepare(
     "SELECT stripe_customer_id FROM shipsite_purchases WHERE customer_email=?1 AND stripe_customer_id IS NOT NULL ORDER BY updated_at DESC LIMIT 1"
   ).bind(session.email).first();
-  if (!row?.stripe_customer_id) return json(404, { ok: false, error: "no_subscription", detail: "No subscription found for this account." });
+  if (!row?.stripe_customer_id) return wantsHtml ? howToFindPurchasePage(false) : json(404, { ok: false, error: "no_subscription", detail: "No subscription found for this account." });
   const { ok, data } = await stripeRequest(key, "billing_portal/sessions", {
     customer: row.stripe_customer_id,
     return_url: `${new URL(request.url).origin}/pricing/`,
