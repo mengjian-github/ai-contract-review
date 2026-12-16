@@ -331,7 +331,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
 
         <div className="reader-files" hidden={state.mode !== "file"}>
             <div className="reader-drop ss-drop" data-primary-upload onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!working) pickFiles(event.dataTransfer.files); }}>
-              <label className="reader-file-label">
+              <label htmlFor="source_files" className="reader-file-label" title="Choose local contract files (source_files)">
               <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
                 <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
@@ -347,7 +347,8 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 accept=".pdf,.docx,.txt,.md,application/pdf"
                 multiple
                 data-tool-input="source-files"
-                placeholder="source_files"
+                id="source_files"
+                name="source_files"
                 onChange={(event) => {
                   pickFiles(event.target.files);
                 }}
@@ -360,14 +361,14 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
               const file = event.dataTransfer.files[0];
               if (file && !working) patch({ fileB: file });
             }}>
-              <label className="reader-file-label">
+              <label htmlFor="revision_file" className="reader-file-label">
               <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
                 <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
               </svg>
               <span className="reader-drop-text">{state.fileB ? strings.selectedSecondFile + ": " + state.fileB.name : "Revised contract"}</span>
               {!pickSecond && <span className="ss-secondary reader-choose">{state.fileB ? strings.changeFile : "Choose revision"}</span>}
-              <input ref={revisionRef} aria-label={strings.chooseSecondFile} tabIndex={pickSecond ? -1 : 0} type="file" className="reader-file-input" accept=".pdf,.docx,.txt,.md,application/pdf" onChange={event => {
+              <input id="revision_file" name="revision_file" ref={revisionRef} aria-label={strings.chooseSecondFile} tabIndex={pickSecond ? -1 : 0} type="file" className="reader-file-input" accept=".pdf,.docx,.txt,.md,application/pdf" onChange={event => {
                 const file = event.target.files?.[0];
                 if (file) patch({ fileB: file });
               }} />
