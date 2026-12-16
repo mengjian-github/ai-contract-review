@@ -185,7 +185,7 @@ export async function handleGoogleCallback(request, env) {
   });
 }
 
-async function userFromRequest(request, env) {
+export async function userFromRequest(request, env) {
 
   if (!env.DB) return null;
   const raw = (request.headers.get("cookie") ?? "").split(";").map((part) => part.trim())
