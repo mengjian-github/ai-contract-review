@@ -276,6 +276,12 @@
 .acr-faq details[open] .acr-faq details + .acr-faq details { border: 0; } { font-size: 20px; margin: 0; }
 .acr-plan__body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted, #4c5560); flex: 1; }
 .acr-plan .acr-btn, .acr-plan .acr-btn--ghost { width: 100%; }
+.acr-manage { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.acr-manage__line { margin: 0; font-size: 15px; }
+.acr-manage__btn { border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 10px; cursor: pointer; margin-left: 6px; }
+.acr-manage__btn:hover { background: var(--accent); color: #fff; }
+.acr-manage__note, .acr-trustline { margin: 0; font-size: 14px; color: var(--muted, #4c5560); }
+.acr-trustline { font-weight: 600; color: var(--ink, #1d2126); }
 
 /* Legal reading pages */
 .acr-legal { padding-block: 8px 56px; }

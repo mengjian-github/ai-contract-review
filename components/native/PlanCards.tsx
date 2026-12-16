@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import inline from "./inline";
 
 type PlanItem = { title: string; body: string };
@@ -71,6 +71,37 @@ const TIERS: Tier[] = [
 
 export default function PlanCards({ body }: { body?: string }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  // Real completed reviews in the last 7 days, from the site's own counter.
+  // Rendered only when it is above zero — never a fabricated or zero proof.
+  const [reviews, setReviews] = useState<number | null>(null);
+  const [portalNote, setPortalNote] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/_site/stats", { headers: { accept: "application/json" }, cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => { if (live && b && typeof b.reviewsLast7Days === "number") setReviews(b.reviewsLast7Days); })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+
+  // Subscribers manage or cancel the plan in Stripe's billing portal, opened
+  // by this control; a signed-out visitor is sent to sign in first.
+  const openPortal = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    try {
+      const response = await fetch("/api/pay/portal", { method: "GET", credentials: "same-origin", headers: { accept: "application/json" } });
+      const body = await response.json().catch(() => null);
+      if (response.ok && body?.url) { window.location.assign(body.url); return; }
+      if (response.status === 401) {
+        window.location.assign(`/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/")}`);
+        return;
+      }
+      setPortalNote(body?.error === "no_subscription" ? "No active subscription on this account yet." : "The billing portal is not available right now. Please try again later.");
+    } catch {
+      setPortalNote("The billing portal is not available right now. Please try again later.");
+    }
+  };
 
   return (
     <div className="acr-planswrap">
@@ -155,11 +186,23 @@ export default function PlanCards({ body }: { body?: string }) {
                 >
                   Start {tier.name} yearly
                 </a>
-                <p className="acr-plan__terms">Secure checkout through Stripe. Cancel anytime.</p>
+                <p className="acr-plan__terms">Secure checkout through Stripe. Cancel or manage your plan anytime in the billing portal, and get a full refund within 14 days — see the <a href="/refund/">refund policy</a>.</p>
               </>
             ) : null}
           </article>
         ))}
+      </div>
+      <div className="acr-manage">
+        <p className="acr-manage__line">
+          Already on Pro or Studio?{" "}
+          <button type="button" className="acr-manage__btn" data-shipsite-billing-portal onClick={openPortal}>
+            Manage subscription
+          </button>
+        </p>
+        {portalNote ? <p className="acr-manage__note">{portalNote}</p> : null}
+        {reviews !== null && reviews > 0 ? (
+          <p className="acr-trustline">{reviews.toLocaleString("en-US")} contract reviews completed here in the last 7 days.</p>
+        ) : null}
       </div>
       {body ? <p className="acr-smallprint">{inline(body, "plans")}</p> : null}
     </div>

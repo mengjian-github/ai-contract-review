@@ -128,7 +128,7 @@
     },
     {
       "question": "Can I cancel?",
-      "answer": "Yes, at any time after checkout. Cancelling stops future renewals. If a charge ever looks wrong, write to us through the message form on the contact page and include the date and amount of the charge."
+      "answer": "Yes, at any time after checkout. Use the Manage subscription button on the pricing page — it opens your Stripe billing portal, where you can cancel, update your card or see your invoices. Cancelling stops future renewals. If a charge ever looks wrong, write to us through the message form on the contact page and include the date and amount of the charge."
     }
   ],
   "schema": {

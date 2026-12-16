@@ -6,6 +6,8 @@
 // platform; this module charges with those price ids and records verified
 // webhook grants in D1. No contract text or review results are ever stored.
 
+import { userFromRequest } from "./auth.mjs";
+
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
 function json(status, body) {
@@ -116,9 +118,31 @@ export function handlePayReturn(url) {
   return Response.redirect(target.toString(), 302);
 }
 
+// The buyer's own cancel / manage page: a Stripe billing portal session for
+// the signed-in customer (the pricing page's data-shipsite-billing-portal
+// control and the account menu both point here).
+export async function handlePortal(request, env) {
+  const key = secretKey(env);
+  if (!key) return json(503, { ok: false, error: "payment_not_connected", detail: "Billing management is not connected yet." });
+  const session = await userFromRequest(request, env);
+  if (!session) return json(401, { ok: false, error: "sign_in_required", detail: "Sign in with Google to manage your subscription." });
+  const row = await env.DB?.prepare(
+    "SELECT stripe_customer_id FROM shipsite_purchases WHERE customer_email=?1 AND stripe_customer_id IS NOT NULL ORDER BY updated_at DESC LIMIT 1"
+  ).bind(session.email).first();
+  if (!row?.stripe_customer_id) return json(404, { ok: false, error: "no_subscription", detail: "No subscription found for this account." });
+  const { ok, data } = await stripeRequest(key, "billing_portal/sessions", {
+    customer: row.stripe_customer_id,
+    return_url: `${new URL(request.url).origin}/pricing/`,
+  });
+  if (!ok) return json(502, { ok: false, error: "portal_failed", detail: data?.error?.message ?? "Stripe refused the billing portal session." });
+  return new Response(null, { status: 303, headers: { location: data.url, "cache-control": "no-store" } });
+}
+
 export async function handleWebhook(request, env) {
+  // The signature is checked first, always: without the secret nothing can be
+  // verified, so the route refuses with 400 — never a 503 the provider retries.
   const secret = env.PAYMENT_WEBHOOK_SECRET;
-  if (!secret) return json(503, { ok: false, error: "webhook_not_connected" });
+  if (!secret) return json(400, { ok: false, error: "bad_signature" });
   const payload = await request.text();
   const sigHeader = request.headers.get("stripe-signature") ?? "";
   const parts = Object.fromEntries(sigHeader.split(",").map((p) => p.split("=")));
@@ -138,9 +162,9 @@ export async function handleWebhook(request, env) {
   if (type === "checkout.session.completed" && object.id) {
     const tier = object.metadata?.shipsite_tier_id ?? "unknown";
     await env.DB?.prepare(
-      "INSERT INTO shipsite_purchases (id, stripe_customer_id, stripe_subscription_id, tier_id, amount_usd, status) VALUES (?1, ?2, ?3, ?4, ?5, ?6) " +
-      "ON CONFLICT(id) DO UPDATE SET status=excluded.status, updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now')"
-    ).bind(`cs_${object.id}`, object.customer ?? null, object.subscription ?? null, tier, (object.amount_total ?? 0) / 100, "paid").run();
+      "INSERT INTO shipsite_purchases (id, stripe_customer_id, stripe_subscription_id, tier_id, amount_usd, status, customer_email) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) " +
+      "ON CONFLICT(id) DO UPDATE SET status=excluded.status, customer_email=excluded.customer_email, updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now')"
+    ).bind(`cs_${object.id}`, object.customer ?? null, object.subscription ?? null, tier, (object.amount_total ?? 0) / 100, "paid", object.customer_details?.email ?? null).run();
   } else if (type === "customer.subscription.deleted" && object.id) {
     await env.DB?.prepare(
       "UPDATE shipsite_purchases SET status='canceled', updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE stripe_subscription_id=?1"

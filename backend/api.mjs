@@ -1,9 +1,17 @@
 // AI Contract Review — the site's own Worker API.
-import { handlePayPlan, handlePayStatus, handleCheckout, handleWebhook, handlePayReturn } from "./pay.mjs";
-// Free-first launch: sign-in and payments are deferred (lib/site-config.json
-// freeFirstLaunch), so their routes answer honest not-connected states while
-// the local reader runs entirely in the browser. The contact form stores in
-// D1. No route ever stores contract text or review results.
+import { handlePayPlan, handlePayStatus, handleCheckout, handleWebhook, handlePayReturn, handlePortal } from "./pay.mjs";
+import {
+  googleSignInReady,
+  handleGoogleStart,
+  handleGoogleCallback,
+  handleAuthMe,
+  handleAuthLogout,
+} from "./auth.mjs";
+// Sign-in runs on this site's own Google client (GOOGLE_CLIENT_ID /
+// GOOGLE_CLIENT_SECRET) when they are set, and answers an honest
+// not-connected state while they are not — the header turns itself on as soon
+// as the secrets land. The contact form stores in D1. No route ever stores
+// contract text or review results.
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -14,8 +22,6 @@ function json(status, body) {
 function tooMany() {
   return json(429, { ok: false, error: "rate_limited", detail: "Too many messages from this address. Try again later." });
 }
-
-
 
 async function handleContact(request, env) {
   if (request.method !== "POST") return json(405, { ok: false, error: "method_not_allowed" });
@@ -46,43 +52,69 @@ async function handleContact(request, env) {
   return json(200, { ok: true, message: "Message received. We usually reply within two business days." });
 }
 
+/** Aggregate conversion counting: one row per event type per UTC day. */
+async function recordEvents(request, env) {
+  if (!env.DB) return new Response(null, { status: 204 });
+  let body;
+  try { body = await request.json(); } catch { return new Response(null, { status: 204 }); }
+  const events = Array.isArray(body?.events) ? body.events.slice(0, 40) : (body?.name ? [body] : []);
+  const day = new Date().toISOString().slice(0, 10);
+  const counts = new Map();
+  for (const event of events) {
+    const name = typeof event?.name === "string" ? event.name.slice(0, 64) : "";
+    if (!name || !/^[a-z0-9_]+$/.test(name)) continue;
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  for (const [type, n] of counts) {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (type, day, n) VALUES (?1, ?2, ?3) ON CONFLICT (type, day) DO UPDATE SET n = n + ?3"
+    ).bind(type, day, n).run();
+  }
+  return new Response(null, { status: 204 });
+}
+
+/** Real counts for the trust line: completed reviews in the last 7 days. */
+async function handleStats(env) {
+  if (!env.DB) return json(200, { reviewsLast7Days: 0 });
+  const row = await env.DB.prepare(
+    "SELECT COALESCE(SUM(n), 0) AS n FROM shipsite_events WHERE type = 'task_complete' AND day > strftime('%Y-%m-%d', 'now', '-7 days')"
+  ).first();
+  return json(200, { reviewsLast7Days: Number(row?.n ?? 0) });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
   const method = request.method.toUpperCase();
 
-  // Sign in (Google) — deferred at this launch; the header renders no
-  // sign-in control until it connects.
-  if (path === "/api/auth/config") return json(200, { googleEnabled: false, deferred: ["google_sign_in"] });
-  if (path === "/api/auth/google/start" || path === "/api/auth/google/callback")
-    return json(503, { ok: false, error: "sign_in_not_connected", detail: "Google sign-in is not available yet." });
-  if (path === "/api/auth/me") return json(200, { user: null });
-  if (path === "/api/auth/logout") return json(200, { ok: true });
+  // Sign in (Google) — this site's own client when its secrets are set.
+  if (path === "/api/auth/config") {
+    const ready = googleSignInReady(env);
+    return json(200, { googleEnabled: ready, sign_in_ready: ready });
+  }
+  if (path === "/api/auth/google/start") return handleGoogleStart(request, env);
+  if (path === "/api/auth/google/callback") return handleGoogleCallback(request, env);
+  if (path === "/api/auth/me") return handleAuthMe(request, env);
+  if (path === "/api/auth/logout") return handleAuthLogout(request, env);
 
   // Payments (Stripe) — backend/pay.mjs picks key and price ids by environment.
   if (path === "/api/pay/plan") return handlePayPlan(env);
   if (path === "/api/pay/status") return handlePayStatus(env);
   if (path === "/api/pay/checkout") return handleCheckout(request, env, url);
-  if (path === "/api/pay/portal")
-    return json(503, { ok: false, error: "payment_not_connected", detail: "No billing portal yet. Manage your subscription from Stripe." });
+  if (path === "/api/pay/portal") return handlePortal(request, env);
   if (path === "/api/pay/webhook") return handleWebhook(request, env);
   if (path === "/api/pay/return") return handlePayReturn(url);
 
-  // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
-  // every review route answers auth_required rather than pretending.
+  // Deep reviews need sign-in and a paid entitlement; the review routes
+  // answer auth_required rather than pretending.
   if (path === "/api/reviews" && method === "POST")
     return json(401, { ok: false, error: "auth_required", detail: "AI deep reviews need a signed-in paid plan. The offline reader needs neither." });
   const reviewId = path.match(/^\/api\/reviews\/([^/]+)$/);
   if (reviewId) return json(method === "GET" ? 401 : 405, { ok: false, error: "auth_required" });
 
   if (path === "/api/_site/contact") return handleContact(request, env);
-
-  // Site events (shipsite kit): accept-and-drop in aggregate mode. Nothing is
-  // stored and no identifier is retained; the response only acknowledges.
-  if (path === "/api/_site/events" && method === "POST") {
-    try { await request.json(); } catch { /* a malformed event is dropped */ }
-    return new Response(null, { status: 204 });
-  }
+  if (path === "/api/_site/events" && method === "POST") return recordEvents(request, env);
+  if (path === "/api/_site/stats") return handleStats(env);
 
   return json(404, { ok: false, error: "not_found" });
 }
