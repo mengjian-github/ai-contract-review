@@ -1,3 +1,4 @@
+import { Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
@@ -17,6 +18,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const comparison = section(content, "comparison");
   const items = (plans?.items ?? []) as PlanItem[];
   const table = comparison?.table;
+  const single: Record<string, string> = {
+    "AI deep reviews": "1", Billing: "$19 once", "Offline reader": "Included",
+    "Document upload": "Consent per review", "Reviews expire": "Never",
+  };
 
   return (
     <div className="acr-page">
@@ -33,38 +38,26 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="acr-shell">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
-            <div className="acr-plans">
+<Plans periods={{ month: "Monthly", year: "Yearly" }}>
               {items.map((item) => {
-                const comingSoon = COMING_SOON.has(item.title);
-                const recommended = item.title.includes("Recommended");
+                const paid = COMING_SOON.has(item.title);
+                const plus = item.title.startsWith("Plus");
+                const yearly = item.title.includes("yearly");
+                const [amount, period] = (item.price ?? "").split("/");
                 return (
-                  <article key={item.title} className={`acr-plan${recommended ? " acr-plan--featured" : ""}`}>
-                    <h3 className="acr-plan__name">{item.title}</h3>
-                    {item.badge ? <p className="acr-plan__badge">{item.badge}</p> : null}
-                    {item.price ? (
-                      <p className="acr-plan__price">
-                        {item.price}
-                        {item.period ? <span className="acr-plan__period"> — {item.period}</span> : null}
-                      </p>
-                    ) : null}
-                    <p className="acr-plan__body">{inline(item.body, `plan-${item.title}`)}</p>
-                    {comingSoon ? (
-                      <p className="acr-plan__soon">
-                        {recommended
-                          ? "Coming soon — reviews run free until paid plans launch."
-                          : item.title === "Plus, yearly"
-                            ? "One payment covers the year — there is no monthly bill to manage or cancel."
-                            : "No subscription behind it — nothing renews, so there is nothing to cancel."}
-                      </p>
-                    ) : (
-                      <a className="acr-btn" href="/">
-                        Start free
-                      </a>
-                    )}
+                  <article key={item.title} className="ss-plan" data-billing={plus ? yearly ? "year" : "month" : undefined}>
+                    <h3>{plus ? "Plus" : item.title}{plus && <span className="plan-badge">Recommended</span>}</h3>
+                    <p className="ss-plan-price">
+                      <span className="ss-plan-amount">{amount}</span>
+                      <span className="ss-plan-period">{period ? "/ " + period : item.period}</span>
+                    </p>
+                    <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
+                    <p>{inline(item.body, "plan-" + item.title)}</p>
+                    {paid ? <p className="plan-state">{item.badge}</p> : <a className="acr-btn" href="/">Start free</a>}
                   </article>
                 );
               })}
-            </div>
+            </Plans>
           </div>
         </section>
 
@@ -79,7 +72,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <caption className="sr-only">{table.caption}</caption>
                     <thead>
                       <tr>
-                        <th scope="col">&nbsp;</th>
+                        <th scope="col">Feature</th>
                         {table.columns.map((c) => (
                           <th scope="col" key={c}>
                             {c}
@@ -90,13 +83,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <tbody>
                       {table.rows.map((row) => (
                         <tr key={row.recordKey}>
-                          {row.cells.map((cell, i) =>
+                          {(row.cells.length === table.columns.length && table.columns.at(-1) === "Single Review" ? [...row.cells, single[row.cells[0]] ?? "—"] : row.cells).map((cell, i) =>
                             i === 0 ? (
                               <th scope="row" key={i}>
                                 {cell}
                               </th>
                             ) : (
-                              <td key={i}>{cell}</td>
+                              <td key={i} data-column={table.columns[i - 1]}>{cell}</td>
                             )
                           )}
                         </tr>
@@ -130,8 +123,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <section className="acr-row acr-row--accent">
           <div className="acr-shell acr-inner acr-closing">
             <p>
-              Try the reader with your own contract first — it runs in your browser and stays free, and the
-              AI deep review is one click on the same page when you want it.
+              Try the reader with your own contract first — it runs in your browser and stays free.
             </p>
             <a className="acr-btn" href="/">
               Review my contract free

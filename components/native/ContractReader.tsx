@@ -6,7 +6,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import {
   CLAUSE_CATEGORIES,
-  splitSentences,
   reviewText as reviewContract,
   compareText as compareVersions,
   type ClauseExcerpt,
@@ -78,8 +77,14 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
 
+  const fileRef = useRef<HTMLInputElement>(null);
+  const revisionRef = useRef<HTMLInputElement>(null);
+  const pasteRef = useRef<HTMLTextAreaElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLButtonElement>(null);
   const patch = useCallback((next: Partial<ReaderState>) => {
     setState((prev) => ({ ...prev, ...next }));
+    setResult(null); setDiffs(null); setSelected(null); setError(""); setPhase("idle"); setToast("");
   }, []);
 
   const flash = useCallback((message: string) => {
@@ -88,13 +93,14 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     toastTimer.current = setTimeout(() => setToast(""), 5000);
   }, []);
 
-  const MIN_CHARS = 40;
-  const compare = Boolean(state.fileB || state.pasteB.trim().length >= MIN_CHARS);
-  const hasInput = Boolean(state.fileA) || state.pasteA.trim().length >= MIN_CHARS;
+  const compare = state.compare;
+  const needsRevision = compare && state.mode === "file" && Boolean(state.fileA) && !state.fileB;
+  const hasInput = state.mode === "file" ? Boolean(state.fileA) : Boolean(state.pasteA.trim());
 
   const working = phase === "reading" || phase === "reviewing";
 
   const reset = useCallback(() => {
+    if (fileRef.current) fileRef.current.value = "";
     setState(EMPTY);
     setPhase("idle");
     setProgress(0);
@@ -110,7 +116,8 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
   }, [flash, strings.clearDone]);
 
   const loadSample = useCallback(() => {
-    patch({ mode: "paste", compare: false, pasteA: SAMPLE_CONTRACT, pasteB: "" });
+    if (fileRef.current) fileRef.current.value = "";
+    patch({ mode: "paste", compare: true, pasteA: SAMPLE_CONTRACT, pasteB: SAMPLE_REVISED, fileA: null, fileB: null });
     setResult(null);
     setDiffs(null);
     setPhase("idle");
@@ -120,6 +127,13 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
 
   const run = useCallback(async () => {
     if (working) return;
+    if (!hasInput) {
+      if (state.mode === "file") fileRef.current?.click();
+      else pasteRef.current?.focus();
+      return;
+    }
+    if (needsRevision) { revisionRef.current?.click(); return; }
+    setToast(""); setRevisedText(""); setSourceTab("original");
     setError("");
     setResult(null);
     setDiffs(null);
@@ -130,7 +144,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     try {
       let textA = "";
       let textB = "";
-      if (state.fileA) {
+      if (state.mode === "file" && state.fileA) {
         textA = await extractContractFile(state.fileA);
         setSourceText(textA);
         setProgress(40);
@@ -150,23 +164,23 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
       setStage(compare ? strings.comparing : strings.finding);
       await new Promise((resolve) => setTimeout(resolve, 250));
       if (!textA || textA.trim().length < 80) throw new Error(strings.tooShort);
-      const review = reviewContract(textA, state.fileA ? state.fileA.name : "Pasted contract");
+      if (compare && textB.trim().length < 80) throw new Error(strings.compareRequired);
+      const review = reviewContract(textA, state.mode === "file" && state.fileA ? state.fileA.name : "Pasted contract");
       setResult(review);
       if (compare) {
-        if (!textB || textB.trim().length < 80) throw new Error(strings.compareRequired);
         setDiffs(compareVersions(textA, textB));
       }
       setProgress(100);
       setPhase("done");
       setStage("");
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "auto", block: "start" }));
     } catch (err) {
       setPhase("error");
       setProgress(0);
       setStage("");
       setError(err instanceof Error ? err.message : strings.readError);
     }
-  }, [state, strings, working]);
+  }, [state, strings, working, compare, hasInput, needsRevision]);
 
   const download = useCallback(() => {
     if (!result) return;
@@ -213,12 +227,12 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     (files: FileList | null) => {
       if (!files?.length) return;
       if (files.length >= 2) {
-        patch({ fileA: files[0], fileB: files[1], compare: true });
+        patch({ mode: "file", fileA: files[0], fileB: files[1], compare: true });
       } else {
-        patch({ fileA: files[0] });
+        patch({ mode: "file", fileA: files[0], ...(state.compare ? {} : { fileB: null }) });
       }
     },
-    [patch],
+    [patch, state.compare],
   );
 
   const grouped = useMemo(() => {
@@ -233,7 +247,15 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
 
   const excerptCount = result ? result.excerpts.length : 0;
   const changeCount = diffs ? diffs.filter((row) => row.kind !== "unchanged").length : 0;
-  const sourceLines = (sourceTab === "original" ? sourceText : revisedText).split("\n");
+  const focusSource = () => requestAnimationFrame(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    panel.focus({preventScroll: true});
+    panel.scrollIntoView({block: "start"});
+    const pre = panel.querySelector("pre");
+    const hit = pre?.querySelector("mark");
+    if (pre) pre.scrollTop = hit ? Math.max(0, hit.offsetTop - pre.clientHeight / 3) : 0;
+  });
 
   return (
     <div
@@ -243,17 +265,17 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
       data-state={phase === "done" ? "success" : phase === "error" ? "error" : working ? "working" : "idle"}
     >
       <p className="reader-privacy" data-tool-status role="status">
-        {toast || (working ? stage || strings.working : error ? error : strings.localNote)}
+        {toast || (working ? stage || strings.working : strings.localNote)}
       </p>
 
-      <div className="reader-inputs">
+      <div className="reader-inputs" inert={working}>
         <div className="reader-modes" role="tablist" aria-label={strings.modeFile}>
           <button
             type="button"
             role="tab"
             aria-selected={state.mode === "file"}
             className={state.mode === "file" ? "mode-tab is-active" : "mode-tab"}
-            onClick={() => patch({ mode: "file" })}
+            onClick={() => state.mode !== "file" && patch({ mode: "file" })}
           >
             {strings.modeFile}
           </button>
@@ -262,21 +284,22 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
             role="tab"
             aria-selected={state.mode === "paste"}
             className={state.mode === "paste" ? "mode-tab is-active" : "mode-tab"}
-            onClick={() => patch({ mode: "paste" })}
+            onClick={() => state.mode !== "paste" && patch({ mode: "paste" })}
           >
             {strings.modePaste}
           </button>
         </div>
 
         <div className="reader-files" hidden={state.mode !== "file"}>
-            <label className="reader-drop ss-drop" data-primary-upload>
+            <label className="reader-drop ss-drop" data-primary-upload onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!working) pickFiles(event.dataTransfer.files); }}>
               <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
                 <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
               </svg>
-              <span className="reader-drop-text">{state.fileA ? `${strings.selectedFile}: ${state.fileA.name}` : strings.dropFile}</span>
+              <span className="reader-drop-text">{state.fileA ? `${strings.selectedFile}: ${state.fileA.name}` : compare ? "Original contract" : strings.dropFile}</span>
               <span className="ss-primary ss-secondary reader-choose">{state.fileA ? strings.changeFile : strings.chooseFile}</span>
               <input
+                ref={fileRef}
                 type="file"
                 className="reader-file-input"
                 accept=".pdf,.docx,.txt,.md,application/pdf"
@@ -288,6 +311,22 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 }}
               />
             </label>
+            {compare && <label className="reader-drop ss-drop" onDragOver={event => event.preventDefault()} onDrop={event => {
+              event.preventDefault();
+              const file = event.dataTransfer.files[0];
+              if (file && !working) patch({ fileB: file });
+            }}>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <span className="reader-drop-text">{state.fileB ? strings.selectedSecondFile + ": " + state.fileB.name : "Revised contract"}</span>
+              <span className="ss-primary ss-secondary reader-choose">{state.fileB ? strings.changeFile : strings.chooseSecondFile}</span>
+              <input ref={revisionRef} type="file" className="reader-file-input" accept=".pdf,.docx,.txt,.md,application/pdf" onChange={event => {
+                const file = event.target.files?.[0];
+                if (file) patch({ fileB: file });
+              }} />
+            </label>}
           </div>
 
           <div className="reader-pastes" hidden={state.mode !== "paste"}>
@@ -295,11 +334,12 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
               <span className="ss-field-label">{strings.pasteLabel}</span>
               <textarea
                 data-tool-input="contract-text"
+                ref={pasteRef}
                 data-primary-paste
                 rows={6}
                 value={state.pasteA}
                 placeholder={strings.pastePlaceholder}
-                onChange={(event) => patch({ pasteA: event.target.value })}
+                onChange={(event) => patch({ pasteA: event.target.value, ...(event.target.value ? { mode: "paste" as const } : {}) })}
               />
             </label>
             <label className="reader-paste" hidden={!state.compare}>
@@ -309,7 +349,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 rows={6}
                 value={state.pasteB}
                 placeholder={strings.secondPastePlaceholder}
-                onChange={(event) => patch({ pasteB: event.target.value })}
+                onChange={(event) => patch({ pasteB: event.target.value, ...(event.target.value ? { mode: "paste" as const, compare: true } : {}) })}
               />
             </label>
           </div>
@@ -323,7 +363,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
             aria-disabled={working ? true : undefined}
             aria-busy={working}
           >
-            {working ? strings.working : hasInput ? (compare ? strings.runCompare : strings.runReview) : strings.addContract}
+            {working ? strings.working : needsRevision ? strings.chooseSecondFile : hasInput ? (compare ? strings.runCompare : strings.runReview) : compare ? (state.mode === "file" && state.fileB ? strings.chooseFile : strings.addBothContracts) : strings.addContract}
           </button>
           <details className="reader-advanced">
             <summary>{strings.moreOptions}</summary>
@@ -366,31 +406,25 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
             </div>
           </div>
 
+          {toast && <p className="reader-toast" aria-hidden="true">{toast}</p>}
           {selected ? (
-            <div className="reader-source">
+            <div className="reader-source" id="reader-source-panel" ref={panelRef} role="region" tabIndex={-1} aria-label={strings.sourceTitle}>
               <div className="reader-source-head">
                 <p>{strings.sourceTitle}</p>
                 {revisedText ? (
                   <div className="reader-source-tabs">
-                    <button type="button" aria-pressed={sourceTab === "original"} onClick={() => setSourceTab("original")}>
+                    <button type="button" aria-pressed={sourceTab === "original"} onClick={() => { setSourceTab("original"); focusSource(); }}>
                       {strings.sourceOriginal}
                     </button>
-                    <button type="button" aria-pressed={sourceTab === "revised"} onClick={() => setSourceTab("revised")}>
+                    <button type="button" aria-pressed={sourceTab === "revised"} onClick={() => { setSourceTab("revised"); focusSource(); }}>
                       {strings.sourceRevised}
                     </button>
                   </div>
                 ) : null}
-                <button type="button" className="reader-source-close" onClick={() => setSelected(null)}>{strings.closeSource}</button>
+                <button type="button" className="reader-source-close" onClick={() => { setSelected(null); requestAnimationFrame(() => returnTo.current?.focus()); }}>{strings.closeSource}</button>
               </div>
               <pre className="reader-source-text">
-                {sourceLines.map((line, index) => {
-                  const hit = sourceTab === "original" && selected && line.includes(selected.text);
-                  return hit ? (
-                    <mark key={index}>{line}</mark>
-                  ) : (
-                    <span key={index}>{line + "\n"}</span>
-                  );
-                })}
+                {sourceTab === "original" ? <>{sourceText.slice(0, selected.start)}<mark>{sourceText.slice(selected.start, selected.end)}</mark>{sourceText.slice(selected.end)}</> : revisedText}
               </pre>
             </div>
           ) : null}
@@ -407,23 +441,19 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                   <ul>
                     {group.items.map((item) => (
                       <li key={item.id} data-clause-tab>
-                        <span
-                          className="reader-excerpt"
-                          data-source-excerpt
-                          title={strings.showExcerpt}
-                          tabIndex={0}
-                          onClick={() => {
+                        <button type="button" className="reader-open-source"
+                          aria-expanded={selected?.id === item.id}
+                          aria-controls={selected?.id === item.id ? "reader-source-panel" : undefined}
+                          onClick={event => {
+                            returnTo.current = event.currentTarget;
                             setSelected(item);
                             setSourceTab("original");
+                            focusSource();
                           }}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              setSelected(item);
-                              setSourceTab("original");
-                            }
-                          }}
-                        >{item.text}</span>
+                        >
+                          <span className="reader-excerpt" data-source-excerpt>{item.text}</span>
+                          <span className="reader-go-source">{strings.showExcerpt}</span>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -449,11 +479,11 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                     if (row.kind === "unchanged") return null;
                     return (
                       <tr key={row.id} data-diff={row.kind}>
-                        <td>
+                        <td data-column={strings.originalColumn}>
                           {row.before ?? ""}
                           {row.kind === "changed" ? <span className="reader-diff__kind">{strings.changed}</span> : null}
                         </td>
-                        <td>{row.after ?? ""}</td>
+                        <td data-column={strings.revisedColumn}>{row.after ?? ""}</td>
                       </tr>
                     );
                   })}
@@ -471,9 +501,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
         </div>
       ) : null}
 
-      {toast ? (
-        <p className="reader-toast" role="status" aria-live="polite">{toast}</p>
-      ) : null}
+
     </div>
   );
 }

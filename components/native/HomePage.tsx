@@ -91,7 +91,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="acr-tool-area" id="tool">
             <ContractReader strings={DEFAULT_UI_STRINGS} />
           </div>
-          <p className="acr-tool-note">Your free read stays on this device.</p>
         </div>
 
         <div className="acr-shell acr-row acr-row--steps">
@@ -146,8 +145,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="acr-col acr-col--table">
             <table className="acr-table ss-scroll">
               <caption className="acr-table__caption">
-                {section("compare")?.table?.caption}{" "}
-                <time dateTime={section("compare")?.table?.lastCheckedAt}>15 December 2026</time>
+                {section("compare")?.table?.caption}
               </caption>
               <thead>
                 <tr>

@@ -7,6 +7,24 @@ function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
 }
 
+function Guidance({ group }: { group: NativeRouteProps["content"]["sections"][number] | undefined }) {
+  if (!group) return null;
+  return (
+    <div className="acr-prose">
+      <h2>{group.title}</h2>
+      <p>{inline(group.body ?? "", group.id)}</p>
+      {!!group.items?.length && <dl className="acr-guidance">
+        {group.items.map((item, index) => (
+          <div key={index}>
+            <dt>{item.title}</dt>
+            <dd>{inline(item.body ?? "", group.id + "-" + index)}</dd>
+          </div>
+        ))}
+      </dl>}
+    </div>
+  );
+}
+
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const what = section(content, "what-to-write");
   const limits = section(content, "limits");
@@ -28,16 +46,8 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               <h2 className="acr-h2">Write to us</h2>
               <ContactForm />
             </div>
-            <div className="acr-contact__aside">
-              <div className="acr-prose">
-                <h2>{what?.title}</h2>
-                <p>{inline(what?.body ?? "", "wtw")}</p>
-              </div>
-              <div className="acr-prose">
-                <h2>{limits?.title}</h2>
-                <p>{inline(limits?.body ?? "", "lim")}</p>
-              </div>
-            </div>
+            <div className="acr-contact__aside"><Guidance group={what} /></div>
+            <div className="acr-contact__limits"><Guidance group={limits} /></div>
           </div>
         </section>
 
