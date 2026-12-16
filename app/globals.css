@@ -316,7 +316,7 @@ body { margin: 0; }
 .contract-reader .reader-privacy { text-align: center; font-size: 15px; line-height: 1.5; color: #544951; }
 .contract-reader .reader-modes { justify-self: center; }
 .contract-reader .mode-tab { min-height: 44px; border-radius: 8px; padding: 10px 20px; font-size: 15px; }
-.contract-reader .mode-tab.is-active, .contract-reader .reader-source-tabs button[aria-pressed=true] { background: var(--accent); color: white; border-color: var(--accent); }
+.contract-reader .mode-tab.is-active, .contract-reader .reader-source-tabs button[aria-pressed=true] { background: #fae7f0; color: #88103f; border-color: var(--accent); font-weight: 600; }
 .contract-reader .reader-files { grid-template-columns: minmax(0,1fr); }
 .contract-reader .reader-files .reader-drop { display: flex; min-width: 0; width: 100%; gap: 16px; min-height: clamp(220px,29vh,320px); padding: 24px; background: #fdfafb; border: 2px dashed #b48299; border-radius: 12px; }
 .contract-reader .reader-files:has(> .reader-drop + .reader-drop) { grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 18px; }
