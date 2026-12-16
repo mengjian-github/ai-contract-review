@@ -1,9 +1,5 @@
-// AI Contract Review — the site's own Worker API.
-// Free-first launch: sign-in and payments are deferred (lib/site-config.json
-// freeFirstLaunch), so their routes answer honest not-connected states while
-// the local reader runs entirely in the browser. The contact form stores in
-// D1. No route ever stores contract text or review results.
-
+import { auth } from './google.mjs';
+// The local reader stays anonymous. No contract text is stored.
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
 function json(status, body) {
@@ -58,13 +54,7 @@ export async function handleApi(request, env) {
   const path = url.pathname.replace(/\/+$/, "");
   const method = request.method.toUpperCase();
 
-  // Sign in (Google) — deferred at this launch; the header renders no
-  // sign-in control until it connects.
-  if (path === "/api/auth/config") return json(200, { googleEnabled: false, deferred: ["google_sign_in"] });
-  if (path === "/api/auth/google/start" || path === "/api/auth/google/callback")
-    return json(503, { ok: false, error: "sign_in_not_connected", detail: "Google sign-in is not available yet." });
-  if (path === "/api/auth/me") return json(200, { user: null });
-  if (path === "/api/auth/logout") return json(200, { ok: true });
+  if (path.startsWith("/api/auth/")) return auth(request, env, path);
 
   // Payments (Stripe) — not connected at this launch.
   if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });

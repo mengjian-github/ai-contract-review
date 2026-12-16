@@ -61,7 +61,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://aicontractreview.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
 
