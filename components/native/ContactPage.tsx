@@ -8,8 +8,8 @@ function section(content: NativeRouteProps["content"], id: string) {
 }
 
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
-  const what = section(content, "what-to-write");
-  const limits = section(content, "limits");
+  const writeAbout = section(content, "write-about");
+  const notCovered = section(content, "not-covered");
 
   return (
     <div className="acr-page">
@@ -29,22 +29,40 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               <ContactForm />
             </div>
             <div className="acr-contact__aside">
-              <div className="acr-prose">
-                <h2>{what?.title}</h2>
-                <p>{inline(what?.body ?? "", "wtw")}</p>
-              </div>
-              <div className="acr-prose">
-                <h2>{limits?.title}</h2>
-                <p>{inline(limits?.body ?? "", "lim")}</p>
-              </div>
+              {writeAbout ? (
+                <div className="acr-prose">
+                  <h2>{writeAbout.title}</h2>
+                  <p>{inline(writeAbout.body ?? "", "wa")}</p>
+                  {writeAbout.items?.length ? (
+                    <ul className="acr-points">
+                      {writeAbout.items.map((it) => (
+                        <li key={it.title ?? it.body}>
+                          {it.title ? <strong>{it.title}</strong> : null}
+                          {it.title && it.body ? " — " : null}
+                          {it.body ? inline(it.body, `${writeAbout.id}-it`) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : null}
+              {notCovered ? (
+                <div className="acr-prose">
+                  <h2>{notCovered.title}</h2>
+                  <p>{inline(notCovered.body ?? "", "nc")}</p>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
 
         <section className="acr-row acr-row--accent">
           <div className="acr-shell acr-inner acr-closing">
-            <p>Not sure what a clause in your contract means? The free reader shows you, right in your browser.</p>
-            <a className="acr-btn" href="/">
+            <p>
+              Not sure what a clause in your own contract means? The free reader extracts the key
+              terms in your browser, before you write to anyone.
+            </p>
+            <a className="acr-tool-link" href="/">
               Review my contract free
             </a>
           </div>

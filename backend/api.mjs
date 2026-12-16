@@ -1,4 +1,5 @@
 // AI Contract Review — the site's own Worker API.
+import { handlePayPlan, handlePayStatus, handleCheckout, handleWebhook, handlePayReturn } from "./pay.mjs";
 // Free-first launch: sign-in and payments are deferred (lib/site-config.json
 // freeFirstLaunch), so their routes answer honest not-connected states while
 // the local reader runs entirely in the browser. The contact form stores in
@@ -14,15 +15,7 @@ function tooMany() {
   return json(429, { ok: false, error: "rate_limited", detail: "Too many messages from this address. Try again later." });
 }
 
-// The plans this site sells once payments connect. Numbers mirror the
-// approved pricing contract (content/pricing.json); /api/pay/plan is read by
-// QA and the owner's revenue tooling.
-const PLANS = {
-  free: { tierId: "free", name: "Free", priceUsd: 0, period: "lifetime", deepReviews: 0 },
-  plus: { tierId: "plus", name: "Plus", priceUsd: 12, introUsd: 1, period: "monthly", deepReviews: 10, reviewUnit: "billing month" },
-  "plus-annual": { tierId: "plus-annual", name: "Plus, yearly", priceUsd: 120, period: "yearly", priceUsdPerMonth: 10, deepReviews: 10, reviewUnit: "billing month" },
-  "single-review": { tierId: "single-review", name: "Single Review", priceUsd: 19, period: "one-time", deepReviews: 1, reviewUnit: "lifetime" },
-};
+
 
 async function handleContact(request, env) {
   if (request.method !== "POST") return json(405, { ok: false, error: "method_not_allowed" });
@@ -66,13 +59,14 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/me") return json(200, { user: null });
   if (path === "/api/auth/logout") return json(200, { ok: true });
 
-  // Payments (Stripe) — not connected at this launch.
-  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });
-  if (path === "/api/pay/status") return json(200, { keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal")
-    return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
-  if (path === "/api/pay/webhook") return json(503, { ok: false, error: "payment_not_connected" });
-  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
+  // Payments (Stripe) — backend/pay.mjs picks key and price ids by environment.
+  if (path === "/api/pay/plan") return handlePayPlan(env);
+  if (path === "/api/pay/status") return handlePayStatus(env);
+  if (path === "/api/pay/checkout") return handleCheckout(request, env, url);
+  if (path === "/api/pay/portal")
+    return json(503, { ok: false, error: "payment_not_connected", detail: "No billing portal yet. Manage your subscription from Stripe." });
+  if (path === "/api/pay/webhook") return handleWebhook(request, env);
+  if (path === "/api/pay/return") return handlePayReturn(url);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
   // every review route answers auth_required rather than pretending.

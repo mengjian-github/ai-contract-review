@@ -51,7 +51,7 @@ function HomeSection({
   }
   if (id === "how-it-works" && steps) {
     return (
-      <section className="acr-row acr-row--steps">
+      <section className="acr-row acr-row--steps" id="how-it-works">
         <SectionProse title={title} body={body} />
         <ol className="acr-steps">
           {steps.map((s, i) => (
@@ -71,7 +71,7 @@ function HomeSection({
   }
   if (id === "limits" && items) {
     return (
-      <section className="acr-row acr-row--limits">
+      <section className="acr-row acr-row--limits" id="limits">
         <SectionProse title={title} body={body} />
         <div className="acr-boundary-list">
           {items.map((it) => (
@@ -126,7 +126,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {c.sections.map((s) => (
             <HomeSection key={s.id} {...s} />
           ))}
-          <section className="acr-row acr-row--faq">
+          <section className="acr-row acr-row--faq" id="faq">
             <div className="acr-col acr-col--faq">
               <div className="acr-faq">
                 {c.faq?.map((f) => (

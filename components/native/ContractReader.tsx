@@ -320,7 +320,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
             className="ss-primary primary reader-run"
             data-jtbd-action="review"
             onClick={run}
-            aria-disabled={working ? true : undefined}
+            aria-disabled={!hasInput || working ? true : undefined}
             aria-busy={working}
           >
             {working ? strings.working : hasInput ? (compare ? strings.runCompare : strings.runReview) : strings.addContract}
@@ -332,9 +332,12 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 <span className="reader-check" aria-hidden="true">{state.compare ? "✓" : ""}</span>
                 {strings.compareToggle}
               </button>
-              <button type="button" className="reader-toggle" onClick={loadSample}>{strings.sample}</button>
             </div>
           </details>
+          <div className="reader-example-row">
+            <button type="button" className="reader-toggle" onClick={loadSample} data-shipsite-example>{strings.sample}</button>
+            <span className="reader-toggle reader-example-credit" data-shipsite-example-credit>{strings.sampleCredit}</span>
+          </div>
         </div>
         {state.compare ? <p className="reader-hint">{strings.compareHint}</p> : null}
 

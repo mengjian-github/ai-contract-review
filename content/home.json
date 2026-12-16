@@ -2,7 +2,7 @@
   "title": "AI Contract Review – Free, Private, Nothing Uploaded",
   "description": "Free AI contract review that runs in your browser. Extract amounts, dates, renewal and termination clauses with exact source excerpts. No upload, no sign-up.",
   "h1": "AI Contract Review",
-  "heroText": "Paste a contract or drop in a file, and AI Contract Review pulls out the amounts, dates, auto-renewal clause and termination clause worth checking before you sign. Everything runs in your browser: your file is read on your own device and never uploaded, with no sign-up and no usage count. To see how each finding is produced, read [how the extraction works](/methodology/); if the document in front of you is an offer letter, start with the [employment contract checklist](/guides/employment-contract/).",
+  "heroText": "Paste a contract or drop in a file, and AI Contract Review pulls out the amounts, dates, auto-renewal clause and termination clause worth checking before you sign. Everything runs in your browser: your file is read on your own device and never uploaded, with no sign-up and no usage count.",
   "ctas": [
     {
       "label": "See what the paid plan adds",
@@ -14,12 +14,12 @@
     {
       "id": "tool",
       "title": "Start your review",
-      "body": "The reviewer is ready below. For a guided walkthrough of what to check in each clause type, the [contract reading guides](/guides/) cover the situations people bring here most."
+      "body": "The reviewer is ready below."
     },
     {
       "id": "how-it-works",
       "title": "How a review runs",
-      "body": "A review takes about a minute, and every step happens on your device.",
+      "body": "The reviewer is ready below. Drop in your own document and read what it finds before you sign.",
       "steps": [
         {
           "title": "Add the contract",
@@ -87,7 +87,7 @@
     },
     {
       "question": "Who runs AI Contract Review?",
-      "answer": "An independent site run by its owner, with no law firm behind it and no affiliation with the services named on this page. The [about page](/about/) describes what the site does and does not do, and the [methodology page](/methodology/) explains how findings are produced and corrected."
+      "answer": "An independent site run by its owner, with no law firm behind it and no affiliation with the services named on this page. This page describes what the site does and does not do, and the reviewer below shows exactly how findings are produced."
     }
   ],
   "schema": {

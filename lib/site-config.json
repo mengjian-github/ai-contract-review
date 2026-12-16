@@ -5,6 +5,7 @@
   "domain": "aicontractreview.net",
   "language": "en",
   "locales": [],
+  "analyticsTags": {},
   "routes": [
   {
     "path": "/",

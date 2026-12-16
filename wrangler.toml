@@ -43,6 +43,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+# Preview charges with the Stripe test keys (secret PAYMENT_TEST_SECRET_KEY).
+PAYMENT_KEY_NAME = "PAYMENT_TEST_SECRET_KEY"
+STRIPE_PRICE_PRO = "price_1Un9q2GILeKe9UoaFdOYHNNM"
+STRIPE_PRICE_PRO_ANNUAL = "price_1Un9q3GILeKe9Uoa1zkVrMsE"
+STRIPE_PRICE_STUDIO = "price_1Un9q4GILeKe9UoaDFfV6Nhx"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1Un9q5GILeKe9Uoa2DZyAX2e"
 
 [env.production]
 name = "ai-contract-review"
@@ -64,6 +70,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+# Production charges with the live keys (secret PAYMENT_SECRET_KEY).
+PAYMENT_KEY_NAME = "PAYMENT_SECRET_KEY"
+STRIPE_PRICE_PRO = "price_1Un9q8GILeKe9UoaKPX5itZO"
+STRIPE_PRICE_PRO_ANNUAL = "price_1Un9q8GILeKe9UoafPyCTo4m"
+STRIPE_PRICE_STUDIO = "price_1Un9qAGILeKe9UoazOSkpbta"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1Un9qBGILeKe9Uoa7IijO3uP"
 
 [[env.preview.d1_databases]]
 binding = "DB"
