@@ -67,6 +67,7 @@
 .acr-mobile-menu a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 @media (max-width: 820px) {
   .acr-nav, .acr-header__action { display: none; }
+  .acr-header__inner > [data-shipsite-account] { display: none !important; }
   .acr-menu-button { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 9px; padding: 10px 14px; min-height: 44px; font-size: 16px; cursor: pointer; }
   .acr-menu-button:hover { border-color: var(--accent); color: var(--accent); }
 }
