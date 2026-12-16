@@ -604,3 +604,24 @@ body { margin: 0; }
   #plans:has(.ss-plans-wrap) + section td[data-column] { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr); width: 100%; gap: 10px; font-size: 14px; }
   #plans:has(.ss-plans-wrap) + section td[data-column]::before { content: attr(data-column); font-weight: 600; }
 }
+
+/* Keep file selection in its drop area. The review action appears when ready. */
+.contract-reader .reader-files .reader-drop { gap: 18px; cursor: default; }
+.contract-reader .reader-files:has(> .reader-drop + .reader-drop) .reader-drop { display: flex; }
+.contract-reader .reader-file-label { cursor: pointer; display: grid; justify-items:center; gap:14px; width:100%; min-width:0; align-content:center; }
+.contract-reader .reader-files .reader-open-file { min-width: min(220px,100%); max-width:100%; min-height:56px; padding:12px 28px; font-size:18px; font-weight:650; line-height:1.35; color:#fff; background:#a20b50; border:2px solid transparent; border-radius:10px; }
+.contract-reader .reader-files .reader-open-file:hover { background:#81093f; }
+.contract-reader .reader-actions:not(:has(.reader-run)) { display:flex; justify-content:center; }
+.contract-reader .reader-actions:not(:has(.reader-run)) .reader-advanced summary { margin-inline:auto; padding-block:9px; }
+.contract-reader .reader-actions:not(:has(.reader-run)) .reader-advanced-actions { justify-content:center; }
+.contract-reader .reader-actions .reader-run:disabled { color:#66555e; background:#f0e9ed; border-color:transparent; cursor:default; }
+.contract-reader .reader-diff .reader-absent { font-size:.94em; color:#645561; font-style:italic; }
+.contract-reader .reader-diff td mark { background:#ffe2e6; color:#7b1839; font-weight:700; padding:.03em .13em; border-radius:3px; box-decoration-break:clone; }
+.contract-reader .reader-diff td + td mark { background:#c9f3e2; color:#0b5343; }
+.contract-reader .reader-diff { margin-block:22px; }
+.contract-reader .reader-diff h3 { margin:0 0 14px; line-height:1.3; }
+@media(max-width:600px){
+ .contract-reader .reader-files .reader-open-file { min-width:0; width:100%; min-height:50px; padding:10px 8px; font-size:16px; }
+ .contract-reader .reader-file-label { gap:10px; }
+ .contract-reader .reader-inputs .reader-advanced-actions { display:grid; }
+}
