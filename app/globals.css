@@ -206,7 +206,7 @@
 .reader-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .reader-group li { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .reader-excerpt { font-size: 15px; line-height: 1.55; padding: 10px 12px; display: block; width: 100%; box-sizing: border-box; }
-.reader-go-source { border: 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; padding: 6px 0; min-height: 44px; cursor: pointer; }
+.reader-go-source { border: 0; background: var(--surface); color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; padding: 6px 12px; min-height: 44px; border-radius: 7px; cursor: pointer; }
 .reader-go-source:hover { color: var(--accent-hover); }
 .reader-empty { color: var(--muted); font-size: 15px; margin: 0; }
 .reader-diff h3 { font-size: 18px; margin: 0 0 10px; }
