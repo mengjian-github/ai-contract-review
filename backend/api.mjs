@@ -83,10 +83,32 @@ export async function handleApi(request, env) {
 
   if (path === "/api/_site/contact") return handleContact(request, env);
 
-  // Site events (shipsite kit): accept-and-drop in aggregate mode. Nothing is
-  // stored and no identifier is retained; the response only acknowledges.
+  // Site events (shipsite kit): each browser event lands in shipsite_events at
+  // the moment it happens, in the contract shape. purchase, refund and
+  // checkout_* events stay platform-side and are refused here.
   if (path === "/api/_site/events" && method === "POST") {
-    try { await request.json(); } catch { /* a malformed event is dropped */ }
+    let data;
+    try {
+      data = await request.json();
+    } catch {
+      return json(400, { ok: false, error: "bad_request", detail: "Expected a JSON body." });
+    }
+    const events = Array.isArray(data?.events) ? data.events : [data];
+    if (!env.DB) return json(503, { ok: false, error: "storage_not_connected" });
+    const stmt = env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)");
+    const occurredAt = new Date().toISOString();
+    for (const event of events) {
+      const name = typeof event?.name === "string" ? event.name : "";
+      if (!name || name === "purchase" || name === "refund" || name.startsWith("checkout_")) {
+        return json(400, { ok: false, error: "event_refused", detail: `Event name not accepted: ${name || "(empty)"}.` });
+      }
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      const id = "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const props = event.props === undefined ? null : JSON.stringify(event.props);
+      const sid = typeof event.sid === "string" ? event.sid : null;
+      const eventPath = typeof event.path === "string" ? event.path : null;
+      await stmt.bind(id, name, eventPath, props, occurredAt, sid).run();
+    }
     return new Response(null, { status: 204 });
   }
 
