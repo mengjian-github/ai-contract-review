@@ -503,13 +503,16 @@ body { margin: 0; }
 .acr-page .acr-boundary__tag { width: 4px; border-radius: 4px; }
 .acr-page .acr-boundary h3 { font-size: 18px; line-height: 1.35; margin-block: 0 6px; }
 .acr-page .acr-boundary p { font-size: 16px; line-height: 1.58; }
-.acr-page .acr-shell.acr-row--compare { grid-template-columns: minmax(0, .9fr) minmax(0,1.46fr); gap: clamp(24px,3vw,40px); align-items: center; }
+.acr-page .acr-shell.acr-row--compare, .acr-page .acr-shell.acr-deep .acr-prose { grid-template-columns: minmax(0, .9fr) minmax(0,1.46fr); gap: clamp(24px,3vw,40px); }
+.acr-page .acr-shell.acr-row--compare { align-items: center; }
 .acr-page .acr-row--compare .acr-table__caption { padding: 0 0 14px; }
 .acr-page .acr-row--compare .acr-table :is(th,td) { line-height: 1.5; }
 .acr-page .acr-row--compare .acr-table :is(th,td):first-child { overflow-wrap: normal; }
-.acr-page .acr-shell.acr-deep { margin-block: 16px; text-align: left; }
-.acr-page .acr-shell.acr-deep .acr-prose { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: clamp(24px,3vw,48px); margin-inline: 0; width: 100%; max-width: none; }
+.acr-page .acr-shell.acr-deep { margin-block: 16px; padding-inline: 0; text-align: left; }
+.acr-page .acr-shell.acr-deep .acr-prose { display: grid; margin-inline: 0; width: 100%; max-width: none; }
 .acr-page .acr-shell.acr-deep .acr-prose :is(h2,p) { margin: 0; max-width: none; }
+.acr-page .acr-shell.acr-deep h2 { padding-inline-start: clamp(20px, 4vw, 40px); }
+.acr-page .acr-shell.acr-deep p { padding-inline-end: clamp(20px, 4vw, 40px); }
 .acr-page .acr-shell.acr-row--faq { max-width: 920px; }
 .acr-page .acr-shell.acr-row--faq .acr-col--lead { text-align: center; text-wrap: balance; }
 .acr-page .acr-row--faq .acr-faq { gap: 12px; margin: 0; }
@@ -529,6 +532,7 @@ body { margin: 0; }
   .acr-page .acr-contact { grid-template-columns: minmax(0,1fr); max-width: 670px; }
   .acr-page .acr-contact__aside { padding-top: 0; }
   .acr-page .acr-shell.acr-deep .acr-prose { display: block; }
+  .acr-page .acr-shell.acr-deep :is(h2,p) { padding-inline: clamp(20px, 4vw, 40px); }
   .acr-page .acr-shell.acr-deep .acr-prose h2 { margin-bottom: 12px; }
 }
 @media (max-width: 660px) {

@@ -92,8 +92,8 @@ export async function handleApi(request, env) {
       if (!name || name === "purchase" || name === "refund" || name.startsWith("checkout_")) {
         return json(400, { ok: false, error: "event_refused", detail: `Event name not accepted: ${name || "(empty)"}.` });
       }
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      const id = "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      const bytes = crypto.getRandomValues(new Uint8Array(8));
+      const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
       const props = event.props === undefined ? null : JSON.stringify(event.props);
       const sid = typeof event.sid === "string" ? event.sid : null;
       const eventPath = typeof event.path === "string" ? event.path : null;

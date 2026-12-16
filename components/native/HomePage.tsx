@@ -93,7 +93,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
-        <div className="acr-shell acr-row acr-row--steps">
+        <div id="how-it-works" className="acr-shell acr-row acr-row--steps">
           <div className="acr-col acr-col--main">
             <div className="acr-prose">
               <h2>{section("how-it-works")?.title}</h2>
@@ -119,7 +119,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </aside>
         </div>
 
-        <div className="acr-shell acr-row acr-row--boundaries">
+        <div id="boundaries" className="acr-shell acr-row acr-row--boundaries">
           <div className="acr-col acr-col--lead">
             <SectionProse title={section("boundaries")?.title} body={section("boundaries")?.body ?? ""} />
           </div>
@@ -138,7 +138,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
-        <div className="acr-shell acr-row acr-row--compare">
+        <div id="compare" className="acr-shell acr-row acr-row--compare">
           <div className="acr-col acr-col--lead">
             <SectionProse title={section("compare")?.title} body={section("compare")?.body ?? ""} />
           </div>
@@ -167,11 +167,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
-        <div className="acr-shell acr-deep">
+        <div id="ai-deep-review" className="acr-shell acr-deep">
           <SectionProse title={section("ai-deep-review")?.title} body={section("ai-deep-review")?.body ?? ""} />
         </div>
 
-        <div className="acr-shell acr-row acr-row--faq">
+        <div id="faq" className="acr-shell acr-row acr-row--faq">
           <div className="acr-col acr-col--lead">
             <SectionProse title={section("faq")?.title} body={section("faq")?.body ?? ""} />
           </div>
@@ -187,11 +187,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
-        <div className="acr-shell acr-closing">
+        <div id="closing" className="acr-shell acr-closing">
           <SectionProse title={section("closing")?.title} body={section("closing")?.body ?? ""} />
           <a className="acr-tool-link" href="#tool">
             Read a contract now
           </a>
+          <small>Last updated <time dateTime="2026-12-16">16 December 2026</time></small>
         </div>
       </main>
       <SiteFooter config={config} />

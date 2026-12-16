@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-16 · 保留双版本对照和原文定位，让变更内容与新旧金额、日期等易于辨别；保留本地处理和导出。 — owner's words: "保留双版本对照和原文定位，让变更内容与新旧金额、日期等易于辨别。保留本地处理和导出。" — examples, not rules: 新旧金额、日期 — why: These are explicit capabilities and presentation goals the operator wants preserved for AI Contract Review. (from owner)
 - 2026-12-16 · 按已准备好的修复提案生成预览：单份合同时主输入区占满可用宽度，恢复结果摘录对比度、长编号折行和手机套餐表布局，保留对比、原文定位、下载及全部其他功能和状态，只出预览等人工验收，不发布、不动自动化。 — owner's words: "只生成预览，等待人工验收，不发布，不调整自动化。" — examples, not rules: 保留两份合同对比、原文定位和下载; 保留其他功能、SEO、用户数据、登录、分析、销售状态、价格和额度 — why: 操作员要求本轮按提案修复并人工验收后再决定发布。 (from owner)
 - 2026-12-16 · This site must offer visitor Google sign-in on every tier including the free one, with anonymous free use staying fully local and no paid requests, and plans, payment settings and the main tool left untouched. — owner's words: "Owner explicitly requires visitor Google login on this site including the free edition. Keep anonymous free use fully local with no paid requests. Do not change plans, payment settings or the main tool." — examples, not rules: /api/auth/config; /api/auth/me; /api/auth/google/start; /api/auth/google/callback — why: The owner explicitly requires Google login for all visitors while keeping the free tier free of paid calls and the product unchanged. (from owner)
 

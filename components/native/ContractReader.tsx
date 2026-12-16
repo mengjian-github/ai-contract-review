@@ -448,7 +448,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
               </span>
             </p>
             <div className="reader-result-actions">
-              <button type="button" className="ss-secondary" onClick={download}>{strings.download}</button>
+              <button type="button" className="ss-secondary" data-shipsite-export="md" onClick={download}>{strings.download}</button>
               <button type="button" className="ss-secondary" onClick={reset}>{strings.clear}</button>
             </div>
           </div>
@@ -513,7 +513,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
 
           {diffs ? (
             <div className="reader-diff" data-diff-table>
-              <h3>Changes by clause</h3>
+              <h3>Changed clauses</h3>
               <table>
                 <thead>
                   <tr>

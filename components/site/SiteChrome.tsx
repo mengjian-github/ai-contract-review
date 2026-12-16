@@ -1,11 +1,10 @@
 "use client";
+import { SiteEvents } from "../SiteEvents";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
-import launch from "@/lib/site-config.json";
-import { AccountArea } from "@/components/AccountArea";
 
 function Mark({ size = 32 }: { size?: number }) {
   return (
@@ -17,7 +16,6 @@ function Mark({ size = 32 }: { size?: number }) {
   );
 }
 
-const loginReleased = !launch.freeFirstLaunch?.deferred.includes("google_sign_in");
 
 export function SiteHeader({ config, route = "/", currentPath }: { config: SiteConfig; route?: string; currentPath?: string }) {
   const pathname = usePathname();
@@ -32,6 +30,7 @@ export function SiteHeader({ config, route = "/", currentPath }: { config: SiteC
   };
   return (
     <header className="acr-header">
+      <SiteEvents />
       <a className="ss-skip-link" href="#main-content">Skip to content</a>
       <div className="acr-shell acr-header__inner">
         <a className="acr-brand" href="/" aria-label="AI Contract Review home">
@@ -48,7 +47,6 @@ export function SiteHeader({ config, route = "/", currentPath }: { config: SiteC
             return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined}>{item.label}</a>;
           })}
         </nav>
-        {loginReleased && <AccountArea />}
         <button className="acr-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? DEFAULT_UI_STRINGS.menuClose : DEFAULT_UI_STRINGS.menuOpen} onClick={() => setOpen((value) => !value)}>
           <span>{open ? "Close" : "Menu"}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={open ? "M4 4l12 12M16 4L4 16" : "M3 5h14M3 10h14M3 15h14"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
