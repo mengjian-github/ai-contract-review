@@ -4,6 +4,8 @@
 // the local reader runs entirely in the browser. The contact form stores in
 // D1. No route ever stores contract text or review results.
 
+import { authConfig, authMe, authGoogleStart, authGoogleCallback, authLogout } from "./auth.mjs";
+
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
 function json(status, body) {
@@ -58,13 +60,15 @@ export async function handleApi(request, env) {
   const path = url.pathname.replace(/\/+$/, "");
   const method = request.method.toUpperCase();
 
-  // Sign in (Google) — deferred at this launch; the header renders no
-  // sign-in control until it connects.
-  if (path === "/api/auth/config") return json(200, { googleEnabled: false, deferred: ["google_sign_in"] });
-  if (path === "/api/auth/google/start" || path === "/api/auth/google/callback")
-    return json(503, { ok: false, error: "sign_in_not_connected", detail: "Google sign-in is not available yet." });
-  if (path === "/api/auth/me") return json(200, { user: null });
-  if (path === "/api/auth/logout") return json(200, { ok: true });
+  // Sign in (Google) — this site's own GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET,
+  // its own same-origin callback, sessions in D1. When the client pair is not
+  // on the Worker yet, the routes answer honestly (config false; start goes
+  // home) instead of a placeholder error.
+  if (path === "/api/auth/config") return authConfig(request, env);
+  if (path === "/api/auth/me") return authMe(request, env);
+  if (path === "/api/auth/google/start") return authGoogleStart(request, env);
+  if (path === "/api/auth/google/callback") return authGoogleCallback(request, env);
+  if (path === "/api/auth/logout") return authLogout(request, env);
 
   // Payments (Stripe) — not connected at this launch.
   if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });

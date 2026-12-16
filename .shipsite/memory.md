@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-16 · This site must offer visitor Google sign-in on every tier including the free one, with anonymous free use staying fully local and no paid requests, and plans, payment settings and the main tool left untouched. — owner's words: "Owner explicitly requires visitor Google login on this site including the free edition. Keep anonymous free use fully local with no paid requests. Do not change plans, payment settings or the main tool." — examples, not rules: /api/auth/config; /api/auth/me; /api/auth/google/start; /api/auth/google/callback — why: The owner explicitly requires Google login for all visitors while keeping the free tier free of paid calls and the product unchanged. (from owner)
 
 ## Never do
 _(none yet)_

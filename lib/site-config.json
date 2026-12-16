@@ -1113,13 +1113,6 @@
     }
   ],
   "footerNote": "AI Contract Review is an independent site run by its owner. Rule-based excerpts and AI explanations are not legal advice or a substitute for a lawyer; no affiliation with any product or law firm named.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-2CC08KRNB6",
     "clarity": "ztpu2i5nsd",
@@ -1128,5 +1121,12 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aicontractreview.net"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
   }
 }
