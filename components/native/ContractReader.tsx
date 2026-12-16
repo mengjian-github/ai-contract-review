@@ -407,17 +407,23 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                   <ul>
                     {group.items.map((item) => (
                       <li key={item.id} data-clause-tab>
-                        <span className="reader-excerpt" data-source-excerpt>{item.text}</span>
-                        <button
-                          type="button"
-                          className="reader-go-source"
+                        <span
+                          className="reader-excerpt"
+                          data-source-excerpt
+                          title={strings.showExcerpt}
+                          tabIndex={0}
                           onClick={() => {
                             setSelected(item);
                             setSourceTab("original");
                           }}
-                        >
-                          {strings.showExcerpt}
-                        </button>
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              setSelected(item);
+                              setSourceTab("original");
+                            }
+                          }}
+                        >{item.text}</span>
                       </li>
                     ))}
                   </ul>
