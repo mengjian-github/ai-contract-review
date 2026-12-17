@@ -51,7 +51,7 @@
 .acr-shell { width: min(1120px, calc(100% - 2 * 24px)); margin-inline: auto; }
 
 /* Header */
-.acr-header { background: var(--surface); border-bottom: 1px solid var(--surface-alt); position: sticky; top: 0; z-index: 30; }
+.acr-header { background: var(--surface); position: sticky; top: 0; z-index: 30; }
 .acr-header__inner { display: flex; align-items: center; gap: 28px; min-height: 64px; padding-block: 10px; }
 .acr-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading-font); font-size: 20px; font-weight: 600; color: var(--text); text-decoration: none; }
 .acr-brand__mark { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; color: var(--accent); }
@@ -61,7 +61,7 @@
 .acr-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .acr-header__action { margin-left: auto; display: flex; align-items: center; }
 .acr-menu-button { display: none; }
-.acr-mobile-menu { border-top: 1px solid var(--surface-alt); padding-block: 10px; }
+.acr-mobile-menu { padding-block: 10px; }
 .acr-mobile-menu nav { display: flex; flex-direction: column; gap: 4px; }
 .acr-mobile-menu a { padding: 12px 8px; text-decoration: none; color: var(--text); border-radius: 8px; }
 .acr-mobile-menu a[aria-current="page"] { color: var(--accent); font-weight: 600; }
@@ -124,7 +124,7 @@
 
 /* FAQ */
 .acr-faq { display: flex; flex-direction: column; gap: 10px; }
-.acr-faq details { background: var(--surface); border-radius: 12px; padding: 6px 20px; }
+.acr-faq details { border-block: none; background: var(--surface); border-radius: 12px; padding: 6px 20px; }
 .acr-faq summary { cursor: pointer; font-weight: 600; font-family: var(--heading-font); font-size: 17px; padding-block: 12px; list-style: revert; }
 .acr-faq summary::-webkit-details-marker { color: var(--accent); }
 .acr-faq details p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
@@ -146,7 +146,7 @@
 .acr-footer__group a { color: var(--text); font-weight: 600; text-decoration: none; }
 .acr-footer__group a:hover { color: var(--accent); }
 .acr-footer__group p { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.acr-footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; border-top: 1px solid var(--surface-alt); padding-block: 20px; color: var(--muted); font-size: 14px; }
+.acr-footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; padding-block: 20px; color: var(--muted); font-size: 14px; }
 .acr-footer__legal p { margin: 0; }
 .acr-footer__legal a { color: var(--muted); }
 
@@ -476,7 +476,7 @@ body { margin: 0; }
 .acr-page .acr-form .acr-btn { margin-top: 10px; min-height: 48px; }
 .acr-page .acr-form__status:empty { min-height: 0; }
 .acr-page .acr-guidance { margin-block: 16px 0; display: grid; gap: 12px; }
-.acr-page .acr-guidance > div { padding-top: 12px; border-top: 1px solid #d8c9d0; }
+.acr-page .acr-guidance > div { padding-top: 12px; }
 .acr-page .acr-guidance dt { font-size: 17px; font-weight: 650; line-height: 1.4; }
 .acr-page .acr-guidance dd { font-size: 15px; line-height: 1.6; margin: 4px 0 0; color: #53474f; }
 .acr-page .acr-contact__limits { grid-column: 1 / -1; }
@@ -577,7 +577,7 @@ body { margin: 0; }
 #plans .ss-plan .ss-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; line-height: 1.15; }
 #plans .ss-plan-amount { font-size: clamp(34px,3vw,44px); font-weight: 650; letter-spacing: -.035em; color: var(--accent); }
 #plans .ss-plan-period { font-size: 14px; font-weight: 500; color: inherit; }
-#plans .ss-plan .plan-terms { min-height: 4.25em; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+#plans .ss-plan .plan-terms { min-height: 4.25em; padding-bottom: 12px; font-size: 14px; font-weight: 600; }
 #plans .ss-plan .plan-terms::first-letter { text-transform: uppercase; }
 #plans .ss-plan > :is(a,.plan-state) { margin-top: auto; }
 #plans .ss-plan > a { display: flex; justify-content: center; align-items: center; width: 100%; color: white; }

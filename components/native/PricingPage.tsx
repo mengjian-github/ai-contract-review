@@ -35,7 +35,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         </section>
 
         <section id="plans" className="acr-row acr-row--single acr-row--alt">
-          <div className="acr-shell">
+          <div className="ss-container">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
             <Plans periods={{ month: "Monthly", year: "Yearly" }}>
