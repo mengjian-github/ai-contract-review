@@ -453,6 +453,7 @@ body { margin: 0; }
 .acr-page .acr-row--accent { padding-block: clamp(36px,4.5vw,58px); }
 .acr-page .acr-row--accent .acr-closing { padding-block: 0; }
 .acr-page .acr-row--accent .acr-closing p { text-wrap: balance; }
+.acr-row--accent .acr-closing p a { color: inherit; text-decoration: underline; }
 .acr-page .acr-row--accent .acr-btn { max-width: 100%; line-height: 1.4; }
 .acr-page .acr-legal { max-width: min(80ch,820px); padding-block: 14px clamp(36px,5vw,72px); }
 .acr-page .acr-legal__section :is(p,li) { line-height: 1.72; }

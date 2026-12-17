@@ -1,4 +1,5 @@
 {
+  "contactEmail": "hello@aicontractreview.net",
   "title": "AI Contract Review – Free, Private, In Your Browser",
   "description": "Review any English contract free in your browser. Extract payment, date, renewal and termination clauses with exact source excerpts. No upload, no sign-up.",
   "brandName": "AI Contract Review",
@@ -1113,6 +1114,7 @@
     }
   ],
   "footerNote": "AI Contract Review is an independent site run by its owner. Rule-based excerpts and AI explanations are not legal advice or a substitute for a lawyer; no affiliation with any product or law firm named.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1120,7 +1122,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2CC08KRNB6",
     "clarity": "ztpu2i5nsd",

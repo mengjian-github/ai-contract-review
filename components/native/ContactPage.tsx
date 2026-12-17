@@ -45,6 +45,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <div className="acr-contact__form">
               <h2 className="acr-h2">Write to us</h2>
               <ContactForm />
+              {config.contactEmail && <p>Or email <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.</p>}
             </div>
             <div id="what-to-write" className="acr-contact__aside"><Guidance group={what} /></div>
             <div id="limits" className="acr-contact__limits"><Guidance group={limits} /></div>

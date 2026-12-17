@@ -52,7 +52,7 @@ export default function LegalPage({
 
         <section className="acr-row acr-row--accent">
           <div className="acr-shell acr-inner acr-closing">
-            <p>{closing?.text ?? "Questions about this page? Write to us and we will answer."}</p>
+            <p>{closing?.text ?? "Questions about this page? Write to us and we will answer."}{config.contactEmail && <> <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></>}</p>
             {closing ? (
               <a className="acr-btn" href={closing.href}>
                 {closing.label}

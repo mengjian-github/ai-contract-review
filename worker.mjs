@@ -214,6 +214,15 @@ function previewHeaders(request, response, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    const incoming = new URL(request.url);
+    if (env.SHIPSITE_ENVIRONMENT === "production" && incoming.hostname.endsWith(".workers.dev") && env.NEXT_PUBLIC_SITE_URL) {
+      const target = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (target.protocol === "https:" && target.hostname !== incoming.hostname) {
+        target.pathname = incoming.pathname;
+        target.search = incoming.search;
+        return Response.redirect(target.href, 301);
+      }
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);

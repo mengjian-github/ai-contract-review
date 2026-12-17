@@ -88,6 +88,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
       </div>
       <div className="acr-shell acr-footer__legal">
+        {config.contactEmail && <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>}
         <p>Plain-language software, independent of any law firm or third-party service.</p>
         <p>© {new Date().getFullYear()} AI Contract Review</p>
         <a href="https://shipsite.ai" rel="noopener noreferrer">Built with ShipSite</a>
