@@ -38,7 +38,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="acr-shell">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
-            <p className="acr-smallprint">Last updated <time dateTime="2026-12-17">17 December 2026</time></p>
             <Plans periods={{ month: "Monthly", year: "Yearly" }}>
               {items.map((item) => {
                 const paid = COMING_SOON.has(item.title);
@@ -54,7 +53,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     </p>
                     <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
                     <p>{inline(item.body, "plan-" + item.title)}</p>
-                    {plus && <p>After launch, cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
+                    {plus && !yearly && <p>After launch, cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
                     {paid ? <p className="plan-state">{item.badge}</p> : <a className="acr-btn" href="/">Start free</a>}
                   </article>
                 );
