@@ -143,7 +143,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <SectionProse title={section("compare")?.title} body={section("compare")?.body ?? ""} />
           </div>
           <div className="acr-col acr-col--table">
-            <table className="acr-table ss-scroll">
+            <div className="ss-scroll" role="region" aria-label={section("compare")?.table?.caption} tabIndex={0}>
+            <table className="acr-table">
               <caption className="acr-table__caption">
                 {section("compare")?.table?.caption}
               </caption>
@@ -164,6 +165,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 

@@ -153,7 +153,6 @@
 @media (max-width: 900px) {
   .acr-row, .acr-row--steps, .acr-footer__top { grid-template-columns: 1fr; }
   .acr-boundary-list { grid-template-columns: 1fr; }
-  .acr-table { display: block; overflow-x: auto; }
 }
 @media (max-width: 480px) {
   .acr-footer__groups { grid-template-columns: 1fr; }
@@ -527,7 +526,6 @@ body { margin: 0; }
   .acr-page .acr-row--steps :is(.acr-steps,.acr-col--aside,.acr-prose) { grid-area: auto; }
   .acr-page .acr-row--steps .acr-figure { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 22px; align-items: center; max-width: none; }
   .acr-page .acr-row--steps figcaption { margin: 0; }
-  .acr-page .acr-row--compare .acr-table { display: table; }
 }
 @media (max-width: 860px) {
   .acr-page .acr-contact { grid-template-columns: minmax(0,1fr); max-width: 670px; }
@@ -551,23 +549,12 @@ body { margin: 0; }
   .acr-page .acr-shell.acr-row--faq .acr-col--lead { text-align: left; }
 
   .acr-page .acr-row--compare .acr-table :is(th,td):first-child { overflow-wrap: anywhere; }
-  .acr-page .acr-row--compare .acr-table__caption { display: block; }
+  .acr-page .acr-row--compare .acr-table__caption { display: table; }
   .acr-page .acr-smallprint { line-height: 1.55; }
   .acr-page .acr-footer__groups { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 }
-@media(max-width: 600px) {
-  .acr-page .acr-shell.acr-row--compare .acr-table { display: block; }
-}
-
-
-/* On narrow cards the labels are printed alongside each value. The column
-   minimum used by the desktop table must not expand its accessible header. */
-@media (max-width: 850px) {
-  .acr-page #comparison .ss-scroll thead th { min-width: 0; }
-}
-@media (max-width: 600px) {
-  .acr-page .acr-row--compare .ss-scroll thead th { min-width: 0; }
-}
+/* Tables keep their table layout at every width: the .ss-scroll wrapper
+   scrolls on narrow screens while .ss-scroll th keeps each header readable. */
 
 /* A single active billing period, with free and one-off offers kept in view. */
 #plans, #comparison { scroll-margin-top: 80px; }

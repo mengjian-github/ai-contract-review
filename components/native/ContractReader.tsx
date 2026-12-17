@@ -249,8 +249,13 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     const link = document.createElement("a");
     link.href = url;
     link.download = "contract-review-report.md";
+    // The link must be in the document: a detached anchor's click never
+    // reaches the site-events listener, so the export went unrecorded.
+    link.style.display = "none";
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     flash(strings.downloaded);
   }, [diffs, flash, result, strings]);
 

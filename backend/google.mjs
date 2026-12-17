@@ -73,7 +73,7 @@ export async function auth(request, env, path) {
     if (!attempt) return fail(400,'invalid_state');
     if (!code || params.has('error')) return fail(400,'authorization_failed');
     const response = await fetch('https://oauth2.googleapis.com/token',{
-      method:'POST',redirect:'error',body:new URLSearchParams({client_id,client_secret,code,redirect_uri,
+      method:'POST',redirect:'manual',body:new URLSearchParams({client_id,client_secret,code,redirect_uri,
         grant_type:'authorization_code',code_verifier:attempt.verifier}),signal:AbortSignal.timeout(10000)
     });
     if (!response.ok) return fail(401,'authorization_failed');
@@ -83,7 +83,7 @@ export async function auth(request, env, path) {
     // (oauth2.googleapis.com/tokeninfo) and returns the claims; the issuer, audience, nonce,
     // verified email and freshness are then enforced here. Only approved hosts are called.
     const info = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(id_token),
-      {redirect:'error',signal:AbortSignal.timeout(10000)});
+      {redirect:'manual',signal:AbortSignal.timeout(10000)});
     if (!info.ok) return fail(401,'invalid_identity');
     const p = await info.json().catch(() => null);
     const issuedAt = Number(p?.iat), expires = Number(p?.exp), nowMs = Date.now();
