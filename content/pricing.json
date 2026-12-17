@@ -26,14 +26,14 @@
           "title": "Plus — Recommended",
           "badge": "Coming soon",
           "price": "$12/month",
-          "period": "$1 for your first month (new customers only, once), then $12/month",
+          "period": "$1 for your first month (new customers only, once), then auto-renews at $12/month",
           "body": "Everything in Free, plus an AI deep review of your contract in plain English, clause by clause. 10 reviews a month, each one starting only after you explicitly consent to upload that document."
         },
         {
           "title": "Plus, yearly",
           "badge": "Coming soon",
           "price": "$120/year",
-          "period": "billed yearly — a $10/month equivalent, 17% saved",
+          "period": "Auto-renews at $120/year — a $10/month equivalent, 17% saved",
           "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month, billed as a single payment."
         },
         {
@@ -125,23 +125,23 @@
   "faq": [
     {
       "question": "How do I cancel?",
-      "answer": "Cancel yourself in Stripe at any time — no email or reason needed. Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. The $1 first-month offer is for new customers only and does not return after you cancel."
+      "answer": "Once Plus launches, cancel in your account’s Stripe billing portal before renewal to stop the next charge. Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. The $1 first-month offer is for new customers only and does not return after you cancel."
     },
     {
       "question": "Do review credits expire?",
-      "answer": "On Plus, your 10 monthly reviews reset at the start of each billing cycle; unused ones do not roll over. A Single Review never expires — buy it now, use it whenever the contract arrives."
+      "answer": "On Plus, your 10 monthly reviews reset at the start of each plan month, even on annual billing; unused ones do not roll over. A Single Review never expires — after launch, you can buy one and use it whenever the contract arrives."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the [refund policy](/refund/) linked in the footer. Subscriptions can be cancelled at any time, and cancellation takes effect at the end of the paid period."
+      "answer": "Refunds follow the [refund policy](/refund/) linked in the footer. Once Plus launches, subscriptions can be cancelled at any time, and cancellation takes effect at the end of the paid period."
     },
     {
       "question": "Do I need an account to use the reader?",
-      "answer": "No. The reader never asks you to sign in. An account only exists once you buy a plan, and it holds nothing but your review credits. The full conditions are in the [terms of service](/terms/)."
+      "answer": "No. The reader never asks you to sign in. If paid plans launch, an account would hold only your review credits, receipts and billing history — never your offline contracts or comparison files."
     },
     {
       "question": "Which payment methods work?",
-      "answer": "Card, Apple Pay and Google Pay, all through Stripe's secure checkout."
+      "answer": "Checkout is not open yet. Planned payment methods include cards, Apple Pay and Google Pay through Stripe."
     }
   ],
   "schema": {

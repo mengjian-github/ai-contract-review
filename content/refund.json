@@ -2,13 +2,13 @@
   "title": "AI Contract Review | Refund and Cancellation Policy",
   "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
   "h1": "Refund and Cancellation Policy",
-  "heroText": "This policy covers Plus subscriptions and Single Review purchases. The free browser reader involves no charge. Last updated 15 December 2026.",
+  "heroText": "This policy covers Plus subscriptions and Single Review purchases. The free browser reader involves no charge. Last updated 17 December 2026.",
   "ctas": [],
   "sections": [
     {
       "id": "purchases-and-renewals",
       "title": "Purchases and renewals",
-      "body": "Both Plus options include 10 ai_deep_reviews a month. New purchases are made on [Pricing](/pricing/); the figures below explain the charge each option creates.",
+      "body": "Both Plus options include 10 AI deep reviews a month. Paid plans are coming soon. The amounts below match the planned charges on [Pricing](/pricing/).",
       "items": [
         {
           "title": "Plus monthly",
@@ -20,14 +20,14 @@
         },
         {
           "title": "Single Review",
-          "body": "$19 once for 1 ai_deep_review. The paid review never expires, and there is no renewal."
+          "body": "$19 once for one AI deep review. The paid review never expires, and there is no renewal."
         }
       ]
     },
     {
       "id": "cancellation",
       "title": "How cancellation works",
-      "body": "Cancel Plus in your account before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
+      "body": "Once Plus launches, cancel it in your account’s Stripe billing portal before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
     },
     {
       "id": "failed-delivery",
@@ -71,7 +71,7 @@
         },
         "headline": "Refund and Cancellation Policy",
         "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
-        "dateModified": "2026-12-15",
+        "dateModified": "2026-12-17",
         "author": {
           "@type": "Organization",
           "name": "AI Contract Review"
