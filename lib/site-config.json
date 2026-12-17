@@ -211,6 +211,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-15"
+    },
+    {
+      "path": "/guides/auto-renewal-clause/",
+      "contentKey": "guides-auto-renewal-clause",
+      "role": "guide",
+      "title": "Auto-Renewal Clause: Term Length and Notice Deadlines",
+      "description": "Learn when an English contract renews, for how long, and when and how to give notice of non-renewal. Follow a worked example using 30 calendar days.",
+      "index": true,
+      "navLabel": "Auto-renewal clause explained",
+      "lastModified": "2026-12-17",
+      "canonical": "/guides/auto-renewal-clause/"
     }
   ],
   "nav": [
@@ -1080,6 +1091,10 @@
         {
           "label": "Contract reader",
           "href": "/"
+        },
+        {
+          "label": "Auto-renewal clause explained",
+          "href": "/guides/auto-renewal-clause/"
         },
         {
           "label": "Pricing",

@@ -115,6 +115,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 Every finding comes back as a highlighted excerpt with the page text it
                 came from, so you can check each line in your own document.
               </figcaption>
+              <a href="/guides/auto-renewal-clause/">Auto-renewal clause explained</a>
             </figure>
           </aside>
         </div>
