@@ -298,7 +298,12 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
     panel.scrollIntoView({block: "start", behavior: "instant"});
     const pre = panel.querySelector("pre");
     const hit = pre?.querySelector("mark");
-    if (pre) pre.scrollTop = hit ? Math.max(0, hit.offsetTop - pre.clientHeight / 3) : 0;
+    if (!pre) return;
+    if (!hit) { pre.scrollTop = 0; return; }
+    const box = hit.getBoundingClientRect();
+    const top = box.top - pre.getBoundingClientRect().top - pre.clientTop + pre.scrollTop;
+    const room = Math.max(0, pre.clientHeight - box.height);
+    pre.scrollTop = Math.max(0, Math.floor(top - room / 2));
   });
 
   return (
@@ -448,7 +453,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
           <div className="reader-result-head">
             <p className="reader-result-count">
               {compare && diffs ? changeCount : excerptCount}{" "}
-              {compare && diffs ? strings.resultCompareSummary : strings.resultSummary}
+              {compare && diffs ? strings.resultCompareSummary : excerptCount === 1 ? "exact source excerpt found" : strings.resultSummary}
               <span className="reader-result-meta">
                 {result.sourceName} · {formatCount(result)}
               </span>
