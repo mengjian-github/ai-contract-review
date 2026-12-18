@@ -26,8 +26,15 @@
           "body": "Open a text-based PDF, DOCX or TXT file, or paste the text in. The parsers are bundled with the page, so a file is read on your device the moment you drop it in. A scanned contract is flagged as unsupported rather than guessed at."
         },
         {
-          "title": "See the clauses that decide money and exit",
-          "body": "Contract clause extraction runs locally as a rule-based pass over the text: payment amounts and obligations, key dates, auto-renewal clauses, and termination clauses. Every finding comes with a source excerpt — the exact words from your document — so you can verify each one against the original."
+          "title": "How does the free reader find a clause?",
+          "body": "If you’re wondering how AI contract analysis works, start with the difference between matching and interpreting. When you paste an English contract, the free reader runs rules in your browser to find wording such as “automatically renews.” It quotes the match. No AI model makes a legal judgment.",
+          "example": {
+            "title": "One clause, two time periods",
+            "original": "This agreement automatically renews for one year unless either party gives written notice at least 30 days before the current term expires.",
+            "excerpt": "This agreement automatically renews for one year unless either party gives written notice at least 30 days before the current term expires.",
+            "question": "What date is missing?",
+            "answer": "One year is the renewal term: how long the agreement continues if it renews. The notice period is at least 30 days. To calculate the notice deadline, you need the current term’s expiry date. This sentence doesn’t give it. Check the term clause for that date."
+          }
         },
         {
           "title": "Compare two versions",

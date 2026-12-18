@@ -67,7 +67,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       id: string;
       title: string;
       body: string;
-      steps?: Array<{ title: string; body: string }>;
+      steps?: Array<{ title: string; body: string; example?: {
+        title: string; original: string; excerpt: string; question: string; answer: string;
+      } }>;
       items?: Array<Inline>;
       table?: {
         caption: string;
@@ -100,10 +102,21 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <p>{inline(section("how-it-works")?.body ?? "", "hi-b")}</p>
             </div>
             <ol className="acr-steps">
-              {section("how-it-works")?.steps?.map((s) => (
-                <li key={s.title}>
-                  <h3>{s.title}</h3>
-                  <p>{inline(s.body, s.title)}</p>
+              {section("how-it-works")?.steps?.map(({ title, body, example }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{inline(body, title)}</p>
+                  {example && (
+                    <>
+                      <h4>{example.title}</h4>
+                      <dl className="renewal-example">
+                        <dt>Original sentence</dt><dd>{example.original}</dd>
+                        <dt>Auto-renewal excerpt</dt><dd>{example.excerpt}</dd>
+                      </dl>
+                      <h4>{example.question}</h4>
+                      <p>{example.answer}</p>
+                    </>
+                  )}
                 </li>
               ))}
             </ol>
