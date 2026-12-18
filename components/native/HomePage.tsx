@@ -110,7 +110,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     <>
                       <h4>{example.title}</h4>
                       <dl className="renewal-example">
-                        <dt>Original sentence</dt><dd>{example.original}</dd>
+                        {example.original !== example.excerpt && (
+                          <><dt>Original sentence</dt><dd>{example.original}</dd></>
+                        )}
                         <dt>Auto-renewal excerpt</dt><dd>{example.excerpt}</dd>
                       </dl>
                       <h4>{example.question}</h4>
