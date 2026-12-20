@@ -22,6 +22,14 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+# Server-side stamp for stored first-party event props (backend/api.mjs): the
+# only source of props.site_version_id, validated there against
+# /^ver_[a-zA-Z0-9_.-]{1,124}$/. Browser claims are never trusted; when this
+# is absent the writer omits the property. The deploy writes the commit's own
+# version here (same value the kit's __shipsiteVersion already renders from
+# CF_VERSION_METADATA), so a stored row never carries a version the build did
+# not render.
+SHIPSITE_EVENT_VERSION = "ver_18037de0-2fd"
 
 [env.preview]
 name = "ai-contract-review-preview"
@@ -43,6 +51,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-55e7882c-3f3-ai-contract-rev.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+# See [vars]: the validated server stamp for event props.site_version_id.
+SHIPSITE_EVENT_VERSION = "ver_18037de0-2fd"
 
 [env.production]
 name = "ai-contract-review"
@@ -64,6 +74,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://aicontractreview.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
+# See [vars]: the validated server stamp for event props.site_version_id.
+SHIPSITE_EVENT_VERSION = "ver_18037de0-2fd"
 
 [[env.preview.d1_databases]]
 binding = "DB"

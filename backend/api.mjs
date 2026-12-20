@@ -49,6 +49,19 @@ async function handleContact(request, env) {
   return json(200, { ok: true, message: "Message received. We usually reply within two business days." });
 }
 
+// A row's props.site_version_id must be a validated `ver_…` token the site
+// actually rendered — the exact shape the browser-side kit enforces
+// (lib/shipsite-events.ts). It is only ever taken from the server's own
+// environment: a browser that posts its own claim is never trusted (the
+// kit's `site_version_id` is overwritten here). If the environment does not
+// carry one, the property is omitted — the count still counts, without a
+// version claim (no placeholder, no empty token).
+const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+function serverEventVersion(env) {
+  const raw = typeof env?.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
+  return EVENT_VERSION_RE.test(raw) ? raw : null;
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
@@ -94,7 +107,19 @@ export async function handleApi(request, env) {
       }
       const bytes = crypto.getRandomValues(new Uint8Array(8));
       const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-      const props = event.props === undefined ? null : JSON.stringify(event.props);
+      // The version claim on a stored row is the server's own, never the
+      // browser's: props.site_version_id is overwritten with the validated
+      // env.SHIPSITE_EVENT_VERSION, or removed when the environment carries
+      // none (no placeholder, no empty token). Everything else the visitor
+      // sent stays as posted, and no vendor path exists here.
+      let stored = event.props;
+      if (stored && typeof stored === "object" && !Array.isArray(stored)) {
+        stored = { ...stored };
+        const serverVersion = serverEventVersion(env);
+        if (serverVersion) stored.site_version_id = serverVersion;
+        else delete stored.site_version_id;
+      }
+      const props = stored === undefined ? null : JSON.stringify(stored ?? null);
       const sid = typeof event.sid === "string" ? event.sid : null;
       const eventPath = typeof event.path === "string" ? event.path : null;
       await stmt.bind(id, name, eventPath, props, occurredAt, sid).run();

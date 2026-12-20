@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { AnalyticsTags } from "../components/AnalyticsTags";
+import { SiteEvents } from "../components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -15,5 +16,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <><AnalyticsTags />{children}</>;
+  // Mounted exactly once, at the root: SiteEvents watches history and
+  // popstate for the SPA, sends one page_view per navigation through the
+  // first-party /api/_site/events path (no independent countPageView /
+  // sendBeacon beacons), stamps the rendered version and marks webdriver
+  // probes, and keeps GPC/DNT and consent-gated measurement intact.
+  return <><AnalyticsTags /><SiteEvents />{children}</>;
 }
