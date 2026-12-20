@@ -1,16 +1,16 @@
 {
-  "title": "AI Contract Review – Free, Private, In Your Browser",
-  "description": "Free AI contract review in your browser: payment amounts, key dates, renewal and termination clauses with exact source excerpts. No upload and no sign-up needed.",
+  "title": "AI Contract Review — Read Contracts Free, Offline in Your Browser",
+  "description": "Read any contract free in your browser. Find amounts, dates, renewal and termination clauses with exact source excerpts. Nothing leaves your computer, no sign-up.",
   "h1": "AI Contract Review",
-  "heroText": "Drop in an English contract — a text PDF, a DOCX file, a TXT file, or pasted text — and read what you are signing before you sign it. The free reader works offline in browser: everything runs on your own device, so your file is never uploaded. It pulls out payment amounts, key dates, auto-renewal and termination clauses, each with the exact source excerpt so you can check every line yourself. No account required, no usage cap.",
+  "heroText": "Drop a PDF, DOCX or TXT file into the reader, or paste contract text, and AI Contract Review runs contract clause extraction on your own computer: amounts, key dates, automatic renewal clauses and termination clauses, each with its exact source excerpt. The free reader needs no sign-up, works offline after the page loads, and never uploads your file. Every hit names the rule that matched it, so you can check it against the wording yourself.",
   "ctas": [
     {
-      "label": "Read a contract now",
+      "label": "Start with the reader above",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plan adds",
+      "label": "See paid plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -19,201 +19,97 @@
     {
       "id": "how-it-works",
       "title": "How the free reader works",
-      "body": "Four steps, all on your device. Nothing leaves your browser during a free read.",
+      "body": "Three steps, all of them on your device. No account, no upload, no waiting on a server.",
       "steps": [
         {
-          "title": "Give it the contract",
-          "body": "Open a text-based PDF, DOCX or TXT file, or paste the text in. The parsers are bundled with the page, so a file is read on your device the moment you drop it in. A scanned contract is flagged as unsupported rather than guessed at."
+          "title": "Open your contract",
+          "body": "Drop in a text-based PDF, a DOCX or a TXT file, or paste the text straight into the page. The parsing happens in your browser, so the file stays where it is."
         },
         {
-          "title": "How does the free reader find a clause?",
-          "body": "If you’re wondering how AI contract analysis works, start with the difference between matching and interpreting. When you paste an English contract, the free reader runs rules in your browser to find wording such as “automatically renews.” It quotes the match. No AI model makes a legal judgment.",
-          "example": {
-            "title": "One clause, two time periods",
-            "original": "This agreement automatically renews for one year unless either party gives written notice at least 30 days before the current term expires.",
-            "excerpt": "This agreement automatically renews for one year unless either party gives written notice at least 30 days before the current term expires.",
-            "question": "What date is missing?",
-            "answer": "One year is the renewal term: how long the agreement continues if it renews. The notice period is at least 30 days. To calculate the notice deadline, you need the current term’s expiry date. This sentence doesn’t give it. Check the term clause for that date."
-          }
+          "title": "Read the findings",
+          "body": "Each hit shows its category — amount, date, renewal clause or termination clause — the matching rule, and the exact source excerpt, so you can jump back to the clause in the original wording."
         },
         {
-          "title": "Compare two versions",
-          "body": "Sent a revised draft? Drop in both versions and the tool shows what changed between them side by side, so a quiet edit to a renewal or termination clause cannot slip past you."
-        },
-        {
-          "title": "Export a report, clear the session",
-          "body": "Download a local report export of everything found, saved straight to your device. When you are done, one click clears session data and nothing from this read remains in the browser."
+          "title": "Keep a record",
+          "body": "Export a local report of the findings for your files, then clear the session when you are done. What you read stays yours."
         }
       ]
     },
     {
-      "id": "boundaries",
-      "title": "What it does and does not do",
-      "body": "The tool is a reading assistant, and its limits are stated plainly rather than papered over.",
+      "id": "what-it-finds",
+      "title": "What the reader pulls out",
+      "body": "The rules target the four things people most need to check before signing a contract.",
       "items": [
         {
-          "title": "Not legal advice",
-          "body": "Findings are pattern matches with their source excerpt, not opinions. The tool does not tell you whether to sign, and it is not a substitute for a lawyer. Not legal advice — said plainly, on every result."
+          "title": "Amounts and dates",
+          "body": "Payment amounts and the dates that frame contract payment terms: due dates, term start and end, and notice deadlines attached to them."
         },
         {
-          "title": "No verdicts or risk scores",
-          "body": "You get what the document says and where it says it. There is no red rating, no safe-to-sign flag, and no suggested redlines — judgments like that need a professional who knows your situation."
+          "title": "Automatic renewal clause",
+          "body": "Evergreen renewal wording that keeps a contract alive unless you cancel in time. For a close reading, see the [auto-renewal clause guide](/guides/auto-renewal-clause/)."
         },
         {
-          "title": "Scanned files are out",
-          "body": "A photographed or scanned contract is an image, not text, and the reader does not run remote OCR. Those files are flagged as unsupported instead of producing unreliable guesses."
-        },
-        {
-          "title": "English contracts only",
-          "body": "The parser is built for contracts written in English. Other languages are not supported, and the tool does not pretend otherwise."
+          "title": "Termination clause",
+          "body": "Exit conditions, notice periods and penalty wording — the clauses that decide how hard it is to leave the agreement."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "How this compares",
-      "body": "Not every contract-reading tool checked for this page charges for the reading itself or asks you to upload the document first: readmycontract is free up to 50 pages (PDF only), and LegesGPT's lowest (Basic) plan cannot upload documents at all (pages read 15 December 2026: [readmycontract](https://readmycontract.ai), [AnyContract](https://anycontract.ai), [LegesGPT pricing](https://legesgpt.com/pricing)).\n\nIf a price below has changed, [tell us](/contact/). The free reader here does the whole reading on your device.",
-      "table": {
-        "caption": "Contract reading tools, observed 15 Dec 2026",
-        "columns": [
-          "Tool",
-          "What the free tier gives",
-          "Paid entry"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "AnyContract",
-              "No free entry — and no subscription either",
-              "$29 per review"
-            ],
-            "status": "working",
-            "recordKey": "comp-anycontract",
-            "evidenceRefs": [
-              "ev_195"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://anycontract.ai/"
-          },
-          {
-            "cells": [
-              "readmycontract",
-              "Free up to 50 pages, PDF only",
-              "$19 per document over 50 pages or scanned"
-            ],
-            "status": "working",
-            "recordKey": "comp-readmycontract",
-            "evidenceRefs": [
-              "ev_247"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://readmycontract.ai/"
-          },
-          {
-            "cells": [
-              "LegesGPT",
-              "No free tier; the lowest plan cannot upload documents",
-              "$49/mo for the Basic plan"
-            ],
-            "status": "working",
-            "recordKey": "comp-legesgpt",
-            "evidenceRefs": [
-              "ev_248"
-            ],
-            "observedAt": "2026-12-15",
-            "sourceUrl": "https://legesgpt.com/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-15"
-      }
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "Said plainly, so you know before you rely on it.",
+      "items": [
+        {
+          "title": "Scanned files are not supported",
+          "body": "A scanned PDF is an image, and the reader does no OCR. It flags scanned files as unsupported instead of guessing at them."
+        },
+        {
+          "title": "Not legal advice",
+          "body": "The reader finds and quotes clauses. It gives no risk scores, no verdicts and no recommended changes, and it does not replace a lawyer for a legal question."
+        },
+        {
+          "title": "English contracts, honestly labelled",
+          "body": "It reads English-language contracts. If a rule matches something that is not really a clause, the excerpt lets you catch it. Found a clause it missed? Write to us through the contact page."
+        }
+      ]
     },
     {
-      "id": "ai-deep-review",
-      "title": "The optional AI deep review",
-      "body": "The free reader shows what a contract says; it does not explain what it means. That explanation is the paid add-on: an AI deep review that walks through your document in plain English, clause by clause. It runs in the cloud and starts only after you explicitly consent to uploading that document. You can buy it by the month or for one contract — the [plans page](/pricing/) has the prices.",
-      "table": {
-        "caption": "The free reader next to the optional AI deep review",
-        "columns": [
-          "What it does",
-          "Free reader",
-          "AI deep review"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "What it tells you",
-              "What the contract says, clause by clause",
-              "What each clause means for you in plain English"
-            ],
-            "status": "working",
-            "recordKey": "deep-say",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-20",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "Where it runs",
-              "On your device — your file is never uploaded",
-              "In the cloud, after you explicitly consent to upload"
-            ],
-            "status": "working",
-            "recordKey": "deep-run",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-20",
-            "sourceUrl": ""
-          },
-          {
-            "cells": [
-              "What you pay",
-              "Nothing — free, with no account and no cap",
-              "By the month or for one contract — [plans page](/pricing/)"
-            ],
-            "status": "working",
-            "recordKey": "deep-pay",
-            "evidenceRefs": [],
-            "observedAt": "2026-12-20",
-            "sourceUrl": ""
-          }
-        ],
-        "lastCheckedAt": "2026-12-20"
-      }
-    },
-    {
-      "id": "faq",
-      "title": "Questions people ask",
-      "body": "The short answers to what visitors most often want to know before their first read."
+      "id": "why-local",
+      "title": "Your contract never leaves your device",
+      "body": "This is offline contract analysis: the free reader runs entirely in your browser, with zero upload privacy by design — there is simply no server in the free path. The details are in the privacy policy.",
+      "items": [
+        {
+          "title": "Why that matters",
+          "body": "NDAs, leases, employment agreements and client contracts often say things you would not send to a stranger. Here you do not have to: the file is processed on your computer and forgotten when you clear the session."
+        }
+      ]
     },
     {
       "id": "closing",
       "title": "Read your contract now",
-      "body": "The reader is ready at the top of this page — drop your contract in and see the clauses."
+      "body": "The reader is at the top of this page, free and without sign-up."
     }
   ],
   "faq": [
     {
-      "question": "Does the tool work without internet?",
-      "answer": "Yes. Everything in a free read — parsing, clause extraction, version comparison and the report export — runs on your own device. Once the page has loaded you can switch off your network and finish the read; no step needs a server."
+      "question": "Who runs AI Contract Review?",
+      "answer": "An independent site run by its owner, with no law firm or software company behind it. What the site does and does not promise is set out in the terms of use."
     },
     {
-      "question": "How does the free reader find clauses without AI?",
-      "answer": "With a rule-based pass. It matches the sentence patterns contracts use for payments, dates, renewals and termination, then shows the exact source excerpt for every match. Finding those patterns is a deterministic job, so you verify the results instead of trusting a black box."
+      "question": "Is the free reader really free, or limited?",
+      "answer": "Free, with stated limits: contracts up to 30 pages, 30 local reads a month and 10 local report exports. Paid plans raise those limits and add cloud AI explanations — the pricing page has the numbers."
     },
     {
-      "question": "What does a paid AI deep review add?",
-      "answer": "A plain-English explanation of your contract, clause by clause — what each term means for you in practice. One review covers one document: ten reviews a month on Plus means ten contracts, explained one at a time. You can buy it monthly or once, and the billing terms are in the [terms of service](/terms/)."
+      "question": "What happens to my file when I close the tab?",
+      "answer": "Nothing is kept on a server, because nothing is sent to one. The findings live in the page until you export a local report or clear the session; after that the page holds no copy of your contract."
     },
     {
-      "question": "Where does my document go during a paid review?",
-      "answer": "Only where you send it. The free reader is fully local; a paid deep review is different: after your explicit consent, that document is sent to the site's server and a cloud model processes it. What is kept afterwards is set out in the [privacy policy](/privacy/)."
+      "question": "What does the paid plan add?",
+      "answer": "Plain-English cloud AI explanations of the clauses, a comparison of two contract versions with word-level highlights, longer contracts, and shareable PDF and DOCX reports. A cloud check runs only after you explicitly consent to that document being uploaded."
     },
     {
-      "question": "Who runs this site?",
-      "answer": "AI Contract Review is an independent site run by its owner. There is no legal team behind it and no affiliation with any of the tools or law firms named anywhere on the site. If something here looks wrong, [write to us](/contact/)."
-    },
-    {
-      "question": "Is my reading history kept?",
-      "answer": "A free read lives in your browser session, and one click clears it. The site receives nothing to log and runs no analytics on your reading. That is also why the site takes no advertising: ads would need the tracking the tool exists to avoid."
+      "question": "What if a result looks wrong?",
+      "answer": "Every hit carries its exact source excerpt and the rule that matched, so you can verify it against the original wording in seconds. If the reader misses a clause in your contract or quotes something that is not there, tell us through the contact page — include the input and what you expected."
     }
   ],
   "schema": {
@@ -222,64 +118,67 @@
       {
         "@type": "WebSite",
         "name": "AI Contract Review",
-        "url": "https://site.example/"
+        "url": "https://aicontractreview.net/"
+      },
+      {
+        "@type": "Organization",
+        "name": "AI Contract Review",
+        "url": "https://aicontractreview.net/"
       },
       {
         "@type": "SoftwareApplication",
         "name": "AI Contract Review",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any modern web browser",
-        "description": "Free offline contract reader: extracts payment amounts, key dates, auto-renewal and termination clauses with exact source excerpts from text PDF, DOCX, TXT or pasted text, compares two versions, and exports a local report."
+        "url": "https://aicontractreview.net/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free local contract reading in your browser"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the tool work without internet?",
+            "name": "Who runs AI Contract Review?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Everything in a free read — parsing, clause extraction, version comparison and the report export — runs on your own device. Once the page has loaded you can switch off your network and finish the read; no step needs a server."
+              "text": "An independent site run by its owner, with no law firm or software company behind it."
             }
           },
           {
             "@type": "Question",
-            "name": "How does the free reader find clauses without AI?",
+            "name": "Is the free reader really free, or limited?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "With a rule-based pass. It matches the sentence patterns contracts use for payments, dates, renewals and termination, then shows the exact source excerpt for every match."
+              "text": "Free, with stated limits: contracts up to 30 pages, 30 local reads a month and 10 local report exports. Paid plans raise those limits and add cloud AI explanations."
             }
           },
           {
             "@type": "Question",
-            "name": "What does a paid AI deep review add?",
+            "name": "What happens to my file when I close the tab?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A plain-English explanation of your contract, clause by clause. It runs on a cloud model and starts only after you explicitly consent to uploading that document."
+              "text": "Nothing is kept on a server, because nothing is sent to one. The findings live in the page until you export a local report or clear the session."
             }
           },
           {
             "@type": "Question",
-            "name": "Where does my document go during a paid review?",
+            "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "After your explicit consent, that document is sent to the site's server and a cloud model processes it. The free reader is fully local."
+              "text": "Plain-English cloud AI explanations, two-version comparison with word-level highlights, longer contracts, and shareable PDF and DOCX reports. A cloud check runs only after explicit per-document upload consent."
             }
           },
           {
             "@type": "Question",
-            "name": "Who runs this site?",
+            "name": "What if a result looks wrong?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "AI Contract Review is an independent site run by its owner, with no legal team behind it and no affiliation with the tools named on the site."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my reading history kept?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A free read lives in your browser session and one click clears it. The site receives nothing to log, and the site takes no advertising."
+              "text": "Every hit carries its exact source excerpt and the rule that matched, so you can verify it against the original wording. If something looks wrong, write through the contact page."
             }
           }
         ]

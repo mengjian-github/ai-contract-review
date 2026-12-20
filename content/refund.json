@@ -1,86 +1,45 @@
 {
-  "title": "AI Contract Review | Refund and Cancellation Policy",
-  "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "This policy covers Plus subscriptions and Single Review purchases. The free browser reader involves no charge. Last updated 17 December 2026.",
-  "ctas": [],
+  "title": "AI Contract Review Refund and Cancellation Policy",
+  "description": "Cancel your paid plan any time; access runs to the end of the paid period. Credit packs never expire. Refund requests go through the contact form and are handled case by case.",
+  "h1": "Refunds and cancellation",
+  "heroText": "You can cancel a subscription at any time, and cancelling stops the next charge. Your plan keeps working to the end of the period you have paid for. This page says how cancelling works and how to ask for a refund.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "purchases-and-renewals",
-      "title": "Purchases and renewals",
-      "body": "Both Plus options include 10 AI deep reviews a month. Paid plans are coming soon. The amounts below match the planned charges on [Pricing](/pricing/).",
-      "items": [
-        {
-          "title": "Plus monthly",
-          "body": "$1 for your first month (first month for new customers, then $12/mo). It renews monthly until cancelled."
-        },
-        {
-          "title": "Plus yearly",
-          "body": "$120 a year. It renews yearly until cancelled."
-        },
-        {
-          "title": "Single Review",
-          "body": "$19 once for one AI deep review. The paid review never expires, and there is no renewal."
-        }
-      ]
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel any time. The subscription stops at the end of the current paid period and no further charge is made. Whatever your plan's allowance still held when you cancelled stays usable until that period ends."
     },
     {
-      "id": "cancellation",
-      "title": "How cancellation works",
-      "body": "Once Plus launches, cancel it in your account’s Stripe billing portal before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
+      "id": "refunds",
+      "title": "Asking for a refund",
+      "body": "Send a refund request through the message form on the contact page. Include the email address you paid with, the date of the charge, and what went wrong. Requests are read and answered by the site's owner and handled case by case — a wrong charge or a service that did not work is refund material; a plan used as described generally is not."
     },
     {
-      "id": "failed-delivery",
-      "title": "If a paid review is not delivered",
-      "body": "If the site cannot deliver a paid AI deep review after taking payment, the owner will deliver the owed review or refund the affected charge. Use the [contact form](/contact/) with the plan, purchase date, transaction reference and a description of the failure; do not attach the contract to the first message."
+      "id": "credit-packs",
+      "title": "Credit packs",
+      "body": "Credit packs are bought once and the checks in them never expire, so there is no renewal to cancel. A refund request for an unused pack is treated the same way as a subscription refund: sent through the contact form, answered case by case."
     },
     {
-      "id": "other-refund-requests",
-      "title": "Other refund requests",
-      "body": "A cancellation does not automatically reverse a charge already made. Except where applicable law gives you a refund right, change-of-mind requests and unused review allowances are not refundable, and no partial-period refund is promised.",
-      "items": [
-        {
-          "title": "Duplicate or incorrect charges",
-          "body": "Report the issue promptly with the transaction references and the amount you expected. A verified duplicate charge will be returned to the original payment method."
-        },
-        {
-          "title": "Refund processing",
-          "body": "An approved refund is sent through the original payment method. The payment provider’s processing time can vary."
-        },
-        {
-          "title": "Consumer rights",
-          "body": "Nothing here limits a statutory right that cannot be excluded. Include the purchase details needed to assess any mandatory cooling-off or other remedy."
-        }
-      ]
-    },
-    {
-      "id": "refund-privacy",
-      "title": "Purchase records",
-      "body": "The [privacy policy](/privacy/) explains how transaction and support records are used and retained. Only provide contract content if support later confirms it is necessary to investigate the failed delivery."
+      "id": "intro-offer",
+      "title": "The first-month offer",
+      "body": "New customers' first month is billed at the introductory price shown on the pricing page, then the regular monthly price applies from the second month. Cancelling before the second month prevents that second charge."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/refund/#article",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://site.example/refund/"
-        },
-        "headline": "Refund and Cancellation Policy",
-        "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
-        "dateModified": "2026-12-17",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refunds and cancellation"
   }
 }

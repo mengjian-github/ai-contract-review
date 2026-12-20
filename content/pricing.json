@@ -1,117 +1,153 @@
 {
-  "title": "Pricing – AI Contract Review",
-  "description": "A free offline contract reader for everyone, plus an optional AI deep review from $1 for your first month. Monthly, yearly, or one review at a time.",
-  "h1": "Pricing",
-  "heroText": "For people who sign English contracts themselves and want them explained, not just scanned. Reading stays free; paying buys AI deep reviews only. Last updated 17 December 2026.",
+  "title": "AI Contract Review Pricing — Free Local Reader, Paid Cloud",
+  "description": "The contract reader is free in your browser. Paid plans add plain-English cloud AI explanations, two-version comparison and shareable PDF or DOCX reports.",
+  "h1": "AI Contract Review pricing",
+  "heroText": "The local contract reader stays free: it runs on your device and never sees your money. The paid plans are for people who want more than the free reader gives — plain-English cloud AI explanations of the clauses, a comparison of two contract versions, longer contracts and shareable reports. Pick the shape that matches how often you review contracts.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Review a contract free",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Pro — $6 first month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the 5-Check pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-5",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "The reader is free today. Paid plans below launch soon — nothing is for sale yet; prices shown are what they will cost.",
+      "body": "Six ways in: the free reader, two subscriptions in monthly and yearly billing, and a one-time credit pack. Card payments and checkout are handled by Stripe.",
       "items": [
         {
           "title": "Free",
-          "price": "$0",
-          "period": "forever",
-          "body": "The full offline reader: text PDF, DOCX, TXT and paste; payment, date, auto-renewal and termination clauses with exact verbatim excerpts; two-version comparison; local report export. No upload, no sign-up, no usage cap."
+          "body": "$0. Private, offline reading in your browser with zero uploads. Contracts up to 30 pages, 30 local reads a month, 10 local report exports. No sign-up."
         },
         {
-          "title": "Plus — Recommended",
-          "badge": "Coming soon",
-          "price": "$12/month",
-          "period": "$1 for your first month (new customers only, once), then auto-renews at $12/month",
-          "body": "Everything in Free, plus an AI deep review of your contract in plain English, clause by clause. 10 reviews a month, each one starting only after you explicitly consent to upload that document."
+          "title": "Pro (Recommended)",
+          "body": "$6 for your first month, then $12/mo (new customers only). 20 cloud AI checks a month and 60 local reads. Contracts up to 100 pages. Two-version comparison, PDF and DOCX reports."
         },
         {
-          "title": "Plus, yearly",
-          "badge": "Coming soon",
-          "price": "$120/year",
-          "period": "Auto-renews at $120/year — a $10/month equivalent, 17% saved",
-          "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month, billed as a single payment."
+          "title": "Pro · billed yearly",
+          "body": "$10/mo, save 17%, billed $120 yearly. Same as monthly Pro: 20 cloud AI checks a month, contracts up to 100 pages, two-version comparison, PDF and DOCX reports."
         },
         {
-          "title": "Single Review",
-          "badge": "Coming soon",
-          "price": "$19",
-          "period": "one-time",
-          "body": "One AI deep review that never expires — pay once, use it whenever your contract arrives. Everything in Free is always included."
+          "title": "Studio",
+          "body": "$29/mo for weekly contract workflows. 60 cloud AI checks and 200 local reads a month, contracts up to 150 pages, two-version comparison, PDF and DOCX reports."
+        },
+        {
+          "title": "Studio · billed yearly",
+          "body": "$24.17/mo, save 17%, billed $290 yearly. Same as monthly Studio: 60 cloud AI checks, 200 local reads, contracts up to 150 pages."
+        },
+        {
+          "title": "5-Check Credit Pack",
+          "body": "$9 once, $1.80 per check. 5 cloud AI contract checks that never expire, no subscription. Contracts up to 100 pages, PDF and DOCX reports included."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The four plans side by side.",
+      "body": "One row per difference, nothing else.",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "Plan limits at a glance",
         "columns": [
           "Free",
-          "Plus (monthly)",
-          "Plus (yearly)",
-          "Single Review"
+          "Pro",
+          "Studio",
+          "Credit Pack"
         ],
         "rows": [
           {
             "cells": [
-              "AI deep reviews",
-              "0",
-              "10 a month",
-              "10 a month"
+              "Cloud AI contract checks",
+              "None",
+              "20 / month",
+              "60 / month"
             ],
-            "status": "working",
-            "recordKey": "cmp-reviews",
-            "observedAt": "2026-12-15"
+            "status": "working"
           },
           {
             "cells": [
-              "Billing",
+              "Local contract reads",
+              "30 / month",
+              "60 / month",
+              "200 / month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Longest contract",
+              "30 pages",
+              "100 pages",
+              "150 pages"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Two-version comparison",
               "—",
-              "$1 first month (new customers), then $12/mo",
-              "$120/yr"
-            ],
-            "status": "working",
-            "recordKey": "cmp-billing",
-            "observedAt": "2026-12-15"
-          },
-          {
-            "cells": [
-              "Offline reader",
-              "Included",
               "Included",
               "Included"
             ],
-            "status": "working",
-            "recordKey": "cmp-reader",
-            "observedAt": "2026-12-15"
+            "status": "working"
           },
           {
             "cells": [
-              "Document upload",
-              "Never",
-              "Consent per review",
-              "Consent per review"
+              "Report export",
+              "TXT, 10 / month",
+              "PDF & DOCX",
+              "PDF & DOCX"
             ],
-            "status": "working",
-            "recordKey": "cmp-upload",
-            "observedAt": "2026-12-15"
+            "status": "working"
           },
           {
             "cells": [
-              "Reviews expire",
+              "Cloud check credits",
               "—",
               "Reset each month",
               "Reset each month"
             ],
-            "status": "working",
-            "recordKey": "cmp-expiry",
-            "observedAt": "2026-12-15"
+            "status": "working"
           }
         ]
       }
@@ -119,62 +155,84 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How paying, cancelling and refunds work here."
+      "body": "If your question is not here, write through the [contact page](/contact/)."
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel?",
-      "answer": "Once Plus launches, cancel in your account’s Stripe billing portal before renewal to stop the next charge. Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. The $1 first-month offer is for new customers only and does not return after you cancel."
+      "question": "How does the $6 first month work?",
+      "answer": "New customers pay $6 for their first month of Pro, then $12/mo from the second month. You can cancel any time from your checkout account; the offer is one-time and does not apply to the yearly plan."
     },
     {
-      "question": "Do review credits expire?",
-      "answer": "On Plus, your 10 monthly reviews reset at the start of each plan month, even on annual billing; unused ones do not roll over. A Single Review never expires — after launch, you can buy one and use it whenever the contract arrives."
+      "question": "What happens when I cancel?",
+      "answer": "You keep your plan and its allowances until the end of the period you have paid for. After that the subscription simply stops; nothing renews and nothing is charged again."
+    },
+    {
+      "question": "Do unused cloud checks roll over?",
+      "answer": "No. Monthly cloud AI checks reset at the start of each billing cycle. Credits from the 5-Check Credit Pack are the exception: they never expire and stay usable until you have spent all five."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the [refund policy](/refund/) linked in the footer. Once Plus launches, subscriptions can be cancelled at any time, and cancellation takes effect at the end of the paid period."
+      "answer": "Refunds and cancellations follow the [refund and cancellation policy](/refund/). If a charge looks wrong, write through the [contact page](/contact/) with the receipt details and we will sort it out."
     },
     {
-      "question": "Do I need an account to use the reader?",
-      "answer": "No. The reader never asks you to sign in. If paid plans launch, an account would hold only your review credits, receipts and billing history — never your offline contracts or comparison files."
-    },
-    {
-      "question": "Which payment methods work?",
-      "answer": "Checkout is not open yet. Planned payment methods include cards, Apple Pay and Google Pay through Stripe."
+      "question": "What happens to my contract when I buy a cloud check?",
+      "answer": "A cloud check runs only after you explicitly consent to that document being sent. Only the document you consent to is sent, and only to produce your explanation. Nothing in the free reader is ever uploaded. The [privacy policy](/privacy/) has the details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "AI Contract Review — AI Deep Review",
-    "description": "A plain-English, clause-by-clause explanation of your contract, sold by monthly plan, yearly plan or as a single review.",
+    "name": "AI Contract Review plans",
+    "description": "Free local contract reader; paid plans add plain-English cloud AI contract explanations, two-version comparison and shareable reports.",
     "brand": {
       "@type": "Brand",
       "name": "AI Contract Review"
     },
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Plus (monthly)",
-        "price": "12.00",
-        "priceCurrency": "USD",
-        "category": "subscription"
-      },
-      {
-        "@type": "Offer",
-        "name": "Plus (yearly)",
-        "price": "120.00",
-        "priceCurrency": "USD",
-        "category": "subscription"
-      },
-      {
-        "@type": "Offer",
-        "name": "Single Review",
-        "price": "19.00",
-        "priceCurrency": "USD",
-        "category": "one-time"
-      }
-    ]
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0",
+      "highPrice": "290",
+      "offerCount": "6",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "12",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro yearly",
+          "price": "120",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio",
+          "price": "29",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio yearly",
+          "price": "290",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "5-Check Credit Pack",
+          "price": "9",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
   }
 }

@@ -1,59 +1,65 @@
 {
   "title": "Contact AI Contract Review",
-  "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question — through the form on this page.",
-  "h1": "Contact",
-  "heroText": "The form on this page goes straight to the site's owner, who reads and answers every message in the order received.",
+  "description": "Write to AI Contract Review about a result that looks wrong, a billing question, a feature request or a privacy request. Every message goes to the owner.",
+  "h1": "Contact AI Contract Review",
+  "heroText": "The message form on this page goes straight to the site's owner, who runs and maintains AI Contract Review. Write in English or Chinese; a short message with the specifics below is enough to get a useful answer.",
   "ctas": [
     {
-      "label": "Back to the reader",
+      "label": "Back to the free reader",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Whatever brought you here is easier to act on with a few details attached.",
+      "body": "Whatever the tool did or failed to do, this page reaches the person who can change it.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the contract text (or the part of it) and what you expected the tool to find. A clause the reader missed is exactly the kind of report that gets the rules fixed."
+          "body": "Include the input you gave (the pasted text or the file type) and the result you expected, so the clause that was missed or misread can be found."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and where you got stuck. Plain descriptions beat feature names."
+          "title": "A billing or plan question",
+          "body": "Include what you bought and roughly when, so the charge or plan can be matched on the payment provider's records."
         },
         {
-          "title": "A billing question",
-          "body": "Include the plan you bought from the [pricing page](/pricing/) and roughly when you paid, so the payment record can be found."
+          "title": "A missing clause type or feature",
+          "body": "Name the clause wording the reader missed and the contract type it came from. Requests like this decide what gets built next."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want done and use the same email you bought the plan with, if you have one."
+          "title": "A privacy request",
+          "body": "Ask about anything tied to a purchase, such as deleting the records around it. Free readers leave no records to delete."
         }
       ]
     },
     {
-      "id": "limits",
+      "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "Two things the owner has to decline, so you are not waiting on an answer that will not come.",
+      "body": "Some things belong to other people, and it is honest to say so.",
       "items": [
         {
-          "title": "Legal advice",
-          "body": "The owner is not a lawyer and does not read contracts for visitors. The tool explains what a document says; judgment on whether to sign stays with you and, when you need one, a professional."
+          "title": "Legal advice on your contract",
+          "body": "The reader and the owner give no legal opinions and do not review contracts by hand. For a legal question, take the contract to a qualified lawyer."
         },
         {
-          "title": "A hand-reviewed contract",
-          "body": "Reviews are done by the tool, not by a person. There is no service where the owner checks your document by hand, at any price."
+          "title": "Scanned or photographed contracts",
+          "body": "The reader supports text-based PDF, DOCX and TXT files and pasted text, and does no OCR of scanned pages, so there is nothing to fix on that path."
         }
       ]
+    },
+    {
+      "id": "form",
+      "title": "Send a message",
+      "body": "Use the form below. Messages are read by the owner, usually within a couple of days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Contact AI Contract Review",
+    "url": "https://aicontractreview.net/contact/",
     "author": {
       "@type": "Organization",
       "name": "AI Contract Review"

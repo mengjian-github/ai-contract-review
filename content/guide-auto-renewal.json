@@ -1,0 +1,224 @@
+{
+  "title": "Auto-Renewal Clause — How to Read One Before You Sign | AI Contract Review",
+  "description": "What an auto-renewal clause hides, how to find the notice window and key dates before you sign, and how to check a contract free in your browser without uploading it.",
+  "h1": "Auto-renewal clauses: how to read them before you sign",
+  "heroText": "An auto-renewal clause keeps a contract alive after its end date unless you cancel inside a notice window you may not know exists. This guide shows what the clause usually says, which four details decide what it costs you, and how a free reader that works in your browser pulls each renewal and termination clause out of the file with its exact source excerpt, without any upload.",
+  "ctas": [
+    {
+      "label": "Read my contract free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid review adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What an auto-renewal clause is",
+      "body": "Most service contracts, leases and subscriptions renew themselves at the end of the current term unless one side says otherwise in writing and on time. Consumer regulators treat these clauses as a persistent source of complaints: the [US Federal Trade Commission](https://consumer.ftc.gov/articles/getting-out-free-trials-auto-renewals-negative-option-subscriptions) warns that the problem shows up when a business does not clearly say it will keep billing unless you act, or makes cancelling difficult.",
+      "items": [
+        {
+          "title": "Evergreen term",
+          "body": "The contract rolls over for the same length as the original term — or, sometimes, month to month at a different price."
+        },
+        {
+          "title": "Notice window",
+          "body": "The days you must give notice in. A 90-day window on a one-year lease means you decide about three-quarters of the way through the year."
+        },
+        {
+          "title": "Notice method",
+          "body": "Some clauses accept email; others demand certified mail or a signed letter to a named address."
+        },
+        {
+          "title": "Price change on renewal",
+          "body": "A clause may let the vendor raise the fee or move you off a discount at renewal, with no new signature."
+        }
+      ]
+    },
+    {
+      "id": "find-it",
+      "title": "Where the clause hides",
+      "body": "Auto-renewal wording rarely carries its own heading. It hides inside sections called Term, Extension, Continuation or Renewal, and sometimes inside a payments clause.",
+      "steps": [
+        {
+          "title": "Search the term words",
+          "body": "Read for \"renew\", \"extend\", \"continue\" and \"automatic\". Flag every hit, then read two sentences around each one."
+        },
+        {
+          "title": "Check the end of the payments section",
+          "body": "Renewal price changes are often buried beside the fee table rather than in the term clause."
+        },
+        {
+          "title": "Check definitions and schedules",
+          "body": "Some contracts define the renewal term length in a schedule, away from the clause that imposes it."
+        },
+        {
+          "title": "Compare contract versions",
+          "body": "When you receive a new draft, compare it with the last one side by side — a changed notice window is easy to miss otherwise."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "This is a synthetic clause written for illustration, not from any real contract. Here is how the reader in this site's browser tool reports it, with the category, the matching rule and the exact source excerpt for each hit.",
+      "steps": [
+        {
+          "title": "The clause text",
+          "body": "\"This Agreement shall renew automatically for successive twelve (12) month terms unless either party delivers written notice of non-renewal by certified mail at least ninety (90) days prior to the end of the then-current term. Fees for any renewal term shall increase by up to five percent (5%).\""
+        },
+        {
+          "title": "What the reader extracts",
+          "body": "A renewal clause hit quoting the first sentence; a termination clause hit if the contract later sets a separate exit right; the key dates \"90 days before term end\"; and the 5% fee increase flagged as an amount change on renewal."
+        },
+        {
+          "title": "What you do with it",
+          "body": "Mark your calendar at term end minus 90 days, address the notice to the certified-mail address, and decide before the window opens whether 5% a year is still the deal you wanted."
+        }
+      ]
+    },
+    {
+      "id": "key-dates",
+      "title": "The key dates to put on your calendar",
+      "body": "A renewal clause turns on dates, not intentions. Once you have the excerpts, four dates decide everything.",
+      "items": [
+        {
+          "title": "Term end date",
+          "body": "The date the current term expires, or the anniversary of the start date if the clause counts in years."
+        },
+        {
+          "title": "Notice deadline",
+          "body": "Term end date minus the notice window. This is the date your notice must be sent by, not received by — check which the clause says."
+        },
+        {
+          "title": "Price change date",
+          "body": "The day a renewal increase or discount expiry takes effect, which may differ from term end."
+        },
+        {
+          "title": "Cancellation confirmation",
+          "body": "The day you should have written confirmation that the contract will not renew."
+        }
+      ]
+    },
+    {
+      "id": "legal-backdrop",
+      "title": "Why regulators watch these clauses",
+      "body": "You are not imagining the trap. United States law has gone after unclear renewal terms repeatedly. The [FTC's blog on the ABCmouse settlement](https://www.ftc.gov/news-events/blogs/business-blog/2020/09/10-million-abcmouse-settlement-avoiding-auto-renewal-traps) describes a $10 million penalty over renewal and cancellation practices, and the [American Bar Association's summary of ROSCA](https://www.americanbar.org/groups/business_law/resources/business-law-today/2022-august/let-em-out-rosca) explains the federal rule requiring clear disclosure of renewal terms and simple cancellation for online subscriptions. California's Automatic Renewal Law adds its own notice and reminder duties for California consumers. Your clause may be governed by rules that limit what it can impose — which is one more reason to read it before you sign."
+    },
+    {
+      "id": "limits",
+      "title": "What a reader can and cannot do",
+      "body": "This site's free reader is rule based analysis: it matches clause patterns and pulls the surrounding text. It does not judge whether your clause is enforceable, and it is not legal advice.",
+      "items": [
+        {
+          "title": "Works on text files",
+          "body": "It reads PDF, DOCX and TXT files and pasted text, all on your own device, with no upload."
+        },
+        {
+          "title": "Scanned pdf fails cleanly",
+          "body": "A scanned pdf is a picture, not text, so the reader tells you it is unsupported instead of guessing."
+        },
+        {
+          "title": "No verdicts",
+          "body": "It shows what the clause says and where it says it. Whether that clause holds up in your jurisdiction is a question for a lawyer."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Read your renewal clause now",
+      "body": "Drop the file in the reader on this site's home page and see the renewal and termination clauses, amounts and dates with their exact source excerpts in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How far ahead of an auto-renewal should I send notice?",
+      "answer": "Send it before the notice deadline in the clause, which is the term end date minus the notice window. If the clause says notice must be received 90 days before term end, plan to send it at least 95 days ahead. Sending early costs nothing; sending late renews the contract for a full term."
+    },
+    {
+      "question": "Does an email count as written notice of non-renewal?",
+      "answer": "Only if the clause says so. Many commercial contracts require certified mail or delivery to a named address for notices, and an email that misses that requirement may not count. Read the notices clause in the contract, not just the renewal clause, before you send."
+    },
+    {
+      "question": "Can a vendor raise the price at renewal?",
+      "answer": "If the clause lets it. Some agreements cap the increase (a worked example above shows a 5% cap), others allow any change with notice, and some require a new signature. Search the contract for the renewal fee wording and compare it with what you originally agreed to pay."
+    },
+    {
+      "question": "What if I only have a scanned pdf of my contract?",
+      "answer": "The free reader on this site needs selectable text, so a scanned pdf comes back as unsupported rather than a guessed result. If you have the original file from the other side, ask for a text version; OCR from a photo can introduce errors into clauses you are relying on."
+    },
+    {
+      "question": "Is this guide legal advice?",
+      "answer": "No. This guide and the reader behind it are reading aids built on rule based analysis. They show you what your contract says and where, and they leave the legal judgment — enforceability, jurisdiction, negotiation — to you and your lawyer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Auto-renewal clauses: how to read them before you sign",
+        "description": "What an auto-renewal clause hides, how to find the notice window and key dates, and how to check a contract free in your browser.",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Contract Review"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Contract Review",
+          "url": "https://aicontractreview.net/"
+        },
+        "mainEntityOfPage": "https://aicontractreview.net/guides/auto-renewal-clause/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How far ahead of an auto-renewal should I send notice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send it before the notice deadline in the clause, which is the term end date minus the notice window. If the clause says notice must be received 90 days before term end, plan to send it at least 95 days ahead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does an email count as written notice of non-renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if the clause says so. Many commercial contracts require certified mail or delivery to a named address for notices; read the notices clause before you send."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a vendor raise the price at renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the clause lets it. Some agreements cap the increase, others allow any change with notice, and some require a new signature."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I only have a scanned pdf of my contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free reader needs selectable text, so a scanned pdf comes back as unsupported rather than a guessed result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this guide legal advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This guide and the reader behind it are reading aids built on rule based analysis, not legal advice."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

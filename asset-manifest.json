@@ -1,13 +1,11 @@
 {
   "available": [
-    "/images/entities/comp-anycontract.svg",
-    "/images/entities/comp-readmycontract.svg",
-    "/images/entities/comp-legesgpt.svg",
-    "/images/entities/cmp-reviews.svg",
-    "/images/entities/cmp-billing.svg",
-    "/images/entities/cmp-reader.svg",
-    "/images/entities/cmp-upload.svg",
-    "/images/entities/cmp-expiry.svg"
+    "/images/entities/cloud-ai-contract-checks.svg",
+    "/images/entities/local-contract-reads.svg",
+    "/images/entities/longest-contract.svg",
+    "/images/entities/two-version-comparison.svg",
+    "/images/entities/report-export.svg",
+    "/images/entities/cloud-check-credits.svg"
   ],
   "missing": []
 }

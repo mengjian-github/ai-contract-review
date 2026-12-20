@@ -1,93 +1,60 @@
 {
-  "title": "AI Contract Review | Privacy Policy",
-  "description": "How AI Contract Review handles local files, paid AI uploads, account records, support messages and privacy requests.",
-  "h1": "Privacy Policy",
-  "heroText": "AI Contract Review keeps free contract reading on your device after the page loads. This policy explains the separate data path for an optional paid AI review, purchases and support. Last updated 15 December 2026.",
-  "ctas": [],
+  "title": "AI Contract Review Privacy Policy — What We Do and Don't Collect",
+  "description": "Your free contract reading happens on your own device and nothing is uploaded. This policy covers the cloud review lane and how to ask for deletion.",
+  "h1": "Privacy policy",
+  "heroText": "This site reads contracts. That job makes privacy simple to state: the free reader runs on your own device and your file never leaves it. The paid cloud review is the only thing that sends a document to this site's server, and it only does that after you have paid for it and ticked consent for that document.",
+  "ctas": [
+    {
+      "label": "Ask us to delete your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "local-processing",
-      "title": "Local files stay local",
-      "body": "The free reader parses text PDF, DOCX, TXT and pasted text in your browser, with no account required. Your source file is not uploaded, and the free editor makes no model calls, remote OCR requests, analytics recordings or session replays.",
+      "title": "The free reader never uploads anything",
+      "body": "When you drop a PDF, DOCX or TXT file or paste text into the reader, the parsing and the clause matching happen in your browser. No copy of your document reaches this site's server, and the result is not stored: clearing the page or your session removes it.",
       "items": [
         {
-          "title": "Offline use",
-          "body": "Once the page has loaded, free extraction, version comparison and local report export can continue without a network connection."
+          "title": "No account for free use",
+          "body": "Free reading needs no sign-in, so there is no account record tied to your documents."
         },
         {
-          "title": "Working session",
-          "body": "Use “clear session data” to remove current files, findings, comparisons and the report from the tool. A downloaded report remains in your own file storage until you delete it."
+          "title": "No analytics or replay",
+          "body": "This site does not run analytics, does not record your inputs, and does not replay your session to anyone."
         }
       ]
     },
     {
-      "id": "paid-ai-processing",
-      "title": "Paid AI processing",
-      "body": "An AI deep review is available only with a paid entitlement. Starting one requires separate, explicit upload consent; the selected input then leaves your browser and is sent to the site’s server so the requested review can be returned."
+      "id": "cloud-review",
+      "title": "The paid cloud review is the only upload",
+      "body": "The paid plans add a stronger cloud model review of your document. Using it sends that document's text to this site's server and to the model that reviews it, and it happens only after you confirm, per document, that you want the upload. Results are not published or shared."
     },
     {
-      "id": "purchases-and-support",
-      "title": "Purchases and support",
-      "body": "Buying a plan creates an account and requires billing details at checkout. Transaction, entitlement and allowance records are used to deliver the plan, prevent misuse, handle refunds and meet accounting obligations.",
-      "items": [
-        {
-          "title": "Payment information",
-          "body": "The payment provider processes card details. AI Contract Review uses payment status and transaction references; never send a full card number through the contact form."
-        },
-        {
-          "title": "Support messages",
-          "body": "Provide only the details needed to investigate your request. A privacy or deletion request does not require a contract attachment."
-        }
-      ]
+      "id": "requests",
+      "title": "Your requests",
+      "body": "Ask us to delete anything tied to you through the message form on the contact page. Include what you used the site for so we can find the records. Deletion requests are honoured for data this site holds; the free reader leaves nothing to delete."
     },
     {
-      "id": "browser-storage",
-      "title": "Browser storage",
-      "body": "The free editor does not use advertising cookies. Essential storage may support sign-in, checkout and security when you choose those functions; the [cookie policy](/cookies/) explains the categories and browser controls."
-    },
-    {
-      "id": "retention-and-rights",
-      "title": "Retention and your choices",
-      "body": "Account and transaction records are kept while needed for the service, dispute handling and legal obligations. To request access, correction or deletion of personal data associated with an account or message, use the [contact form](/contact/) and include the identifying details needed to locate the record.",
-      "items": [
-        {
-          "title": "Legal retention",
-          "body": "Some transaction records may need to be retained after an account request because of accounting, fraud-prevention or legal duties."
-        },
-        {
-          "title": "Service terms",
-          "body": "The [Terms of Service](/terms/) govern use of the reader, paid reviews and the responsibilities that remain yours."
-        }
-      ]
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If what this site collects or sends ever changes, this page changes first and the date at the top of the policy moves. See the cookie policy for what sits in your browser and how to clear it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/privacy/#article",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://site.example/privacy/"
-        },
-        "headline": "Privacy Policy",
-        "description": "How AI Contract Review handles local files, paid AI uploads, account records, support messages and privacy requests.",
-        "dateModified": "2026-12-15",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Contract Review"
-        }
-      }
-    ]
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Contract Review"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Contract Review",
+      "url": "https://aicontractreview.net/"
+    },
+    "mainEntityOfPage": "https://aicontractreview.net/privacy/"
   }
 }
