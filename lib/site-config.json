@@ -188,8 +188,8 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "AI Contract Review Cookie Policy — No Tracking Cookies",
-    "description": "This site sets no tracking cookies and runs no analytics. Your reading session lives in your own browser and clears when you clear the page or your session data.",
+    "title": "Cookie Policy — AI Contract Review",
+    "description": "Cookie Policy for AI Contract Review: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/cookies/",
     "navLabel": "Cookies",
@@ -640,6 +640,10 @@
         {
           "type": "prose",
           "source": "local-processing"
+        },
+        {
+          "type": "prose",
+          "source": "your-files"
         },
         {
           "type": "prose",

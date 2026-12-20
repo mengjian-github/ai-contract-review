@@ -32,6 +32,11 @@
       "body": "The paid plans add a stronger cloud model review of your document. Using it sends that document's text to this site's server and to the model that reviews it, and it happens only after you confirm, per document, that you want the upload. Results are not published or shared."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control lets you keep a document on your own device instead; when it is on, that document is parsed in your browser and no copy is stored here."
+    },
+    {
       "id": "requests",
       "title": "Your requests",
       "body": "Ask us to delete anything tied to you through the message form on the contact page. Include what you used the site for so we can find the records. Deletion requests are honoured for data this site holds; the free reader leaves nothing to delete."

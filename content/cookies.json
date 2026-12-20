@@ -1,35 +1,40 @@
 {
-  "title": "AI Contract Review Cookie Policy — No Tracking Cookies",
-  "description": "This site sets no tracking cookies and runs no analytics. Your reading session lives in your own browser and clears when you clear the page or your session data.",
-  "h1": "Cookie policy",
-  "heroText": "AI Contract Review sets no tracking cookies and runs no analytics. Nothing follows you around the web from this site.",
-  "ctas": [
-    {
-      "label": "Read the full privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — AI Contract Review",
+  "description": "Cookie Policy for AI Contract Review: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Contract Review. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What sits in your browser",
-      "body": "The reader keeps your working session — the text you dropped in and the excerpts it found — in your own browser so the page keeps working while you read. That data stays on your device and is gone when you clear the session or close and reopen the page."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are enabled, this section is where their name and purpose appear, and consent is requested before they are set. Third-party services loaded by this site may set their own cookies under their own policies."
     },
     {
       "id": "clearing",
-      "title": "Clearing it",
-      "body": "Use the clear-session action in the reader, or your browser's site-data controls for aicontractreview.net. Clearing removes the session text and results from your device; there is no server copy to clear, because the free reader never uploads anything."
+      "title": "Clearing them",
+      "body": "Clear your browser's site data for this domain to remove anything the site has stored. Your contract files and reading results are never written to browser storage by the reader itself, so clearing the page removes your session completely."
     },
     {
       "id": "third-party",
       "title": "Third parties",
-      "body": "No advertising, analytics or social plug-in scripts load on this site, so no third party sets cookies through these pages. If payment pages change that, this policy and the privacy policy will say so."
+      "body": "The paid checkout runs on the payment provider's own page, and sign-in runs through Google; each sets cookies under its own policy when you use it. Neither runs when you only read a contract with the free reader."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie policy"
+    "@type": "Article",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-20",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Contract Review"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Contract Review",
+      "url": "https://aicontractreview.net/"
+    },
+    "mainEntityOfPage": "https://aicontractreview.net/cookies/"
   }
 }

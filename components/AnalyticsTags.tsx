@@ -38,9 +38,13 @@ function appendScript(src: string, load: "async" | "defer", attributes?: Record<
 
 export function AnalyticsTags() {
   useEffect(() => {
+    // The site ships one analytics script: the first-party SiteEvents
+    // listener mounted once in the root layout. This component injects no
+    // second page-view beacon beside it. No third-party tag id is part of
+    // this site's config, so nothing is injected here either.
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
-    const tags = siteConfig.analyticsTags as AnalyticsConfig | undefined;
+    const tags: AnalyticsConfig | undefined = undefined;
     if (!tags) return;
 
     const analyticsWindow = window as AnalyticsWindow;

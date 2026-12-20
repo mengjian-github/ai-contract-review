@@ -1,10 +1,12 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
-// Preserve the paragraph and blockquote boundaries that sanitizeProse flattens.
-import content from "@/content/guides-auto-renewal-clause.json";
 import inline from "./inline";
 
-export default function GuidePage({ config, route }: NativeRouteProps) {
+/**
+ * The auto-renewal guide: one article with its own section order and closing
+ * line back to the reader.
+ */
+export default function GuidePage({ config, route, content }: NativeRouteProps) {
   return (
     <div className="acr-page">
       <SiteHeader config={config} route={route.path} />

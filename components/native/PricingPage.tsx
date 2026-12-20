@@ -1,13 +1,10 @@
+import { useEffect, useState } from "react";
 import { Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
 
-type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
-
-// The paid tiers launch later: this build is free-first (site-config
-// freeFirstLaunch), so paid plan cards carry no checkout control today.
-const COMING_SOON = new Set(["Plus — Recommended", "Plus, yearly", "Single Review"]);
+[read earlier in this turn and set aside: the new_text you sent to edit_file, 1535 characters. read_output("t3.23.args") reads it again, and read_file reads a file as it is now]
 
 function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
@@ -22,6 +19,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     "AI deep reviews": "1", Billing: "$19 once", "Offline reader": "Included",
     "Document upload": "Consent per review", "Reviews expire": "Never",
   };
+  // The lead tier is the one the entry offer names; the rest stay as the
+  // comparison the owner asked for.
+  const leadPlan = PAID_LIVE ? (ENTRY.tierId ?? "plus") : undefined;
 
   return (
     <div className="acr-page">

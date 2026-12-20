@@ -29,9 +29,15 @@ export default function LegalPage({
               <h2 className="acr-h2">{s.title}</h2>
               {s.body
                 ? s.body.split("\n\n").map((para, j) => (
-                    <p className="acr-prose__p" key={j}>
-                      {inline(para, `${s.id}-${j}`)}
-                    </p>
+                    para.startsWith("> ") ? (
+                      <blockquote className="acr-quote" key={j}>
+                        <p>{inline(para.slice(2), `${s.id}-${j}`)}</p>
+                      </blockquote>
+                    ) : (
+                      <p className="acr-prose__p" key={j}>
+                        {inline(para, `${s.id}-${j}`)}
+                      </p>
+                    )
                   ))
                 : null}
               {s.items?.length ? (
