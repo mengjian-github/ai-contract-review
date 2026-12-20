@@ -72,7 +72,7 @@
     {
       "id": "compare",
       "title": "How this compares",
-      "body": "Not every contract-reading tool checked for this page charges for the reading itself or asks you to upload the document first: readmycontract is free up to 50 pages (PDF only), and LegesGPT's lowest (Basic) plan cannot upload documents at all (pages read 15 December 2026: [readmycontract](https://readmycontract.ai), [AnyContract](https://anycontract.ai), [LegesGPT pricing](https://legesgpt.com/pricing)). If a price below has changed, [tell us](/contact/). The free reader here does the whole reading on your device.",
+      "body": "Not every contract-reading tool checked for this page charges for the reading itself or asks you to upload the document first: readmycontract is free up to 50 pages (PDF only), and LegesGPT's lowest (Basic) plan cannot upload documents at all (pages read 15 December 2026: [readmycontract](https://readmycontract.ai), [AnyContract](https://anycontract.ai), [LegesGPT pricing](https://legesgpt.com/pricing)).\n\nIf a price below has changed, [tell us](/contact/). The free reader here does the whole reading on your device.",
       "table": {
         "caption": "Contract reading tools, observed 15 Dec 2026",
         "columns": [
@@ -130,7 +130,54 @@
     {
       "id": "ai-deep-review",
       "title": "The optional AI deep review",
-      "body": "The free reader shows what a contract says; it does not explain what it means. That explanation is the paid add-on: an AI deep review that walks through your document in plain English, clause by clause. It runs in the cloud and starts only after you explicitly consent to uploading that document. You can buy it by the month or for one contract — the [plans page](/pricing/) has the prices."
+      "body": "The free reader shows what a contract says; it does not explain what it means. That explanation is the paid add-on: an AI deep review that walks through your document in plain English, clause by clause. It runs in the cloud and starts only after you explicitly consent to uploading that document. You can buy it by the month or for one contract — the [plans page](/pricing/) has the prices.",
+      "table": {
+        "caption": "The free reader next to the optional AI deep review",
+        "columns": [
+          "What it does",
+          "Free reader",
+          "AI deep review"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it tells you",
+              "What the contract says, clause by clause",
+              "What each clause means for you in plain English"
+            ],
+            "status": "working",
+            "recordKey": "deep-say",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-20",
+            "sourceUrl": ""
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "On your device — your file is never uploaded",
+              "In the cloud, after you explicitly consent to upload"
+            ],
+            "status": "working",
+            "recordKey": "deep-run",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-20",
+            "sourceUrl": ""
+          },
+          {
+            "cells": [
+              "What you pay",
+              "Nothing — free, with no account and no cap",
+              "By the month or for one contract — [plans page](/pricing/)"
+            ],
+            "status": "working",
+            "recordKey": "deep-pay",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-20",
+            "sourceUrl": ""
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
     },
     {
       "id": "faq",
