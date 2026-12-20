@@ -1,222 +1,236 @@
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import type { NativeRouteProps } from "./registry";
+import ContractReader from "./ContractReader";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import ContractReader from "@/components/native/ContractReader";
-import type { NativeRouteProps } from "@/components/native/registry";
+import { renderCopy, inline } from "@/lib/copy";
+import { CLAUSE_CATEGORIES, reviewText } from "@/lib/contract-engine";
 
-type Inline = { title?: string; body: string };
+type Item = { title?: string; body?: string };
+type SectionCopy = NativeRouteProps["content"]["sections"][number];
 
-/** Render the copy's markdown-style [label](href) links without an md library. */
-function inline(text: string, keyBase?: string) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return parts.map((part, i) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!match) return <span key={`${keyBase}-${i}`}>{part}</span>;
-    return (
-      <a key={`${keyBase}-${i}`} href={match[2]}>
-        {match[1]}
-      </a>
-    );
-  });
-}
+const SAMPLE_CLAUSE =
+  "5. Renewal. This Agreement automatically renews for successive one-year terms unless either party gives written notice of non-renewal at least 60 days before the renewal date.";
 
-/** The home page's own abstract excerpt-tab graphic (no browser frame, no photo). */
-function ExcerptTabs() {
-  const tabs = [
-    { y: 14, h: 20, w: 132 },
-    { y: 44, h: 20, w: 96 },
-    { y: 74, h: 20, w: 168 },
-    { y: 104, h: 20, w: 118 },
-  ];
+/** One real hit, computed by the same engine the reader runs, shown as the reader shows it. */
+function ExcerptFigure() {
+  const result = reviewText(SAMPLE_CLAUSE, "Consulting Agreement, clause 5");
+  const hit = result.excerpts.find((excerpt) => excerpt.category === "renewal") ?? result.excerpts[0];
+  if (!hit) return null;
+  const label = CLAUSE_CATEGORIES.find((category) => category.id === hit.category)?.title ?? "Automatic renewal";
   return (
-    <svg
-      className="acr-tabs-art"
-      viewBox="0 0 240 150"
-      role="img"
-      aria-label="Abstract drawing of highlighted excerpt tabs on a page of contract text"
-    >
-      <rect x="0" y="0" width="240" height="150" rx="12" className="acr-tabs-art__page" />
-      {[18, 92, 166].map((x) => (
-        <rect key={x} x={x} y="12" width="34" height="126" className="acr-tabs-art__col" />
-      ))}
-      {tabs.map((t, i) => (
-        <g key={t.y}>
-          <rect x="10" y={t.y} width={t.w} height={t.h} rx="4" className="acr-tabs-art__tab" />
-          <text x={t.w + 22} y={t.y + t.h - 5} className="acr-tabs-art__txt">
-            {["Line 12", "Line 47", "Line 63", "Line 88"][i]}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <figure className="acr-hit">
+      <figcaption>One hit from a sample clause, as the reader shows it</figcaption>
+      <p className="acr-hit__label">{label}</p>
+      <blockquote className="acr-hit__excerpt">{hit.text}</blockquote>
+      <p className="acr-hit__source">Source: Consulting Agreement, clause 5</p>
+    </figure>
   );
 }
 
-function SectionProse({ title, body }: { title?: string; body: string }) {
+/** The reader runs on your device; a file leaves it only when a paid cloud review is started. */
+function BoundaryFigure() {
   return (
-    <div className="acr-prose">
-      {title && <h2>{title}</h2>}
-      <p>{inline(body, "p")}</p>
-    </div>
+    <figure className="acr-boundary">
+      <svg viewBox="0 0 420 220" role="img" aria-labelledby="acr-boundary-title acr-boundary-desc">
+        <title id="acr-boundary-title">Where your contract is processed</title>
+        <desc id="acr-boundary-desc">Your contract, the reader and the findings stay inside your browser. A file is sent to this site's servers only when you start a paid cloud review.</desc>
+        <rect x="2" y="2" width="246" height="216" rx="12" fill="#ffffff" stroke="#145344" strokeWidth="2" />
+        <text x="22" y="34" fontSize="15" fontWeight="600" fill="#132622">Your device</text>
+        <text x="22" y="54" fontSize="12" fill="#46544f">Your browser</text>
+        <rect x="22" y="72" width="206" height="36" rx="8" fill="#e3ece8" />
+        <text x="36" y="95" fontSize="13" fill="#132622">Your contract file</text>
+        <rect x="22" y="118" width="206" height="36" rx="8" fill="#145344" />
+        <text x="36" y="141" fontSize="13" fontWeight="600" fill="#ffffff">The reader</text>
+        <rect x="22" y="164" width="206" height="36" rx="8" fill="#f8efd9" />
+        <text x="36" y="187" fontSize="13" fill="#132622">Findings and exports</text>
+        <path d="M250 136h34" stroke="#7a5208" strokeWidth="2" strokeDasharray="5 5" />
+        <path d="M280 130l8 6-8 6" fill="none" stroke="#7a5208" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="290" y="84" width="128" height="104" rx="12" fill="none" stroke="#7a5208" strokeWidth="2" strokeDasharray="6 5" />
+        <text x="304" y="112" fontSize="13" fontWeight="600" fill="#132622">Our servers</text>
+        <text x="304" y="134" fontSize="12" fill="#46544f">Only when you start</text>
+        <text x="304" y="151" fontSize="12" fill="#46544f">a paid cloud review</text>
+      </svg>
+      <figcaption>Free reading stays inside your browser. A file leaves your device only when you start a paid cloud review.</figcaption>
+    </figure>
   );
 }
 
+function Prose({ text, keyBase }: { text?: string; keyBase: string }) {
+  if (!text) return null;
+  return <>{text.split("\n\n").filter(Boolean).map((p, i) => <p key={`${keyBase}-${i}`}>{inline(p, `${keyBase}-${i}`)}</p>)}</>;
+}
+
+function Steps({ items, keyBase }: { items: Item[]; keyBase: string }) {
+  return (
+    <ol className="acr-steps">
+      {items.map((item, i) => (
+        <li key={item.title ?? i}>
+          <span className="acr-steps__n" aria-hidden="true">{i + 1}</span>
+          <h3>{item.title}</h3>
+          <p>{inline(item.body ?? "", `${keyBase}-${i}`)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Section({ section, children }: { section: SectionCopy; children: React.ReactNode }) {
+  return (
+    <section id={section.id} className="acr-row">
+      <div className="acr-shell acr-inner">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * The home page: the reader on its own stage under the tool's name, then the short answer,
+ * what the reader finds (with one real hit), what it does not do, where the file is processed,
+ * the questions, and the closing line back to the reader. Sections render in the order of
+ * content/home.json; the questions sit before the closing action.
+ */
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const c = content as unknown as {
-    h1: string;
-    heroText: string;
-    sections: Array<{
-      id: string;
-      title: string;
-      body: string;
-      steps?: Array<{ title: string; body: string; example?: {
-        title: string; original: string; excerpt: string; question: string; answer: string;
-      } }>;
-      items?: Array<Inline>;
-      table?: {
-        caption: string;
-        columns: string[];
-        rows: Array<{ cells: string[]; observedAt?: string }>;
-        lastCheckedAt?: string;
-      };
-    }>;
-    faq?: Array<{ question: string; answer: string }>;
+  const sections = content.sections;
+  const closingIndex = sections.findIndex((s) => s.id === "closing");
+  const beforeClosing = closingIndex === -1 ? sections : sections.slice(0, closingIndex);
+  const closing = closingIndex === -1 ? undefined : sections[closingIndex];
+
+  const render = (s: SectionCopy) => {
+    const items = (s.items ?? []) as Item[];
+    switch (s.id) {
+      case "how-it-works":
+        return (
+          <Section key={s.id} section={s}>
+            <div className="acr-answer">
+              <h2 className="acr-h2">{s.title}</h2>
+              <Prose text={s.body} keyBase={s.id} />
+              {items.length ? <Steps items={items} keyBase={s.id} /> : null}
+            </div>
+          </Section>
+        );
+      case "what-it-finds":
+        return (
+          <Section key={s.id} section={s}>
+            <div className="acr-split">
+              <div className="acr-split__text">
+                <h2 className="acr-h2">{s.title}</h2>
+                <Prose text={s.body} keyBase={s.id} />
+                <dl className="acr-defs">
+                  {items.map((item, i) => (
+                    <div key={item.title ?? i}>
+                      <dt>{item.title}</dt>
+                      <dd>{inline(item.body ?? "", `${s.id}-${i}`)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="acr-split__aside">
+                <ExcerptFigure />
+              </div>
+            </div>
+          </Section>
+        );
+      case "limitations":
+        return (
+          <Section key={s.id} section={s}>
+            <div className="acr-answer">
+              <h2 className="acr-h2">{s.title}</h2>
+              <Prose text={s.body} keyBase={s.id} />
+              <dl className="acr-defs acr-defs--rows">
+                {items.map((item, i) => (
+                  <div key={item.title ?? i}>
+                    <dt>{item.title}</dt>
+                    <dd>{inline(item.body ?? "", `${s.id}-${i}`)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Section>
+        );
+      case "why-local":
+        return (
+          <Section key={s.id} section={s}>
+            <div className="acr-split">
+              <div className="acr-split__text">
+                <h2 className="acr-h2">{s.title}</h2>
+                <Prose text={s.body} keyBase={s.id} />
+                <dl className="acr-defs">
+                  {items.map((item, i) => (
+                    <div key={item.title ?? i}>
+                      <dt>{item.title}</dt>
+                      <dd>{inline(item.body ?? "", `${s.id}-${i}`)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="acr-split__aside">
+                <BoundaryFigure />
+              </div>
+            </div>
+          </Section>
+        );
+      default:
+        return (
+          <Section key={s.id} section={s}>
+            <div className="acr-answer">
+              <h2 className="acr-h2">{s.title}</h2>
+              <Prose text={s.body} keyBase={s.id} />
+            </div>
+          </Section>
+        );
+    }
   };
-  const section = (id: string) => c.sections.find((s) => s.id === id);
 
   return (
     <div className="acr-page">
       <SiteHeader config={config} route="/" />
       <main id="main-content">
-        <div className="acr-shell acr-home-hero">
-          <h1>{c.h1}</h1>
-          <p className="acr-hero-text">{inline(c.heroText, "hero")}</p>
-          <p className="acr-hero-link">
-            New to renewal wording?{" "}
-            <a href="/guides/auto-renewal-clause/">auto-renewal clause</a> explained, step by step.
-          </p>
-        </div>
-        <div className="acr-shell acr-tool-band">
-          <div className="acr-tool-area" id="tool">
-            <ContractReader strings={DEFAULT_UI_STRINGS} />
-          </div>
-        </div>
-
-        <div id="how-it-works" className="acr-shell acr-row acr-row--steps">
-          <div className="acr-col acr-col--main">
-            <div className="acr-prose">
-              <h2>{section("how-it-works")?.title}</h2>
-              <p>{inline(section("how-it-works")?.body ?? "", "hi-b")}</p>
-            </div>
-            <ol className="acr-steps">
-              {section("how-it-works")?.steps?.map(({ title, body, example }) => (
-                <li key={title}>
-                  <h3>{title}</h3>
-                  <p>{inline(body, title)}</p>
-                  {example && (
-                    <>
-                      <h4>{example.title}</h4>
-                      <dl className="renewal-example">
-                        {example.original !== example.excerpt && (
-                          <><dt>Original sentence</dt><dd>{example.original}</dd></>
-                        )}
-                        <dt>Auto-renewal excerpt</dt><dd>{example.excerpt}</dd>
-                      </dl>
-                      <h4>{example.question}</h4>
-                      <p>{example.answer}</p>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-          <aside className="acr-col acr-col--aside">
-            <figure className="acr-figure">
-              <ExcerptTabs />
-              <figcaption>
-                Every finding comes back as a highlighted excerpt with the page text it
-                came from, so you can check each line in your own document.
-              </figcaption>
-              <a href="/guides/auto-renewal-clause/">Auto-renewal clause explained</a>
-            </figure>
-          </aside>
-        </div>
-
-        <div id="boundaries" className="acr-shell acr-row acr-row--boundaries">
-          <div className="acr-col acr-col--lead">
-            <SectionProse title={section("boundaries")?.title} body={section("boundaries")?.body ?? ""} />
-          </div>
-          <div className="acr-col acr-col--cards">
-            <div className="acr-boundary-list">
-              {section("boundaries")?.items?.map((it) => (
-                <div className="acr-boundary" key={it.title}>
-                  <span className="acr-boundary__tag" aria-hidden="true" />
-                  <div>
-                    <h3>{it.title}</h3>
-                    <p>{inline(it.body ?? "", it.title)}</p>
-                  </div>
-                </div>
-              ))}
+        <section className="acr-stage" aria-labelledby="acr-tool-title">
+          <div className="acr-shell">
+            <h1 id="acr-tool-title" className="acr-stage__title">{content.h1}</h1>
+            <div className="acr-workbench" id="tool">
+              <ContractReader strings={DEFAULT_UI_STRINGS} />
             </div>
           </div>
+        </section>
+
+        <div className="acr-shell acr-inner acr-lede-block">
+          <p className="acr-lede">{renderCopy(content.heroText)}</p>
+          {content.ctas?.length ? (
+            <p className="acr-lede-links">
+              {content.ctas.map((cta) => (
+                <a key={cta.href} href={cta.href}>{cta.label}</a>
+              ))}
+            </p>
+          ) : null}
         </div>
 
-        <div id="compare" className="acr-shell acr-row acr-row--compare">
-          <div className="acr-col acr-col--lead">
-            <SectionProse title={section("compare")?.title} body={section("compare")?.body ?? ""} />
-          </div>
-          <div className="acr-col acr-col--table">
-            <div className="ss-scroll" role="region" aria-label={section("compare")?.table?.caption} tabIndex={0}>
-            <table className="acr-table">
-              <caption className="acr-table__caption">
-                {section("compare")?.table?.caption}
-              </caption>
-              <thead>
-                <tr>
-                  {section("compare")?.table?.columns.map((col) => <th scope="col" key={col}>{col}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {section("compare")?.table?.rows.map((r) => (
-                  <tr key={r.cells[0]}>
-                    {r.cells.map((cell, i) => (
-                      <td key={i} data-th={section("compare")?.table?.columns[i]}>
-                        {i === 0 ? cell : cell}
-                      </td>
-                    ))}
-                  </tr>
+        {beforeClosing.map(render)}
+
+        {content.faq?.length ? (
+          <section id="faq" className="acr-row acr-row--alt">
+            <div className="acr-shell acr-inner acr-answer">
+              <h2 className="acr-h2">Questions before you start</h2>
+              <div className="acr-faq">
+                {content.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <div className="acr-faq__body">{renderCopy(item.answer)}</div>
+                  </details>
                 ))}
-              </tbody>
-            </table>
+              </div>
             </div>
-          </div>
-        </div>
+          </section>
+        ) : null}
 
-        <div id="ai-deep-review" className="acr-shell acr-deep">
-          <SectionProse title={section("ai-deep-review")?.title} body={section("ai-deep-review")?.body ?? ""} />
-        </div>
-
-        <div id="faq" className="acr-shell acr-row acr-row--faq">
-          <div className="acr-col acr-col--lead">
-            <SectionProse title={section("faq")?.title} body={section("faq")?.body ?? ""} />
-          </div>
-          <div className="acr-col acr-col--faq">
-            <div className="acr-faq">
-              {c.faq?.map((f) => (
-                <details key={f.question}>
-                  <summary>{f.question}</summary>
-                  <p>{inline(f.answer, f.question)}</p>
-                </details>
-              ))}
+        {closing ? (
+          <section id={closing.id} className="acr-row acr-row--accent">
+            <div className="acr-shell acr-inner acr-closing">
+              <h2 className="acr-h2">{closing.title}</h2>
+              <Prose text={closing.body} keyBase={closing.id} />
+              <a className="acr-closing__link" href="#tool">Review a contract now</a>
             </div>
-          </div>
-        </div>
-
-        <div id="closing" className="acr-shell acr-closing">
-          <SectionProse title={section("closing")?.title} body={section("closing")?.body ?? ""} />
-          <a className="acr-tool-link" href="#tool">
-            Read a contract now
-          </a>
-          <small>Last updated <time dateTime="2026-12-16">16 December 2026</time></small>
-        </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </div>

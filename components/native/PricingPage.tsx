@@ -95,9 +95,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   });
 
   return (
-    <>
-      <SiteHeader config={config} />
-      <main id="main" className="acr-main">
+    <div className="acr-page">
+      <SiteHeader config={config} route="/pricing/" />
+      <main id="main-content" className="acr-main">
         <HeroTool id="top" title={content.h1} intro={content.heroText} lead={content.description}>
           <span className="acr-hero__hint">Compare the plans below, or start reading a contract free.</span>
         </HeroTool>
@@ -186,6 +186,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         ) : null}
       </main>
       <SiteFooter config={config} />
-    </>
+    </div>
   );
 }

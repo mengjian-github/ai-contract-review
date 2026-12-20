@@ -109,6 +109,11 @@ export async function collectStaticAssets(root = ".") {
   const assets = [];
   const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
   if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
+  // The site's own stylesheet, emitted here and linked by a @import at the
+  // top of the recipe: one file, fetched once, instead of being inlined into
+  // every page's HTML.
+  const globals = await readText(join(root, "app", "globals.css"));
+  if (globals && !hasRelativeCssUrl(globals)) assets.push(["globals", "css", globals]);
   return assets;
 }
 

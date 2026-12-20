@@ -43,8 +43,14 @@ export type LegalCopy = {
  * is invented by this file.
  */
 /** Resolve a route to its approved legal copy. */
+const pathOf = (route: NativeRouteProps["route"]): string =>
+  typeof route === "string" ? route : route?.path ?? "/";
+
 const copyForRoute = (route: NativeRouteProps["route"]): LegalCopy =>
-  COPIES[String(route)] ?? privacyCopy;
+  COPIES[pathOf(route).split("/").filter(Boolean).at(-1) ?? ""] ?? privacyCopy;
+
+const isRoute = (route: NativeRouteProps["route"], key: string): boolean =>
+  pathOf(route).split("/").filter(Boolean).at(-1) === key;
 
 export default function LegalPage({ route, config }: NativeRouteProps) {
   const copy = copyForRoute(route);
@@ -53,7 +59,9 @@ export default function LegalPage({ route, config }: NativeRouteProps) {
   const cta = (copy.ctas ?? []).find((c) => c.primary) ?? copy.ctas?.[0];
 
   return (
-    <>
+    <div className="acr-page">
+      <SiteHeader config={config} route={pathOf(route)} />
+      <main id="main-content">
       <section className="ss-hero ss-hero--plain ss-lines">
         <div className="ss-hero-head">
           <h1>{copy.h1 ?? copy.title ?? "Privacy policy"}</h1>
@@ -131,17 +139,32 @@ export default function LegalPage({ route, config }: NativeRouteProps) {
         </Section>
       ) : null}
 
-      <Closing
-        id="closing"
-        title={cta?.label ?? "Read a contract in the free reader"}
-        line="The reader runs on your own device, with no account and no upload."
-        action={
-          <a className="ss-btn ss-btn--primary" href={cta?.href ?? "/"}>
-            {cta?.label ?? "Open the free reader"}
-          </a>
-        }
-      />
-    </>
+      {cta?.label && cta.href ? (
+        <Closing
+          id="closing"
+          title={cta.label}
+          line="The reader runs on your own device, with no account and no upload."
+          action={
+            <a className="ss-btn ss-btn--primary" href={cta.href}>
+              {cta.label}
+            </a>
+          }
+        />
+      ) : (
+        <Closing
+          id="closing"
+          title={isRoute(route, "cookies") ? "Read a contract here" : "Read a contract in the free reader"}
+          line="The reader runs on your own device, with no account and no upload."
+          action={
+            <a className="ss-btn ss-btn--primary" href="/">
+              Open the free reader
+            </a>
+          }
+        />
+      )}
+      </main>
+      <SiteFooter config={config} />
+    </div>
   );
 }
 

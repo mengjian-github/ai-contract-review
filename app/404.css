@@ -1,0 +1,67 @@
+/* The 404 (app/not-found.tsx renders outside the root layout, so it links
+   /globals.css directly). The footer is styled the same way on every page of
+   the site — its headings and links take the reading colours, never a light
+   pairing on the page ground — so this block is the footer's definition. */
+main.acr-notfound__main {
+  grid-column: content;
+  padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 12vh, 8rem);
+  min-block-size: 52vh;
+  align-content: center;
+  gap: var(--ss-related);
+}
+.acr-notfound__main .ss-hero-head,
+.acr-notfound__main .ss-hero-intro {
+  display: block;
+  grid-column: content;
+}
+.acr-notfound__main h1 {
+  font-size: var(--step-4);
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0;
+  color: var(--text);
+}
+.acr-notfound__main p {
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.nf-actions p + p {
+  margin-block-start: var(--space-m);
+}
+.nf-primary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+.nf-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-inline-start: var(--space-s);
+}
+
+/* ── Footer: on the page ground, in the reading colours ─────────────────── */
+.ss-footer {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.ss-footer h2,
+.ss-footer h3 {
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.ss-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+.ss-footer a:hover {
+  text-decoration: underline;
+}
+.ss-footer .ss-footer-small {
+  color: var(--text-muted);
+}

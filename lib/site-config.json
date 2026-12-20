@@ -6,588 +6,405 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Contract Review — Read Contracts Free, Offline in Your Browser",
-    "description": "Read any contract free in your browser. Find amounts, dates, renewal and termination clauses with exact source excerpts. Nothing leaves your computer, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c2c8e357282d56851eb635932163b14f2b84e3045c46bbbd0d8ec8bd49de4637",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/guides/auto-renewal-clause/",
-    "contentKey": "guide-auto-renewal",
-    "title": "How to Read One Before You Sign | AI Contract Review",
-    "description": "What an auto-renewal clause hides, how to find the notice window and key dates before you sign, and how to check a contract free in your browser without uploading it.",
-    "index": true,
-    "canonical": "/guides/auto-renewal-clause/",
-    "navLabel": "Auto-renewal",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/guides/auto-renewal-clause/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c1220e5be51c8d091f16fd3268495942a4e10519362240cf3cd38a5a45fce051",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:98ffb9e2033fd51157f19334ed19af903d96596ff4a999d70cd80098ac66be52",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Contract Review Pricing — Free Local Reader, Paid Cloud",
-    "description": "The contract reader is free in your browser. Paid plans add plain-English cloud AI explanations, two-version comparison and shareable PDF or DOCX reports.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "2b1ebc9d1426707b3005b99378abe8014ffef79dd253c611bc75a5f6e5442316",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:fa5b80e76fa57ad564db8363b716e40cab4134a277e2d9f5316e932146c96300",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Contract Review",
-    "description": "Write to AI Contract Review about a result that looks wrong, a billing question, a feature request or a privacy request. Every message goes to the owner.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e4b7cadcb8fbd88f47c5e21bb184f5e3286c0f5270fefd06ebad5fa565e1e7b2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:cb4e9896174786f566d28691440c63543575639a8519af3f3e37825cb006391d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "AI Contract Review Privacy Policy — What We Do and Don't Collect",
-    "description": "Your free contract reading happens on your own device and nothing is uploaded. This policy covers the cloud review lane and how to ask for deletion.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "20c4cb1b7b8ad54b4b93cb36698866a796d260c5b155a115171b661721a897dc",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f151c0159358ae5f6832cf66a51a755913b2bcaa3f8edc2955af3f9d3be7c5ee",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "AI Contract Review Terms of Use — Plain Conditions for This Site",
-    "description": "The conditions for using this contract reader: it is a reading aid, not legal advice; use it honestly; and no warranty is given about results or about the documents you read with it.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7478298d800a9cba6b712805ecc87a778360f6d27dd9b74ea617615a8950e6bd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:70150e6a682ba44894beb0684d3ec89f33c5db62e96ad954f00dc3c1f7a8d095",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — AI Contract Review",
-    "description": "Cookie Policy for AI Contract Review: data practices, commitments, and how to reach the operator.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b685680f7698e296bfd52292033ec2db87516a62b01144e528fc62a1bb22fc06",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:afcd3c61e33f5e34de045de19d4d141973bcf5d15f71da98a8c5dabd4db82574",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "AI Contract Review Refund and Cancellation Policy",
-    "description": "Cancel your paid plan any time; access runs to the end of the paid period. Credit packs never expire. Refund requests go through the contact form and are handled case by case.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "23d1b44b3352fd4523bf58eba174b1d02ada11d0b0c1e00b7c23ce10c53ad2c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e16cc781a37cddde9411860571dad2a8319ccc8b53cd662b4e8c4186b3770f50",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-20"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Contract Review — Read Contracts Free, Offline in Your Browser",
+      "description": "Read any contract free in your browser. Find amounts, dates, renewal and termination clauses with exact source excerpts. Nothing leaves your computer, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c2c8e357282d56851eb635932163b14f2b84e3045c46bbbd0d8ec8bd49de4637",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/guides/auto-renewal-clause/",
+      "contentKey": "guide-auto-renewal",
+      "title": "How to Read One Before You Sign | AI Contract Review",
+      "description": "What an auto-renewal clause hides, how to find the notice window and key dates before you sign, and how to check a contract free in your browser without uploading it.",
+      "index": true,
+      "canonical": "/guides/auto-renewal-clause/",
+      "navLabel": "Auto-renewal",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guides/auto-renewal-clause/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c1220e5be51c8d091f16fd3268495942a4e10519362240cf3cd38a5a45fce051",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:98ffb9e2033fd51157f19334ed19af903d96596ff4a999d70cd80098ac66be52",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Contract Review Pricing — Free Local Reader, Paid Cloud",
+      "description": "The contract reader is free in your browser. Paid plans add plain-English cloud AI explanations, two-version comparison and shareable PDF or DOCX reports.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2b1ebc9d1426707b3005b99378abe8014ffef79dd253c611bc75a5f6e5442316",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:fa5b80e76fa57ad564db8363b716e40cab4134a277e2d9f5316e932146c96300",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Contract Review",
+      "description": "Write to AI Contract Review about a result that looks wrong, a billing question, a feature request or a privacy request. Every message goes to the owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e4b7cadcb8fbd88f47c5e21bb184f5e3286c0f5270fefd06ebad5fa565e1e7b2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cb4e9896174786f566d28691440c63543575639a8519af3f3e37825cb006391d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Contract Review Privacy Policy — What We Do and Don't Collect",
+      "description": "Your free contract reading happens on your own device and nothing is uploaded. This policy covers the cloud review lane and how to ask for deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "20c4cb1b7b8ad54b4b93cb36698866a796d260c5b155a115171b661721a897dc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f151c0159358ae5f6832cf66a51a755913b2bcaa3f8edc2955af3f9d3be7c5ee",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Contract Review Terms of Use — Plain Conditions for This Site",
+      "description": "The conditions for using this contract reader: it is a reading aid, not legal advice; use it honestly; and no warranty is given about results or about the documents you read with it.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7478298d800a9cba6b712805ecc87a778360f6d27dd9b74ea617615a8950e6bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:70150e6a682ba44894beb0684d3ec89f33c5db62e96ad954f00dc3c1f7a8d095",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — AI Contract Review",
+      "description": "Cookie Policy for AI Contract Review: data practices, commitments, and how to reach the operator.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b685680f7698e296bfd52292033ec2db87516a62b01144e528fc62a1bb22fc06",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:afcd3c61e33f5e34de045de19d4d141973bcf5d15f71da98a8c5dabd4db82574",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Contract Review Refund and Cancellation Policy",
+      "description": "Cancel your paid plan any time; access runs to the end of the paid period. Credit packs never expire. Refund requests go through the contact form and are handled case by case.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "23d1b44b3352fd4523bf58eba174b1d02ada11d0b0c1e00b7c23ce10c53ad2c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e16cc781a37cddde9411860571dad2a8319ccc8b53cd662b4e8c4186b3770f50",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    }
+  ],
   "nav": [
-  {
-    "label": "Reader",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Auto-renewal",
-    "href": "/guides/auto-renewal-clause/"
-  }
-],
+    {
+      "label": "Reader",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Auto-renewal",
+      "href": "/guides/auto-renewal-clause/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f3f5f2",
-  "surface": "#ffffff",
-  "text": "#132622",
-  "accent": "#145344",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "Single-desk reading workbench on a dark evergreen first-scre",
-  "navigationModel": "Logo and wordmark on the left, four compact links grouped wi",
-  "heroComposition": "Compact single-line tool title left-aligned on a deep evergr",
-  "radiusFamily": "12px workbench, cards and dropzone; 10px inputs and buttons;",
-  "buttonGeometry": "52px primary solid evergreen button, 44px white 2px-bordered",
-  "surfaceTreatment": "Layered lightness steps only: deep evergreen #132622 stage,",
-  "backgroundTexture": "none; separation comes from flat tone steps and vertical cla",
-  "dataDisplay": "Extracted clauses shown as stacked margin-barred callout car",
-  "iconLanguage": "20px grid, 2px rounded stroke icons strictly for upload tray",
-  "sectionSequence": [
-    "header",
-    "tool-stage",
-    "short-answer",
-    "worked-excerpts",
-    "local-boundary",
-    "honest-limits",
-    "closing-tool-verb",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Clause cards settle 6px upward over 220ms ease-out when loca",
-    "Primary button deepens on hover and presses down 1px on acti",
-    "Dropzone border turns solid evergreen immediately on dragove"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f3f5f2",
     "surface": "#ffffff",
     "text": "#132622",
     "accent": "#145344",
-    "secondary": "#d99b26",
-    "gradient": {
-      "angle": 180,
-      "from": "#d8e2dd",
-      "to": "#b0c4be"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Single-desk reading workbench on a dark evergreen first-scre",
+    "navigationModel": "Logo and wordmark on the left, four compact links grouped wi",
+    "heroComposition": "Compact single-line tool title left-aligned on a deep evergr",
+    "radiusFamily": "12px workbench, cards and dropzone; 10px inputs and buttons;",
+    "buttonGeometry": "52px primary solid evergreen button, 44px white 2px-bordered",
+    "surfaceTreatment": "Layered lightness steps only: deep evergreen #132622 stage,",
+    "backgroundTexture": "none; separation comes from flat tone steps and vertical cla",
+    "dataDisplay": "Extracted clauses shown as stacked margin-barred callout car",
+    "iconLanguage": "20px grid, 2px rounded stroke icons strictly for upload tray",
+    "sectionSequence": [
+      "header",
+      "tool-stage",
+      "short-answer",
+      "worked-excerpts",
+      "local-boundary",
+      "honest-limits",
+      "closing-tool-verb",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Clause cards settle 6px upward over 220ms ease-out when loca",
+      "Primary button deepens on hover and presses down 1px on acti",
+      "Dropzone border turns solid evergreen immediately on dragove"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3f5f2",
+      "surface": "#ffffff",
+      "text": "#132622",
+      "accent": "#145344",
+      "secondary": "#d99b26",
+      "gradient": {
+        "angle": 180,
+        "from": "#d8e2dd",
+        "to": "#b0c4be"
+      },
+      "font": "'IBM Plex Sans', system-ui, -apple-system, sans-serif",
+      "headingFont": "'Source Serif 4', Georgia, serif"
     },
-    "font": "'IBM Plex Sans', system-ui, -apple-system, sans-serif",
-    "headingFont": "'Source Serif 4', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Tool home renders one compact left-aligned H1 on the deep ev",
-    "tool": "One full-width bounded white workbench card. Empty state sho",
-    "cards": "Unframed definition rows by default; extracted clause hits a",
-    "faq": "Single-column stacked disclosure with question above answer,",
-    "actions": "Closing section carries one underlined verb link pointing to"
-  },
-  "aestheticDirection": "archival evergreen desk",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.15,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "Tool home renders one compact left-aligned H1 on the deep ev",
+      "tool": "One full-width bounded white workbench card. Empty state sho",
+      "cards": "Unframed definition rows by default; extracted clause hits a",
+      "faq": "Single-column stacked disclosure with question above answer,",
+      "actions": "Closing section carries one underlined verb link pointing to"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Know what you are signing.",
-    "lede": "Extract amounts, dates, renewal and termination clauses with exact excerpts, offline in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "white-desk-header"
+    "aestheticDirection": "archival evergreen desk",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.15,
+        "section": 1.25
       },
-      {
-        "type": "stack",
-        "variant": "evergreen-stage",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "compact-tool-title",
-            "emphasis": "lead"
-          },
-          {
-            "type": "group",
-            "variant": "reader-workbench",
-            "children": [
-              {
-                "type": "tool",
-                "capability": "contract-reader"
-              },
-              {
-                "type": "toast",
-                "variant": "workbench-status-line",
-                "label": "Runs locally in your browser — nothing is uploaded."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "short-answer-below-tool",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-it-finds"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "clause-margin-callouts",
-                "source": "what-it-finds"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-local"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "local-boundary-panel",
-                "source": "why-local"
-              },
-              {
-                "type": "media",
-                "variant": "boundary-schematic",
-                "label": "Local browser reading boundary vs optional paid cloud review"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "cards",
-            "variant": "honest-limits-rows",
-            "source": "limitations"
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "closing-underlined-verb",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/guides/auto-renewal-clause/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Know what you are signing.",
+      "lede": "Extract amounts, dates, renewal and termination clauses with exact excerpts, offline in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav"
+          "type": "nav",
+          "variant": "white-desk-header"
         },
         {
-          "type": "hero",
-          "variant": "guide-page-header",
-          "emphasis": "lead"
+          "type": "stack",
+          "variant": "evergreen-stage",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "compact-tool-title",
+              "emphasis": "lead"
+            },
+            {
+              "type": "group",
+              "variant": "reader-workbench",
+              "children": [
+                {
+                  "type": "tool",
+                  "capability": "contract-reader"
+                },
+                {
+                  "type": "toast",
+                  "variant": "workbench-status-line",
+                  "label": "Runs locally in your browser — nothing is uploaded."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "short-answer-below-tool",
+          "source": "how-it-works"
         },
         {
           "type": "row",
           "children": [
             {
-              "type": "aside",
-              "span": 3,
-              "sticky": true,
+              "type": "group",
+              "span": 5,
               "children": [
                 {
-                  "type": "cards",
-                  "variant": "guide-index"
+                  "type": "prose",
+                  "source": "what-it-finds"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 9,
+              "span": 7,
               "children": [
-                {
-                  "type": "prose",
-                  "source": "what-it-is"
-                },
-                {
-                  "type": "steps",
-                  "source": "find-it"
-                },
-                {
-                  "type": "media",
-                  "variant": "clause-anatomy-figure",
-                  "label": "How a renewal clause is extracted into a margin callout card"
-                },
                 {
                   "type": "cards",
                   "variant": "clause-margin-callouts",
-                  "source": "worked-example"
-                },
-                {
-                  "type": "steps",
-                  "source": "key-dates"
-                },
-                {
-                  "type": "prose",
-                  "source": "legal-backdrop"
-                },
-                {
-                  "type": "cards",
-                  "source": "limits"
-                },
-                {
-                  "type": "faq",
-                  "variant": "guide-faq"
-                },
-                {
-                  "type": "actions",
-                  "variant": "closing-underlined-verb",
-                  "source": "closing"
+                  "source": "what-it-finds"
                 }
               ]
             }
           ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "pricing-page-header",
-          "emphasis": "lead"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "table",
-              "variant": "plan-comparison-table",
-              "source": "comparison",
-              "mobilePresentation": "cards"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "faq",
-              "variant": "site-faq",
-              "source": "faq"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "inner-page-header",
-          "emphasis": "lead"
         },
         {
           "type": "row",
@@ -597,9 +414,8 @@
               "span": 7,
               "children": [
                 {
-                  "type": "toast",
-                  "variant": "form-status-line",
-                  "label": "Send confirmation will appear here."
+                  "type": "prose",
+                  "source": "why-local"
                 }
               ]
             },
@@ -609,53 +425,32 @@
               "children": [
                 {
                   "type": "cards",
-                  "source": "what-to-write"
+                  "variant": "local-boundary-panel",
+                  "source": "why-local"
                 },
                 {
-                  "type": "cards",
-                  "source": "what-we-cannot-help"
+                  "type": "media",
+                  "variant": "boundary-schematic",
+                  "label": "Local browser reading boundary vs optional paid cloud review"
                 }
               ]
             }
           ]
         },
         {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
+          "type": "group",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "honest-limits-rows",
+              "source": "limitations"
+            }
+          ]
         },
         {
-          "type": "hero",
-          "variant": "legal-page-header",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "local-processing"
-        },
-        {
-          "type": "prose",
-          "source": "your-files"
-        },
-        {
-          "type": "prose",
-          "source": "cloud-review"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
+          "type": "actions",
+          "variant": "closing-underlined-verb",
+          "source": "closing"
         },
         {
           "type": "footer"
@@ -663,405 +458,621 @@
       ]
     }
   },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "legal-page-header",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-is"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "no-warranty"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/guides/auto-renewal-clause/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "guide-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "guide-index"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 9,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-it-is"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "find-it"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "clause-anatomy-figure",
+                    "label": "How a renewal clause is extracted into a margin callout card"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "clause-margin-callouts",
+                    "source": "worked-example"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "key-dates"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "legal-backdrop"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "limits"
+                  },
+                  {
+                    "type": "faq",
+                    "variant": "guide-faq"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "closing-underlined-verb",
+                    "source": "closing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "table",
+                "variant": "plan-comparison-table",
+                "source": "comparison",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "faq",
+                "variant": "site-faq",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "inner-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "toast",
+                    "variant": "form-status-line",
+                    "label": "Send confirmation will appear here."
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "legal-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "local-processing"
+          },
+          {
+            "type": "prose",
+            "source": "your-files"
+          },
+          {
+            "type": "prose",
+            "source": "cloud-review"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "legal-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-is"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "no-warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "legal-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-stored"
+          },
+          {
+            "type": "prose",
+            "source": "clearing"
+          },
+          {
+            "type": "prose",
+            "source": "third-party"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "legal-page-header",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "credit-packs"
+          },
+          {
+            "type": "prose",
+            "source": "intro-offer"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "legal-page-header",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-stored"
-        },
-        {
-          "type": "prose",
-          "source": "clearing"
-        },
-        {
-          "type": "prose",
-          "source": "third-party"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "legal-page-header",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "prose",
-          "source": "credit-packs"
-        },
-        {
-          "type": "prose",
-          "source": "intro-offer"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "contract-reader",
-    "title": "In-Browser Offline Contract Reader",
-    "jtbd": "The visitor drops a PDF, DOCX or TXT file or pastes contract text, and the page extracts amounts, dates, renewal clauses and termination clauses in the browser, each hit with its category, matching rule and exact source excerpt.",
-    "inputs": [
-      {
-        "id": "contract-file",
-        "kind": "file",
-        "label": "Choose a file",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "1 to 40 page text PDF, DOCX or TXT service agreement, lease, or subscription contract"
+    {
+      "id": "contract-reader",
+      "title": "In-Browser Offline Contract Reader",
+      "jtbd": "The visitor drops a PDF, DOCX or TXT file or pastes contract text, and the page extracts amounts, dates, renewal clauses and termination clauses in the browser, each hit with its category, matching rule and exact source excerpt.",
+      "inputs": [
+        {
+          "id": "contract-file",
+          "kind": "file",
+          "label": "Choose a file",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "1 to 40 page text PDF, DOCX or TXT service agreement, lease, or subscription contract"
+          }
+        },
+        {
+          "id": "contract-text",
+          "kind": "text",
+          "label": "Or paste contract text",
+          "placeholder": "Paste contract clauses or full agreement text here...",
+          "multiline": true
         }
+      ],
+      "output": {
+        "label": "Extracted contract clauses with category, matching rule, and exact source excerp",
+        "description": "Structured clause cards grouped by Amounts, Dates, Auto-renewal, and Termination, each showing its rule name and exact verbatim excerpt, with local report export and Clear session."
       },
-      {
-        "id": "contract-text",
-        "kind": "text",
-        "label": "Or paste contract text",
-        "placeholder": "Paste contract clauses or full agreement text here...",
-        "multiline": true
-      }
+      "acceptance": [
+        {
+          "id": "renewal-dates-amounts",
+          "given": {
+            "contract-text": "SERVICE AGREEMENT. Client shall pay $1,200.00 by December 31, 2026. This Agreement shall renew automatically for successive twelve (12) month terms unless either party gives written notice of non-renewal at least 60 days prior to term end. Either party may terminate this Agreement upon thirty (30) days written notice."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$1,200.00"
+            },
+            {
+              "kind": "contains",
+              "value": "December 31, 2026"
+            },
+            {
+              "kind": "contains",
+              "value": "Auto-renewal"
+            },
+            {
+              "kind": "contains",
+              "value": "Termination"
+            },
+            {
+              "kind": "contains",
+              "value": "60 days"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "monthly-retainer-gbp",
+          "given": {
+            "contract-text": "Monthly Retainer. Fee is £2,500 per month, invoiced on 2027-03-01. The subscription will auto-renew unless cancelled at least 90 days before expiry."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "£2,500"
+            },
+            {
+              "kind": "contains",
+              "value": "2027-03-01"
+            },
+            {
+              "kind": "contains",
+              "value": "Auto-renewal"
+            },
+            {
+              "kind": "not-contains",
+              "value": "$1,200.00"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "amount-only-agreement",
+          "given": {
+            "contract-text": "One-time consulting fee of $450.00 due on March 15, 2027 upon delivery of the handbook."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$450.00"
+            },
+            {
+              "kind": "contains",
+              "value": "March 15, 2027"
+            },
+            {
+              "kind": "contains",
+              "value": "Amount"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "empty-input-error",
+          "given": {
+            "contract-text": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Add a contract file or paste contract text"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "All file parsing and clause matching run locally in the visitor's browser with zero uploads, zero server storage, and zero analytics."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "The visitor drops a PDF, DOCX or TXT file or pastes contract text, and the page extracts amounts, dates, renewal clauses and termination clauses in the browser, each hit with its category, matching rule and exact source excerpt."
     ],
-    "output": {
-      "label": "Extracted contract clauses with category, matching rule, and exact source excerp",
-      "description": "Structured clause cards grouped by Amounts, Dates, Auto-renewal, and Termination, each showing its rule name and exact verbatim excerpt, with local report export and Clear session."
-    },
-    "acceptance": [
-      {
-        "id": "renewal-dates-amounts",
-        "given": {
-          "contract-text": "SERVICE AGREEMENT. Client shall pay $1,200.00 by December 31, 2026. This Agreement shall renew automatically for successive twelve (12) month terms unless either party gives written notice of non-renewal at least 60 days prior to term end. Either party may terminate this Agreement upon thirty (30) days written notice."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$1,200.00"
-          },
-          {
-            "kind": "contains",
-            "value": "December 31, 2026"
-          },
-          {
-            "kind": "contains",
-            "value": "Auto-renewal"
-          },
-          {
-            "kind": "contains",
-            "value": "Termination"
-          },
-          {
-            "kind": "contains",
-            "value": "60 days"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "monthly-retainer-gbp",
-        "given": {
-          "contract-text": "Monthly Retainer. Fee is £2,500 per month, invoiced on 2027-03-01. The subscription will auto-renew unless cancelled at least 90 days before expiry."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "£2,500"
-          },
-          {
-            "kind": "contains",
-            "value": "2027-03-01"
-          },
-          {
-            "kind": "contains",
-            "value": "Auto-renewal"
-          },
-          {
-            "kind": "not-contains",
-            "value": "$1,200.00"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "amount-only-agreement",
-        "given": {
-          "contract-text": "One-time consulting fee of $450.00 due on March 15, 2027 upon delivery of the handbook."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$450.00"
-          },
-          {
-            "kind": "contains",
-            "value": "March 15, 2027"
-          },
-          {
-            "kind": "contains",
-            "value": "Amount"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "empty-input-error",
-        "given": {
-          "contract-text": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Add a contract file or paste contract text"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "All file parsing and clause matching run locally in the visitor's browser with zero uploads, zero server storage, and zero analytics."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["The visitor drops a PDF, DOCX or TXT file or pastes contract text, and the page extracts amounts, dates, renewal clauses and termination clauses in the browser, each hit with its category, matching rule and exact source excerpt."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "7a2d78441744286a0782928e4f008f42fa5a1823a0cdf5c0d97ac6c99c4b3e42",
   "assetPlan": [
-  {
-    "path": "/images/entities/cloud-ai-contract-checks.svg",
-    "subject": "Cloud AI contract checks",
-    "purpose": "",
-    "alt": "Cloud AI contract checks",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud AI contract checks",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/local-contract-reads.svg",
-    "subject": "Local contract reads",
-    "purpose": "",
-    "alt": "Local contract reads",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Local contract reads",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/longest-contract.svg",
-    "subject": "Longest contract",
-    "purpose": "",
-    "alt": "Longest contract",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Longest contract",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/two-version-comparison.svg",
-    "subject": "Two-version comparison",
-    "purpose": "",
-    "alt": "Two-version comparison",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Two-version comparison",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/report-export.svg",
-    "subject": "Report export",
-    "purpose": "",
-    "alt": "Report export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Report export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-check-credits.svg",
-    "subject": "Cloud check credits",
-    "purpose": "",
-    "alt": "Cloud check credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud check credits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/cloud-ai-contract-checks.svg",
+      "subject": "Cloud AI contract checks",
+      "purpose": "",
+      "alt": "Cloud AI contract checks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud AI contract checks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/local-contract-reads.svg",
+      "subject": "Local contract reads",
+      "purpose": "",
+      "alt": "Local contract reads",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Local contract reads",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/longest-contract.svg",
+      "subject": "Longest contract",
+      "purpose": "",
+      "alt": "Longest contract",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Longest contract",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/two-version-comparison.svg",
+      "subject": "Two-version comparison",
+      "purpose": "",
+      "alt": "Two-version comparison",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Two-version comparison",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/report-export.svg",
+      "subject": "Report export",
+      "purpose": "",
+      "alt": "Report export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Report export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-check-credits.svg",
+      "subject": "Cloud check credits",
+      "purpose": "",
+      "alt": "Cloud check credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud check credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#f3f5f2;--surface:#ffffff;--surface-alt:#eef2ee;--stage:#132622;--text:#132622;--muted:#445952;--accent:#145344;--accent-hover:#0f3f34;--accent-muted:#3d665c;--marker:#d99b26;--line:#cfd9d3;--error:#9b1c1c;--error-bg:#fdf2f2;--radius:12px;--radius-sm:8px;--font-heading:'Source Serif 4',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.55}h1,h2,h3{font-family:var(--font-heading);color:var(--stage);text-wrap:balance}p{text-wrap:pretty}.ss-header{background:#ffffff;color:var(--stage)}.ss-hero{background:var(--stage);color:#ffffff}.ss-hero h1{color:#ffffff}.ss-tool{background:var(--surface);color:var(--text)}.ss-primary{background:var(--accent);color:#ffffff;border-radius:10px;transition:background 150ms ease-out,transform 120ms ease-out}.ss-primary:hover{background:var(--accent-hover)}.ss-primary:active{background:#0c332a;transform:translateY(1px)}.ss-primary:focus-visible{outline:2px solid var(--marker);outline-offset:2px}.ss-primary[aria-disabled='true'],.ss-primary:disabled{background:var(--accent-muted);color:#e2ece7;cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--stage);border:2px solid var(--stage);border-radius:10px;transition:background 150ms ease-out}.ss-secondary:hover{background:var(--surface-alt)}.ss-secondary:active{background:#dfe7e1}.ss-secondary:focus-visible{outline:2px solid var(--marker);outline-offset:2px}.ss-drop{background:var(--surface-alt);border:2px dashed #2d6353;border-radius:12px;transition:background 150ms ease-out,border-color 150ms ease-out}.ss-drop:hover{background:#e4ece6;border-style:solid;border-color:var(--accent)}.ss-drop.is-dragover{border:3px solid var(--accent);background:#dce9e2}.ss-drop:focus-within{outline:2px solid var(--marker);outline-offset:2px}input[type=text],input[type=email],textarea,select{background:#ffffff;color:var(--text);border:1.5px solid #1c3a32;border-radius:10px;font-size:16px}input[type=text]:hover,input[type=email]:hover,textarea:hover,select:hover{border-color:var(--accent)}input[type=text]:focus-visible,input[type=email]:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--marker);outline-offset:2px}.clause-card{background:#ffffff;border-radius:10px;border-left:5px solid var(--accent);transition:transform 200ms ease-out,opacity 200ms ease-out}.clause-card[data-category='renewal']{border-left-color:var(--marker)}.clause-excerpt{background:var(--surface-alt);border-radius:6px}.clause-mark{background:#f6e0a8;color:var(--stage);border-radius:2px;padding:0 3px;font-weight:600}.ss-footer{background:var(--stage);color:#dce6e1}.ss-footer a{color:#ffffff}.ss-card{background:var(--surface);border-radius:12px}.ss-plan-featured{border-top:6px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contract-reader"
-  ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
+    "executableCapabilityIds": [
+      "contract-reader"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Contract Reader",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "Auto-renewal Clause Guide",
-        "href": "/guides/auto-renewal-clause/"
-      }
-    ]
-  },
-  {
-    "title": "Trust & Legal",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund & Cancellation",
-        "href": "/refund/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Contract Reader",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Auto-renewal Clause Guide",
+          "href": "/guides/auto-renewal-clause/"
+        }
+      ]
+    },
+    {
+      "title": "Trust & Legal",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund & Cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
   "footerNote": "AI Contract Review is an independent site run by its owner, with no law firm or software company behind it. The free reader runs locally on your device and is a rule-based reading aid, not legal advice."
 }
