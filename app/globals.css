@@ -271,7 +271,7 @@
 .acr-legal { padding-block: 8px 56px; }
 .acr-legal__section { margin-top: 36px; }
  .acr-legal__section:first-child { margin-top: 8px; }
- .acr-legal__section .acr-prose__p { display: block; margin: 10px 0 0; max-width: 64ch; }
+ .acr-legal__section .acr-prose__p { display: block; margin: 10px 0 0; max-width: 66ch; }
  .acr-page .acr-shell.acr-deep p { max-width: 64ch; }
 
 /* Deep-review comparison table (shared .acr-table rules above) */
@@ -431,7 +431,7 @@ body { margin: 0; }
   .acr-page .acr-footer__groups { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 }
 .acr-page .acr-deep .acr-prose { max-width: 740px; margin-inline: auto; }
-.acr-page .acr-deep .acr-prose p { max-width: none; }
+.acr-page .acr-deep .acr-prose p { max-width: 66ch; }
 .acr-page .acr-tool-band { padding-inline: 0; }
 .acr-page .reader-group li[data-clause-tab] .reader-excerpt { font-weight: 450; }
 .acr-page .acr-row--steps .acr-col--aside { align-self: center; }
