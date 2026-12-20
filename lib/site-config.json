@@ -896,7 +896,6 @@
     "requiresBilling": true
   },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1074,5 +1073,15 @@
       ]
     }
   ],
-  "footerNote": "AI Contract Review is an independent site run by its owner, with no law firm or software company behind it. The free reader runs locally on your device and is a rule-based reading aid, not legal advice."
+  "footerNote": "AI Contract Review is an independent site run by its owner, with no law firm or software company behind it. The free reader runs locally on your device and is a rule-based reading aid, not legal advice.",
+  "analyticsTags": {
+    "ga4": "G-2CC08KRNB6",
+    "clarity": "ztpu2i5nsd",
+    "cloudflare": "8731b9f964e0471685e6edb059f42039",
+    "gtm": "GTM-MR6W5G9W",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aicontractreview.net"
+    }
+  }
 }

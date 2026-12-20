@@ -119,7 +119,7 @@ export default function LegalPage({ route, config }: NativeRouteProps) {
                 {section.items.map((item, itemIndex) => (
                   <li key={itemIndex}>
                     <strong>{item.title}</strong>
-                    <span>{renderCopy(item.body ?? "")}</span>
+                    <div>{renderCopy(item.body ?? "")}</div>
                   </li>
                 ))}
               </ul>

@@ -43,6 +43,10 @@ export default function PricingPlans({
       <a className="ss-plan-cta" href={plan.href}>
         {plan.ctaLabel}
       </a>
+    ) : plan.tierId === "free" ? (
+      <a className="ss-plan-cta" href="/">
+        {plan.ctaLabel}
+      </a>
     ) : (
       <CheckoutLink tierId={plan.tierId} offerId={plan.offerId} label={plan.ctaLabel} />
     );

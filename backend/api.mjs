@@ -1,4 +1,5 @@
 import { auth } from './google.mjs';
+import { keysBound, mode, products, startCheckout, handleWebhook, verifyReturn } from './pay.mjs';
 // The local reader stays anonymous. No contract text is stored.
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -13,7 +14,7 @@ function tooMany() {
 // The plans this site sells once payments connect. Numbers mirror the
 // approved pricing contract (content/pricing.json); /api/pay/plan is read by
 // QA and the owner's revenue tooling.
-const PLANS = {
+export const PLANS = {
   free: { tierId: "free", name: "Free", priceUsd: 0, period: "lifetime", deepReviews: 0 },
   plus: { tierId: "plus", name: "Plus", priceUsd: 12, introUsd: 1, period: "monthly", deepReviews: 10, reviewUnit: "billing month" },
   "plus-annual": { tierId: "plus-annual", name: "Plus, yearly", priceUsd: 120, period: "yearly", priceUsdPerMonth: 10, deepReviews: 10, reviewUnit: "billing month" },
@@ -69,13 +70,21 @@ export async function handleApi(request, env) {
 
   if (path.startsWith("/api/auth/")) return auth(request, env, path);
 
-  // Payments (Stripe) — not connected at this launch.
-  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });
-  if (path === "/api/pay/status") return json(200, { keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal")
-    return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
-  if (path === "/api/pay/webhook") return json(503, { ok: false, error: "payment_not_connected" });
-  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
+  // Payments (Stripe): the key bound in this environment decides the mode,
+// never the environment itself (owner-accounts.md).
+if (path === "/api/pay/plan") {
+    const { priceIds } = await import("./pay.mjs");
+    // The site's tiers are the fact (content/pricing.json via PLANS); the
+    // hosted price ids the checkout can actually charge ride along per tier.
+    const ids = priceIds(env);
+    const plans = Object.entries(PLANS).map(([tierId, row]) => ({ ...row, priceId: ids[tierId] ?? null }));
+    return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans, catalog: ids });
+  }
+  if (path === "/api/pay/status")
+    return json(200, { keysBound: keysBound(env), mode: mode(env), project: env.SHIPSITE_PROJECT_ID ?? null, products: products(env) });
+  if (path === "/api/pay/checkout" && method === "GET") return startCheckout(env, request, url);
+  if (path === "/api/pay/webhook") return handleWebhook(env, request);
+  if (path === "/api/pay/return") return verifyReturn(env, url);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
   // every review route answers auth_required rather than pretending.
