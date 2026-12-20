@@ -12,7 +12,9 @@ export async function extractContractFile(file: File): Promise<string> {
     return result.value;
   }
   if (extension === "pdf") {
-    const pdfjs = await import("pdfjs-dist");
+    const pdfjs = await import("pdfjs-dist").catch(() => {
+      throw new Error("The PDF reader couldn’t load. Your file is still selected. Once you’re back online, click Review contract again.");
+    });
     pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
     const loadingTask = pdfjs.getDocument({
       data: new Uint8Array(await file.arrayBuffer()),
