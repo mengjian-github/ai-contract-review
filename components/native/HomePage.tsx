@@ -88,6 +88,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main-content">
         <div className="acr-shell acr-home-hero">
           <h1>{c.h1}</h1>
+          <p className="acr-hero-text">{inline(c.heroText, "hero")}</p>
+          <p className="acr-hero-link">
+            New to renewal wording?{" "}
+            <a href="/guides/auto-renewal-clause/">auto-renewal clause</a> explained, step by step.
+          </p>
         </div>
         <div className="acr-shell acr-tool-band">
           <div className="acr-tool-area" id="tool">
