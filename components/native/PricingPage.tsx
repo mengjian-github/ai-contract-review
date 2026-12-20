@@ -1,138 +1,191 @@
-import { useEffect, useState } from "react";
-import { Plans } from "@/components/Layout";
+// /pricing/ — the pricing page: the entry offer up front, the plans side by side, what each plan
+// includes, the credit pack, the billing questions and the close back to the reader. The plans are
+// the kit's PlanCard so their geometry and the billing switch come from the kit; the look (fill,
+// tone, type) is the site's stylesheet, and every price is read from the pricing contract.
+
+import type { ReactNode } from "react";
+
+import type { NativeRouteProps } from "./registry";
+import { Closing, Faq, HeroTool, PlanCard, Plans, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import type { NativeRouteProps } from "@/components/native/registry";
-import inline from "./inline";
+import { CheckoutLink } from "@/components/CheckoutLink";
+import { renderCopy } from "@/lib/copy";
+import { entryOffer, getTier } from "@/lib/pricing-contract";
 
-[read earlier in this turn and set aside: the new_text you sent to edit_file, 1535 characters. read_output("t3.23.args") reads it again, and read_file reads a file as it is now]
+type PricingItem = {
+  id: string;
+  name: string;
+  price: number;
+  period: string;
+  sub?: string;
+  terms?: string;
+  features?: readonly { title: string; body?: string }[];
+  action?: { label: string; primary?: boolean; product?: string };
+};
 
-function section(content: NativeRouteProps["content"], id: string) {
-  return content.sections.find((s) => s.id === id);
-}
+/** The kit's PlanCard takes a ReactNode; a string is prose, so it is rendered, not passed raw. */
+const label = (value: ReactNode): ReactNode => (typeof value === "string" ? renderCopy(value) : value);
 
-export default function PricingPage({ route, content, config }: NativeRouteProps) {
-  const plans = section(content, "plans");
-  const comparison = section(content, "comparison");
-  const items = (plans?.items ?? []) as PlanItem[];
-  const table = comparison?.table;
-  const single: Record<string, string> = {
-    "AI deep reviews": "1", Billing: "$19 once", "Offline reader": "Included",
-    "Document upload": "Consent per review", "Reviews expire": "Never",
+/** One plan's features as the plan copy states them. */
+const features = (list: readonly { title: string; body?: string }[]) =>
+  list.map((f) => (f.body ? `${f.title} — ${f.body}` : f.title));
+
+/** The comparison table: label column left, the plan columns as the copy states them. */
+const PlanTable = ({
+  caption,
+  columns,
+  rows,
+}: {
+  caption?: string;
+  columns: readonly string[];
+  rows: readonly { label: string; values: readonly string[] }[];
+}) => (
+  <table className="ss-table">
+    <caption>{caption ?? "Plan limits at a glance"}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{columns[0]}</th>
+        {columns.slice(1).map((c) => (
+          <th scope="col" key={c}>
+            {c}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr key={row.label}>
+          <th scope="row">{row.label}</th>
+          {row.values.map((v, i) => (
+            <td key={`${row.label}-${i}`}>{v}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+export default function PricingPage({ content, config }: NativeRouteProps) {
+  const section = (key: string) => {
+    const entry = content.sections[key];
+    return entry && "title" in entry ? entry : undefined;
   };
-  // The lead tier is the one the entry offer names; the rest stay as the
-  // comparison the owner asked for.
-  const leadPlan = PAID_LIVE ? (ENTRY.tierId ?? "plus") : undefined;
+  const plansSection = section("plans") as
+    | { title?: string; body?: string; items?: readonly PricingItem[] }
+    | undefined;
+  const comparison = section("comparison") as
+    | {
+        title?: string;
+        body?: string;
+        table?: { caption?: string; columns: readonly string[]; rows: readonly { label?: string; cells: readonly string[]; values?: readonly string[]; status?: string }[] };
+      }
+    | undefined;
+  const faq = section("faq") as { title?: string; items?: readonly { title: string; body: string }[] } | undefined;
+  const closing = section("checkout") as { title?: string; body?: string; action?: { label: string; href?: string } } | undefined;
+  const entry = entryOffer();
+
+  const items = plansSection?.items ?? [];
+  const packs = (items.filter((i) => i.id === "pack-5") as PricingItem[]);
+  const subscriptions = items.filter((i) => i.id !== "pack-5");
+
+  const table = comparison?.table;
+  const tableRows = (table?.rows ?? []).map((r) => {
+    const cells = "cells" in r && r.cells ? r.cells : "values" in r && r.values ? r.values : [];
+    return { label: "label" in r && r.label ? r.label : cells[0] ?? "", values: ("label" in r && r.label ? cells : cells.slice(1)) };
+  });
 
   return (
-    <div className="acr-page">
-      <SiteHeader config={config} route={route.path} />
-      <main id="main-content">
-        <section className="acr-row acr-row--tight">
-          <div className="acr-shell acr-inner">
-            <h1 className="acr-h1">{content.h1}</h1>
-            <p className="acr-lede">{inline(content.heroText, "lede")}</p>
-          </div>
-        </section>
+    <>
+      <SiteHeader config={config} />
+      <main id="main" className="acr-main">
+        <HeroTool id="top" title={content.h1} intro={content.heroText} lead={content.description}>
+          <span className="acr-hero__hint">Compare the plans below, or start reading a contract free.</span>
+        </HeroTool>
 
-        <section id="plans" className="acr-row acr-row--single acr-row--alt">
-          <div className="ss-container">
-            <h2 className="acr-h2">{plans?.title}</h2>
-            <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
-            <Plans periods={{ month: "Monthly", year: "Yearly" }}>
-              {items.map((item) => {
-                const paid = COMING_SOON.has(item.title);
-                const plus = item.title.startsWith("Plus");
-                const yearly = item.title.includes("yearly");
-                const [amount, period] = (item.price ?? "").split("/");
-                return (
-                  <article key={item.title} className="ss-plan" data-billing={plus ? yearly ? "year" : "month" : undefined}>
-                    <h3>{plus ? "Plus" : item.title}{item.title.includes("Recommended") && <span className="plan-badge">Recommended</span>}</h3>
-                    <p className="ss-plan-price">
-                      <span className="ss-plan-amount">{amount}</span>
-                      <span className="ss-plan-period">{period ? "/ " + period : item.period}</span>
-                    </p>
-                    <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
-                    <p>{inline(item.body, "plan-" + item.title)}</p>
-                    {plus && !yearly && <p>After launch, cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
-                    {paid ? <p className="plan-state">{item.badge}</p> : <a className="acr-btn" href="/">Start free</a>}
-                  </article>
-                );
-              })}
-            </Plans>
-          </div>
-        </section>
+        <Section id="plans" title={plansSection?.title ?? "The plans"} band>
+          {plansSection?.body ? <p className="ss-lede">{renderCopy(plansSection.body)}</p> : null}
+          <Plans periods={{ month: "Monthly", year: "Yearly" }} defaultPeriod="month">
+            {subscriptions.map((item) => {
+              const tier = getTier(item.id);
+              const primary = item.action?.primary === true || item.id === "pro";
+              return (
+                <PlanCard
+                  key={item.id}
+                  name={label(item.name)}
+                  price={`$${item.price}`}
+                  period={label(item.period)}
+                  terms={label(item.sub ?? item.terms ?? "")}
+                  features={features(item.features ?? [])}
+                  featured={primary}
+                  action={
+                    tier ? (
+                      <CheckoutLink
+                        tierId={item.id}
+                        offerId={entry.id}
+                        moment="page"
+                        className={primary ? "ss-btn ss-btn--primary" : "ss-btn"}
+                      >
+                        {item.action?.label ?? `Get ${item.name}`}
+                      </CheckoutLink>
+                    ) : undefined
+                  }
+                />
+              );
+            })}
+          </Plans>
+        </Section>
 
-        <section id="comparison" className="acr-row acr-row--single">
-          <div className="acr-shell">
-            <h2 className="acr-h2">{comparison?.title}</h2>
-            <p className="acr-smallprint">{inline(comparison?.body ?? "", "cmp")}</p>
-            {table ? (
-              <>
-                <div className="ss-scroll" role="region" aria-label={table.caption} tabIndex={0}>
-                  <table className="acr-table">
-                    <caption className="sr-only">{table.caption}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Feature</th>
-                        {table.columns.map((c) => (
-                          <th scope="col" key={c}>
-                            {c}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {table.rows.map((row) => (
-                        <tr key={row.recordKey}>
-                          {(row.cells.length === table.columns.length && table.columns.at(-1) === "Single Review" ? [...row.cells, single[row.cells[0]] ?? "—"] : row.cells).map((cell, i) =>
-                            i === 0 ? (
-                              <th scope="row" key={i}>
-                                {cell}
-                              </th>
-                            ) : (
-                              <td key={i} data-column={table.columns[i - 1]}>{cell}</td>
-                            )
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="acr-smallprint">
-                  Prices and limits are this site's own plan terms.
-                </p>
-              </>
-            ) : null}
-          </div>
-        </section>
+        <Section id="comparison" title={comparison?.title ?? "What separates the plans"}>
+          {comparison?.body ? <p className="ss-lede">{renderCopy(comparison.body)}</p> : null}
+          {table ? (
+            <div className="ss-scroll">
+              <PlanTable caption={table.caption} columns={table.columns} rows={tableRows} />
+            </div>
+          ) : null}
+        </Section>
 
-        <section id="faq" className="acr-row acr-row--alt">
-          <div className="acr-shell acr-inner">
-            <h2 className="acr-h2">{section(content, "faq")?.title}</h2>
-            <p className="acr-smallprint">{inline(section(content, "faq")?.body ?? "", "faq")}</p>
-            <dl className="acr-faq">
-              {(content.faq ?? []).map((f, i) => (
-                <div className="acr-faq__item" key={f.question}>
-                  <dt>Q{i + 1}. {f.question}</dt>
-                  <dd>{inline(f.answer, `faq-${i}`)}</dd>
-                </div>
+        {packs.length ? (
+          <Section id="packs" title="One-time credit pack" band>
+            <Plans>
+              {packs.map((item) => (
+                <PlanCard
+                  key={item.id}
+                  name={label(item.name)}
+                  price={`$${item.price}`}
+                  period={label(item.period)}
+                  terms={label(item.sub ?? item.terms ?? "")}
+                  features={features(item.features ?? [])}
+                  action={
+                    <CheckoutLink tierId={item.id} moment="page" className="ss-btn">
+                      {item.action?.label ?? "Buy the pack"}
+                    </CheckoutLink>
+                  }
+                />
               ))}
-            </dl>
-          </div>
-        </section>
+            </Plans>
+          </Section>
+        ) : null}
 
-        <section className="acr-row acr-row--accent">
-          <div className="acr-shell acr-inner acr-closing">
-            <p>
-              Try the reader with your own contract first — it runs in your browser and stays free.
-            </p>
-            <a className="acr-btn" href="/">
-              Review my contract free
-            </a>
-          </div>
-        </section>
+        <Section id="faq" title={faq?.title ?? "Billing questions"}>
+          <Faq items={(faq?.items ?? []).map((item) => ({ question: renderCopy(item.title), answer: renderCopy(item.body) }))} />
+        </Section>
+
+        {closing ? (
+          <Closing
+            id="checkout"
+            title={closing.title ?? ""}
+            line={closing.body ? renderCopy(closing.body) : undefined}
+            action={
+              closing.action?.href ? (
+                <a href={closing.action.href} className="ss-btn ss-btn--primary">
+                  {closing.action.label}
+                </a>
+              ) : undefined
+            }
+          />
+        ) : null}
       </main>
       <SiteFooter config={config} />
-    </div>
+    </>
   );
 }

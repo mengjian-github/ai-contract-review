@@ -1,77 +1,153 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import type { ComponentType } from "react";
+
+import { Section, Closing, Faq } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { renderCopy } from "@/lib/copy";
 import type { NativeRouteProps } from "@/components/native/registry";
-import inline from "./inline";
+
+import privacyCopy from "@/content/privacy.json";
+import termsCopy from "@/content/terms.json";
+import cookiesCopy from "@/content/cookies.json";
+import refundCopy from "@/content/refund.json";
+
+type Item = { title?: string; body?: string };
+type SectionCopy = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  table?: {
+    caption?: string;
+    lastCheckedAt?: string;
+    columns?: string[];
+    rows?: Array<{ label?: string; cells?: string[] }>;
+  };
+};
+type FaqItem = { question?: string; answer?: string };
+type Cta = { label?: string; href?: string; primary?: boolean };
+export type LegalCopy = {
+  title?: string;
+  description?: string;
+  h1?: string;
+  heroText?: string;
+  ctas?: Cta[];
+  sections?: SectionCopy[];
+  faq?: FaqItem[];
+  schema?: Record<string, unknown>;
+};
 
 /**
- * The legal pages share a reading layout, but each page is its own component
- * (one file per draft) with its own head section and closing line.
+ * The legal pages (privacy, terms, cookies, refund): the hero is the policy's own h1 and opening
+ * sentence, then each section of the approved copy in order, then the FAQ, then the closing action
+ * back to the reader. Every section, table and question comes from content/<page>.json; nothing here
+ * is invented by this file.
  */
-export default function LegalPage({
-  route,
-  content,
-  config,
-  closing,
-}: NativeRouteProps & { closing?: { text: string; href: string; label: string } }) {
+/** Resolve a route to its approved legal copy. */
+const copyForRoute = (route: NativeRouteProps["route"]): LegalCopy =>
+  COPIES[String(route)] ?? privacyCopy;
+
+export default function LegalPage({ route, config }: NativeRouteProps) {
+  const copy = copyForRoute(route);
+  const sections = Array.isArray(copy.sections) ? copy.sections : [];
+  const faq = Array.isArray(copy.faq) ? copy.faq : [];
+  const cta = (copy.ctas ?? []).find((c) => c.primary) ?? copy.ctas?.[0];
+
   return (
-    <div className="acr-page">
-      <SiteHeader config={config} route={route.path} />
-      <main id="main-content">
-        <section className="acr-row acr-row--tight">
-          <div className="acr-shell acr-inner">
-            <h1 className="acr-h1">{content.h1}</h1>
-            <p className="acr-lede">{inline(content.heroText, "lede")}</p>
-          </div>
-        </section>
-
-        <div className="acr-shell acr-inner acr-legal">
-          {content.sections.map((s, i) => (
-            <section className="acr-legal__section" key={s.id} id={s.id}>
-              <h2 className="acr-h2">{s.title}</h2>
-              {s.body
-                ? s.body.split("\n\n").map((para, j) => (
-                    para.startsWith("> ") ? (
-                      <blockquote className="acr-quote" key={j}>
-                        <p>{inline(para.slice(2), `${s.id}-${j}`)}</p>
-                      </blockquote>
-                    ) : (
-                      <p className="acr-prose__p" key={j}>
-                        {inline(para, `${s.id}-${j}`)}
-                      </p>
-                    )
-                  ))
-                : null}
-              {s.items?.length ? (
-                <ul className="acr-points">
-                  {s.items.map((it) => (
-                    <li key={it.title ?? it.body}>
-                      {it.title ? <strong>{it.title}</strong> : null}
-                      {it.title && it.body ? " — " : null}
-                      {it.body ? inline(it.body, `${s.id}-it`) : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {i === 0 && closing ? null : null}
-            </section>
-          ))}
+    <>
+      <section className="ss-hero ss-hero--plain ss-lines">
+        <div className="ss-hero-head">
+          <h1>{copy.h1 ?? copy.title ?? "Privacy policy"}</h1>
         </div>
+        <div className="ss-hero-intro">{renderCopy(copy.heroText ?? "")}</div>
+      </section>
 
-        <section className="acr-row acr-row--accent">
-          <div className="acr-shell acr-inner acr-closing">
-            <p>{closing?.text ?? "Questions about this page? Write to us and we will answer."}{config.contactEmail && <> <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></>}</p>
-            {closing ? (
-              <a className="acr-btn" href={closing.href}>
-                {closing.label}
-              </a>
-            ) : (
-              <a className="acr-btn" href="/contact/">
-                Contact us
-              </a>
-            )}
-          </div>
-        </section>
-      </main>
-      <SiteFooter config={config} />
-    </div>
+      {sections.map((section, index) => {
+        const table = section.table;
+        const columns = table?.columns ?? [];
+        const rows = table?.rows ?? [];
+        return (
+          <Section
+            key={section.id ?? index}
+            id={section.id}
+            title={section.title}
+            band={index % 2 === 1}
+          >
+            {section.body ? renderCopy(section.body) : null}
+            {table && columns.length > 0 && rows.length > 0 ? (
+              <>
+                {table.lastCheckedAt ? (
+                  <p className="ss-note">
+                    Last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+                  </p>
+                ) : null}
+                <div className="ss-scroll">
+                  <table className="ss-table">
+                    <caption>{table.caption ?? section.title}</caption>
+                    <thead>
+                      <tr>
+                        {columns.map((column) => (
+                          <th key={column} scope="col">
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row, rowIndex) => (
+                        <tr key={`${row.label ?? rowIndex}`}>
+                          <th scope="row">{row.label ?? (row.cells ?? [])[0]}</th>
+                          {(row.cells ?? []).slice(1).map((cell, cellIndex) => (
+                            <td key={`${cellIndex}`}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : null}
+            {Array.isArray(section.items) && section.items.length > 0 ? (
+              <ul className="ss-points">
+                {section.items.map((item, itemIndex) => (
+                  <li key={itemIndex}>
+                    <strong>{item.title}</strong>
+                    <span>{renderCopy(item.body ?? "")}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </Section>
+        );
+      })}
+
+      {faq.length > 0 ? (
+        <Section id="faq" title="Questions this page answers" band>
+          <Faq
+            items={faq.map((item) => ({
+              question: item.question ?? "",
+              answer: item.answer ?? "",
+            }))}
+          />
+        </Section>
+      ) : null}
+
+      <Closing
+        id="closing"
+        title={cta?.label ?? "Read a contract in the free reader"}
+        line="The reader runs on your own device, with no account and no upload."
+        action={
+          <a className="ss-btn ss-btn--primary" href={cta?.href ?? "/"}>
+            {cta?.label ?? "Open the free reader"}
+          </a>
+        }
+      />
+    </>
   );
 }
+
+const COPIES: Record<string, LegalCopy> = {
+  privacy: privacyCopy,
+  terms: termsCopy,
+  cookies: cookiesCopy,
+  refund: refundCopy,
+};

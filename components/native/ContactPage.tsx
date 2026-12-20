@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import ContactForm from "./ContactForm";
-import inline from "./inline";
+import { renderCopy, inline } from "@/lib/copy";
 
 function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
@@ -27,7 +27,7 @@ function Guidance({ group }: { group: NativeRouteProps["content"]["sections"][nu
 
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const what = section(content, "what-to-write");
-  const limits = section(content, "limits");
+  const limits = section(content, "what-we-cannot-help");
 
   return (
     <div className="acr-page">

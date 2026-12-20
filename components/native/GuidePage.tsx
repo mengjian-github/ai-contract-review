@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
-import inline from "./inline";
+import { renderCopy, inline } from "@/lib/copy";
 
 /**
  * The auto-renewal guide: one article with its own section order and closing
@@ -17,7 +17,7 @@ export default function GuidePage({ config, route, content }: NativeRouteProps) 
           <header className="acr-row acr-row--tight">
             <div className="acr-shell acr-inner">
               <h1 className="acr-h1" itemProp="headline">{content.h1}</h1>
-              <p className="acr-lede">{inline(content.heroText, "lede")}</p>
+              <p className="acr-lede">{renderCopy(content.heroText)}</p>
             </div>
           </header>
           <div className="acr-shell acr-inner acr-legal">

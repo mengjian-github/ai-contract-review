@@ -40,12 +40,12 @@ export function AnalyticsTags() {
   useEffect(() => {
     // The site ships one analytics script: the first-party SiteEvents
     // listener mounted once in the root layout. This component injects no
-    // second page-view beacon beside it. No third-party tag id is part of
-    // this site's config, so nothing is injected here either.
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-
-    const tags: AnalyticsConfig | undefined = undefined;
+    // second page-view beacon beside it, and no third-party tag id is part
+    // of this site's config, so nothing is injected either.
+    const tags: AnalyticsConfig | undefined =
+      (siteConfig as { analyticsTags?: AnalyticsConfig }).analyticsTags;
     if (!tags) return;
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
 
     const analyticsWindow = window as AnalyticsWindow;
 
