@@ -192,6 +192,14 @@
   ],
   "faq": [
     {
+      "question": "Is there a free AI contract review that does not upload my contract?",
+      "answer": "Yes — the reader on this page. A free read runs entirely in your browser: the file is parsed on your own device, nothing is uploaded, and there is no account and no usage cap. You get payment amounts, key dates, auto-renewal and termination clauses, each with the exact source excerpt so you can check every line yourself. A scanned or photographed contract is flagged as unsupported rather than guessed at."
+    },
+    {
+      "question": "What should I check before using AI contract review tools?",
+      "answer": "Three things: where your document goes, whether every finding can be verified, and whether the tool states its limits. Some tools upload the file to a server before you see a result; some give a verdict without quoting the contract; some ask you to sign up first. The free reader here keeps the file on your device, quotes the exact sentence behind every match, and says plainly that it makes no legal judgment and is not legal advice."
+    },
+    {
       "question": "Does the tool work without internet?",
       "answer": "Yes. Everything in a free read — parsing, clause extraction, version comparison and the report export — runs on your own device. Once the page has loaded you can switch off your network and finish the read; no step needs a server."
     },
