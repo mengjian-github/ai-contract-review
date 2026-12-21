@@ -52,10 +52,12 @@ function clauses(sentence: string): string[] {
 function ScanProse({ text, keyBase }: { text: string; keyBase: string }) {
   return (
     <>
-      {text
-        .split("\n\n")
-        .map((para) => para.trim())
-        .filter(Boolean)
+      {dedupeRepeatedClaims(
+        text
+          .split("\n\n")
+          .map((para) => para.trim())
+          .filter(Boolean)
+      )
         .map((para, i) => {
           if (wordCount(para) <= LONG_PARAGRAPH) {
             return <p key={i}>{inline(para, `${keyBase}-p${i}`)}</p>;
@@ -76,6 +78,38 @@ function ScanProse({ text, keyBase }: { text: string; keyBase: string }) {
         })}
     </>
   );
+}
+
+const CLAUSE_KINDS = [
+  { re: /payments?\b/i, key: "payments" },
+  { re: /dates?\b/i, key: "dates" },
+  { re: /renewal|renew/i, key: "renewal" },
+  { re: /termination|terminat/i, key: "termination" },
+];
+
+/** The topic keys a sentence states about a list of what the tool extracts. */
+function topicKeys(sentence: string): string[] {
+  const head = sentence.split(":")[0];
+  return CLAUSE_KINDS.filter(({ re }) => re.test(head)).map(({ key }) => key);
+}
+
+/**
+ * Drop a sentence when an earlier paragraph already made the same claim —
+ * the reader states each claim once; the FAQ's one-line restatement of a
+ * section's claim is what gets removed, never the section itself.
+ */
+function dedupeRepeatedClaims(paragraphs: string[]): string[] {
+  const seen = new Set<string>();
+  return paragraphs.filter((para) => {
+    const claims: string[] = [];
+    for (const sentence of sentences(para)) {
+      const keys = topicKeys(sentence);
+      if (keys.length >= 3 && keys.every((key) => seen.has(key))) return false;
+      claims.push(...keys);
+    }
+    claims.forEach((key) => seen.add(key));
+    return true;
+  });
 }
 
 function SectionProse({ title, body }: { title?: string; body: string }) {
