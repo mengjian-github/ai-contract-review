@@ -1,4 +1,6 @@
 import { auth } from './google.mjs';
+import { serverEventVersion } from './event-version.mjs';
+import { TRIAL_TASK_EVENT } from './trial-task.mjs';
 // The local reader stays anonymous. No contract text is stored.
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -56,11 +58,6 @@ async function handleContact(request, env) {
 // kit's `site_version_id` is overwritten here). If the environment does not
 // carry one, the property is omitted — the count still counts, without a
 // version claim (no placeholder, no empty token).
-const EVENT_VERSION_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
-function serverEventVersion(env) {
-  const raw = typeof env?.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
-  return EVENT_VERSION_RE.test(raw) ? raw : null;
-}
 
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -88,7 +85,9 @@ export async function handleApi(request, env) {
 
   // Site events (shipsite kit): each browser event lands in shipsite_events at
   // the moment it happens, in the contract shape. purchase, refund and
-  // checkout_* events stay platform-side and are refused here.
+  // checkout_* events stay platform-side and are refused here, and so is
+  // trial_task: it is settled server-side only (backend/trial-task.mjs, from
+  // the actual entitlement and delivery of a job), never from a browser.
   if (path === "/api/_site/events" && method === "POST") {
     let data;
     try {
@@ -102,7 +101,7 @@ export async function handleApi(request, env) {
     const occurredAt = new Date().toISOString();
     for (const event of events) {
       const name = typeof event?.name === "string" ? event.name : "";
-      if (!name || name === "purchase" || name === "refund" || name.startsWith("checkout_")) {
+      if (!name || name === "purchase" || name === "refund" || name === TRIAL_TASK_EVENT || name.startsWith("checkout_")) {
         return json(400, { ok: false, error: "event_refused", detail: `Event name not accepted: ${name || "(empty)"}.` });
       }
       const bytes = crypto.getRandomValues(new Uint8Array(8));
