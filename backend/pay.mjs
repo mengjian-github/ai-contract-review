@@ -10,6 +10,25 @@ export const PAYMENT_PROVIDER = 'stripe';
 
 import { PLANS } from './api.mjs';
 
+/** A call to the provider's own API that did not succeed: the status it
+ * answered with and a stable code (never a message) travel in the error so a
+ * route can report an upstream failure without throwing it into the 500 path. */
+export class UpstreamError extends Error {
+  constructor(message, { status = 502, code = 'upstream_error' } = {}) {
+    super(message);
+    this.name = 'UpstreamError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function upstreamCode(status) {
+  if (status === 401 || status === 403) return 'upstream_unauthorized';
+  if (status === 429) return 'upstream_rate_limited';
+  if (status >= 500) return 'upstream_unavailable';
+  return 'upstream_rejected';
+}
+
 function envPriceIds(env) {
   const ids = {};
   for (const planId of Object.keys(PLANS)) {
@@ -65,19 +84,33 @@ export function products(env) {
 
 async function stripe(env, path, init = {}) {
   const key = env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY || '';
-  if (!key) throw new Error('keys_unbound');
-  const res = await fetch(`https://api.stripe.com/v1${path}`, {
-    method: init.method ?? 'POST',
-    headers: {
-      authorization: `Bearer ${key}`,
-      'content-type': 'application/x-www-form-urlencoded',
-    },
-    body: init.body ? init.body.toString() : null,
-  });
+  if (!key) throw new UpstreamError('keys_unbound', { status: 503, code: 'keys_unbound' });
+  let res;
+  try {
+    res = await fetch(`https://api.stripe.com/v1${path}`, {
+      method: init.method ?? 'POST',
+      headers: {
+        authorization: `Bearer ${key}`,
+        'content-type': 'application/x-www-form-urlencoded',
+      },
+      body: init.body ? init.body.toString() : null,
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch (cause) {
+    // A refused or timed-out call never reaches res.ok; report it as the
+    // upstream failure it is (502 + a stable code), never as a thrown 500.
+    throw new UpstreamError(cause instanceof Error ? cause.message : 'stripe_unreachable', {
+      status: 502,
+      code: 'upstream_unreachable',
+    });
+  }
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    const err = new Error(data?.error?.message ?? `stripe_${res.status}`);
-    err.status = res.status;
+    const err = new UpstreamError(data?.error?.message ?? `stripe_${res.status}`, {
+      status: res.status,
+      code: upstreamCode(res.status),
+    });
+    err.upstreamStatus = res.status;
     throw err;
   }
   return data;
@@ -201,10 +234,15 @@ export async function grantEntitlement(env, { orderId, tierId, mode, amountUsd }
 
 /** Signed webhook: verify with the endpoint's own secret, then the same grant. */
 export async function handleWebhook(env, request) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
   const payload = await request.text();
   const sig = request.headers.get('stripe-signature') ?? '';
-  if (!secret) return json(503, { ok: false, error: 'webhook_secret_missing' });
+  // Signature first: an event we cannot authenticate is a refusal (400 with a
+  // stable code), never a 5xx — the provider retries a 5xx and a wrong
+  // signature would be retried forever. The secret is read only to check it,
+  // so a 503 can no longer hide a bad signature behind a missing one.
+  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  if (!secret) return json(400, { ok: false, error: 'webhook_secret_missing' });
+  if (!sig) return json(400, { ok: false, error: 'invalid_signature' });
   let event;
   try {
     event = verifyStripeSignature(payload, sig, secret);

@@ -190,12 +190,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
+    // Signed out and loading both show the sign-in control itself, so the Google sign-in is
+    // on the page for every visitor at first paint: it turns into the live link as soon as
+    // the config says sign-in is ready, and the account state is what decides what it does.
     const ready = account.status === "signed-out" && account.signInReady;
+    const href = `/api/auth/google/start?returnTo=${encodeURIComponent(here)}`;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          ? <a href={href} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled={account.status !== "loading"} data-shipsite-google-login="true" style={account.status === "loading" ? { ...look.signIn, ...look.disabled } : look.signIn}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
   }

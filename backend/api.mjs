@@ -138,3 +138,17 @@ if (path === "/api/pay/plan") {
 
   return json(404, { ok: false, error: "not_found" });
 }
+
+/** One answer to a thrown handler: a JSON status, never a raw 500. A refusal keeps the status it named; an upstream call that failed reports its status with a stable code. */
+export async function handleApiSafely(request, env) {
+  try {
+    return await handleApi(request, env);
+  } catch (err) {
+    const status = Number(err && err.upstreamStatus);
+    if (Number.isInteger(status) && status >= 400 && status < 600) {
+      const code = String((err && err.code) || "upstream_error");
+      return json(status, { ok: false, error: code, upstream_status: status });
+    }
+    return json(500, { ok: false, error: "handler_error" });
+  }
+}

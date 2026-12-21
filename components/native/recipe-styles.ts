@@ -5,4 +5,4 @@
 // execute or cover the page are not allowed in it.
 // It carries the whole of the site's stylesheet (app/globals.css) so every page
 // the platform renders keeps the look its engineer wrote.
-export const recipeStyles: string = `@import url("/__shipsite/static/globals.8ab3f9b91599444e.css");`;
+export const recipeStyles: string = `@import url("/__shipsite/static/globals.d01e591ea08b89eb.css");`;

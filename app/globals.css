@@ -151,7 +151,9 @@
   .acr-legal__section .acr-prose__p,
   .acr-legal__section .acr-steps p,
   .acr-page .acr-shell.acr-deep p { max-width: none; }
-  .acr-nav, .acr-header__account { display: none; }
+  .acr-nav {
+    display: none;
+  }
   .acr-menu-button { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 9px; padding: 10px 14px; min-height: 44px; font-size: 16px; cursor: pointer; }
   .acr-menu-button:hover { border-color: var(--accent); color: var(--accent); }
 }

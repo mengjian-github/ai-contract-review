@@ -1,6 +1,6 @@
 // The site's own API: sign-in config, payments, deep reviews and the
 // contact form (backend/api.mjs, D1-bound).
-import { handleApi } from "./backend/api.mjs";
+import { handleApiSafely } from "./backend/api.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -228,7 +228,7 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     if (new URL(request.url).pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env);
+      const apiResponse = await handleApiSafely(request, env);
       return previewHeaders(request, apiResponse, env);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

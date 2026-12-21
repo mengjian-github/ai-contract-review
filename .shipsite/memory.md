@@ -22,7 +22,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-- 2026-12-20 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_e6880d37-151-infra-qa)
+- 2026-12-21 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_dbef52ac-da5-infra-qa)
 - 2026-12-20 · 首页 Evergreen Reading Desk 草稿已通过 check_design（0 findings）与 self_check_draft（0 blockers），但 render_draft 因 owner_browser_unavailable:cloud_browser_held 未能执行，桌面与手机像素及截图尚未实测。 — why: render_draft 明确返回 cloud_browser_held；下一轮浏览器可用时优先以 edits 为空重绘该草稿并按反模板清单实测，不得引用未测截图结论。 (from run_8ffd92b2-31b-design)
 - 2026-12-16 · 首页首屏仍未渲染：两轮 render_draft 均因 owner_browser_unavailable 失败，契约已通过（check_design passes:true）、草稿源码自检已通过，但像素/响应式/截图从未实测。 — why: 下一轮浏览器可用时应优先 render_draft 画首页首屏并按反模板清单核对，不得引用任何截图实测声明。 (from run_b0bf042c-c1b-design)
 - 2026-12-15 · 站长浏览器不可用时应保留首页草稿与源码自检结果，但不能声称完成截图、响应式或像素实测。 — why: render_draft 明确返回 owner_browser_unavailable；本轮只能取得 self_check_draft 的源码检查与 check_design 的契约通过结果。 (from run_05d78682-ebc-design)
