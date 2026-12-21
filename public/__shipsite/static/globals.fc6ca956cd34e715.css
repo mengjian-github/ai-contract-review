@@ -541,7 +541,7 @@ body { margin: 0; }
 
 @media (max-width: 960px) {
   .acr-page .acr-shell.acr-row--steps, .acr-page .acr-shell.acr-row--compare { grid-template-columns: minmax(0,1fr); gap: 20px; }
-  .acr-page .acr-row--steps :is(.acr-col--aside,.acr-prose) { grid-area: auto; }
+  .acr-page .acr-row--steps :is(.acr-col--aside,.acr-prose,.acr-steps) { grid-area: auto; }
   .acr-page .acr-row--steps .acr-figure { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 22px; align-items: center; max-width: none; }
   .acr-page .acr-row--steps figcaption { margin: 0; }
 }
