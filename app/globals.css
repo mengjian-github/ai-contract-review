@@ -78,6 +78,10 @@
 .acr-home-hero { padding-block: 28px 16px; }
 .acr-home-hero h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; text-wrap: balance; margin: 0; }
 .acr-tool-band { padding-block: 4px 40px; }
+.acr-home-hero .acr-hero-text { margin: 12px auto 0; max-width: 53ch; text-wrap: balance; }
+.acr-home-explain { padding-block: 4px 40px; text-align: center; }
+.acr-home-explain .acr-hero-text { margin: 0 auto; max-width: 66ch; }
+.acr-home-explain .acr-hero-link { margin: 10px auto 0; max-width: 66ch; }
 .acr-tool-area { background: var(--surface); border-radius: 18px; padding: clamp(16px, 3vw, 32px); }
 .acr-tool-note { color: var(--muted); font-size: 14px; margin: 10px 4px 0; }
 
@@ -409,10 +413,14 @@ body { margin: 0; }
   .contract-reader .reader-diff tr[data-diff] { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; }
   .contract-reader .reader-diff tr[data-diff] td::before { display: block; content: attr(data-column); font-weight: 650; margin-bottom: 4px; }
 }
+@media(max-width: 640px) {
+  .acr-page .acr-home-hero { padding: 20px 16px 16px; }
+  .acr-page .acr-home-hero h1 { font-size: clamp(27px,7.5vw,34px); }
+  .acr-page .acr-home-hero .acr-hero-text { font-size: 16px; line-height: 1.45; margin-top: 8px; }
+  .acr-page .acr-home-explain { padding-block: 4px 32px; }
+}
 @media(max-width: 600px) {
   .acr-page .acr-shell { width: calc(100% - 32px); }
-  .acr-page .acr-home-hero { padding: 28px 0 18px; }
-  .acr-page .acr-home-hero h1 { font-size: clamp(27px,7.5vw,34px); }
   .acr-page .acr-tool-area { padding: 16px; border-radius: 14px; }
   .contract-reader .reader-inputs { gap: 16px; }
   .contract-reader .reader-modes { display: flex; width: 100%; }
