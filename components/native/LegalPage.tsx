@@ -118,8 +118,11 @@ export default function LegalPage({ route, config }: NativeRouteProps) {
               <ul className="ss-points">
                 {section.items.map((item, itemIndex) => (
                   <li key={itemIndex}>
-                    <strong>{item.title}</strong>
-                    <div>{renderCopy(item.body ?? "")}</div>
+                    {/* One content wrapper: the kit's li is a two-column grid (marker, text),
+                        so a separate title and body element would each get their own track. */}
+                    <div>
+                      <strong>{item.title}</strong> {renderCopy(item.body ?? "")}
+                    </div>
                   </li>
                 ))}
               </ul>

@@ -11,7 +11,10 @@ function safePage(path) {
 
 export async function auth(request, env, path) {
   const url = new URL(request.url);
-  const origin = new URL(env.NEXT_PUBLIC_SITE_URL).origin;
+  // The public config route must answer even where the site URL is not set (a smoke
+  // environment): an unset or malformed value leaves sign-in switched off, not a 500.
+  let origin = '';
+  try { origin = new URL(env.NEXT_PUBLIC_SITE_URL).origin; } catch { origin = ''; }
   const redirect_uri = origin + '/api/auth/google/callback';
   const { GOOGLE_CLIENT_ID: client_id, GOOGLE_CLIENT_SECRET: client_secret, DB } = env;
   const ready = Boolean(client_id && client_secret && DB && origin.startsWith('https://'));
