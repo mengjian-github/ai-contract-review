@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import ContractReader from "@/components/native/ContractReader";
@@ -19,34 +20,61 @@ function inline(text: string, keyBase?: string) {
   });
 }
 
-/** The home page's own abstract excerpt-tab graphic (no browser frame, no photo). */
-function ExcerptTabs() {
-  const tabs = [
-    { y: 14, h: 20, w: 132 },
-    { y: 44, h: 20, w: 96 },
-    { y: 74, h: 20, w: 168 },
-    { y: 104, h: 20, w: 118 },
-  ];
+const LONG_CLAUSE = 26; // words: a longer clause is broken where the copy itself offers a break
+const LONG_PARAGRAPH = 35; // words: a longer paragraph becomes a lead line plus points
+
+const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+/** Split copy into sentences, keeping a closing quote or bracket with the sentence before it. */
+function sentences(text: string) {
+  return text
+    .split(/(?<=[.!?][”"’')\]]?)\s+(?=[A-Z])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function splitOnAnd(clause: string): string[] {
+  if (wordCount(clause) <= LONG_CLAUSE) return [clause];
+  const at = clause.indexOf(", and ");
+  if (at < 0) return [clause];
+  return [clause.slice(0, at).trim(), ...splitOnAnd(clause.slice(at + 6).trim())];
+}
+
+/** Break one long sentence at its first colon, then at ", and", so each part stays short. */
+function clauses(sentence: string): string[] {
+  if (wordCount(sentence) <= LONG_CLAUSE) return [sentence];
+  const colon = sentence.indexOf(": ");
+  if (colon < 0) return splitOnAnd(sentence);
+  return [sentence.slice(0, colon + 1).trim(), ...splitOnAnd(sentence.slice(colon + 2).trim())];
+}
+
+/** Short paragraphs stay prose; a long one becomes a lead line plus a list of its points. */
+function ScanProse({ text, keyBase }: { text: string; keyBase: string }) {
   return (
-    <svg
-      className="acr-tabs-art"
-      viewBox="0 0 240 150"
-      role="img"
-      aria-label="Abstract drawing of highlighted excerpt tabs on a page of contract text"
-    >
-      <rect x="0" y="0" width="240" height="150" rx="12" className="acr-tabs-art__page" />
-      {[18, 92, 166].map((x) => (
-        <rect key={x} x={x} y="12" width="34" height="126" className="acr-tabs-art__col" />
-      ))}
-      {tabs.map((t, i) => (
-        <g key={t.y}>
-          <rect x="10" y={t.y} width={t.w} height={t.h} rx="4" className="acr-tabs-art__tab" />
-          <text x={t.w + 22} y={t.y + t.h - 5} className="acr-tabs-art__txt">
-            {["Line 12", "Line 47", "Line 63", "Line 88"][i]}
-          </text>
-        </g>
-      ))}
-    </svg>
+    <>
+      {text
+        .split("\n\n")
+        .map((para) => para.trim())
+        .filter(Boolean)
+        .map((para, i) => {
+          if (wordCount(para) <= LONG_PARAGRAPH) {
+            return <p key={i}>{inline(para, `${keyBase}-p${i}`)}</p>;
+          }
+          const [lead, ...points] = sentences(para).flatMap(clauses);
+          return (
+            <Fragment key={i}>
+              <p>{inline(lead, `${keyBase}-l${i}`)}</p>
+              {points.length > 0 && (
+                <ul className="acr-points">
+                  {points.map((point, j) => (
+                    <li key={j}>{inline(point, `${keyBase}-${i}-${j}`)}</li>
+                  ))}
+                </ul>
+              )}
+            </Fragment>
+          );
+        })}
+    </>
   );
 }
 
@@ -54,7 +82,7 @@ function SectionProse({ title, body }: { title?: string; body: string }) {
   return (
     <div className="acr-prose">
       {title && <h2>{title}</h2>}
-      <p>{inline(body, "p")}</p>
+      <ScanProse text={body} keyBase={title ?? "s"} />
     </div>
   );
 }
@@ -81,6 +109,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     faq?: Array<{ question: string; answer: string }>;
   };
   const section = (id: string) => c.sections.find((s) => s.id === id);
+  const deep = section("ai-deep-review");
+  const deepTable = deep?.table;
 
   return (
     <div className="acr-page">
@@ -113,10 +143,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <p>{inline(section("how-it-works")?.body ?? "", "hi-b")}</p>
             </div>
             <ol className="acr-steps">
-              {section("how-it-works")?.steps?.map(({ title, body, example }) => (
+              {section("how-it-works")?.steps?.map(({ title, body, example }) => {
+                const [lead, ...points] = sentences(body);
+                return (
                 <li key={title}>
-                  <h3>{title}</h3>
-                  <p>{inline(body, title)}</p>
+                  <h3>{inline(title, `${title}-t`)}</h3>
+              <p>{inline(lead ?? "", `${title}-lead`)}</p>
+                  {points.length > 0 && (
+                    <ul className="acr-step-points">
+                      {points.map((point, i) => (
+                        <li key={i}>{inline(point, `${title}-${i}`)}</li>
+                      ))}
+                    </ul>
+                  )}
                   {example && (
                     <>
                       <h4>{example.title}</h4>
@@ -131,12 +170,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     </>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </div>
           <aside className="acr-col acr-col--aside">
             <figure className="acr-figure">
-              <ExcerptTabs />
+              <img
+                className="acr-tabs-art"
+                src="/images/source-tab-index.png"
+                alt="Drawing of four index tabs on one source document, one tab marking a highlighted passage of contract text"
+                width={480}
+                height={300}
+              />
               <figcaption>
                 Every finding comes back as a highlighted excerpt with the page text it
                 came from, so you can check each line in your own document.
@@ -197,7 +243,31 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
 
         <div id="ai-deep-review" className="acr-shell acr-deep">
-          <SectionProse title={section("ai-deep-review")?.title} body={section("ai-deep-review")?.body ?? ""} />
+          <div className="acr-prose">
+            <h2>{inline(deep?.title ?? "", "deep-title")}</h2>
+            <ScanProse text={deep?.body ?? ""} keyBase="deep" />
+            {deepTable && (
+              <div className="ss-scroll acr-deep__table" role="region" aria-label={deepTable.caption} tabIndex={0}>
+                <table className="acr-table">
+                  <caption className="acr-table__caption">{deepTable.caption}</caption>
+                  <thead>
+                    <tr>
+                      {deepTable.columns.map((col) => <th scope="col" key={col}>{col}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {deepTable.rows.map((r) => (
+                      <tr key={r.cells[0]}>
+                        {r.cells.map((cell, i) => (
+                          <td key={i} data-th={deepTable.columns[i]}>{inline(cell, `deep-${r.cells[0]}-${i}`)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
 
         <div id="faq" className="acr-shell acr-row acr-row--faq">

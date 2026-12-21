@@ -114,7 +114,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {(content.faq ?? []).map((f, i) => (
                 <div className="acr-faq__item" key={f.question}>
                   <dt>Q{i + 1}. {f.question}</dt>
-                  <dd>{inline(f.answer, `faq-${i}`)}</dd>
+                  <dd><p>{inline(f.answer, `faq-${i}`)}</p></dd>
                 </div>
               ))}
             </dl>

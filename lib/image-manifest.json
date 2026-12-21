@@ -1,1 +1,28 @@
-{}
+{
+  "/images/source-tab-index.png": {
+    "width": 960,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/derived/source-tab-index.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/source-tab-index.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/source-tab-index.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/source-tab-index.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}
