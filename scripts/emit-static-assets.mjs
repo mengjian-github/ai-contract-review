@@ -104,11 +104,34 @@ async function readText(path) {
   }
 }
 
+/**
+ * Drop the build-time bare Tailwind import (`@import "tailwindcss";`, also
+ * with single quotes and any spaces) from the copy served to the browser.
+ * It is a compile-time directive Next's own CSS pipeline resolves from
+ * app/globals.css; a browser fetching the emitted copy would treat the bare
+ * specifier as a relative path and request /__shipsite/static/tailwindcss
+ * (404). Only that one import goes; every other @import, url() and rule
+ * stays exactly as written.
+ */
+export function stripBareTailwindImport(css) {
+  return String(css ?? "").replace(
+    /@import\s+(?:"tailwindcss"|'tailwindcss')\s*;/g,
+    "",
+  );
+}
+
 /** The texts to serve as files: [name, extension, text]. */
 export async function collectStaticAssets(root = ".") {
   const assets = [];
   const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
   if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
+  const globalsCss = await readText(join(root, "app", "globals.css"));
+  if (globalsCss) {
+    const browserCopy = stripBareTailwindImport(globalsCss);
+    // A sheet with a relative url() would resolve against this file's folder
+    // instead of the page: leave it out and the page inlines it as before.
+    if (!hasRelativeCssUrl(browserCopy)) assets.push(["globals", "css", browserCopy]);
+  }
   return assets;
 }
 

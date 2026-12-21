@@ -8,6 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-21 · 本次改版只修页头与首屏排版，保留当前全部已提交的功能和内容。 — owner's words: "本次保留当前待改版全部已提交的功能和内容，在该预览上仅修页头与首屏排版。" — examples, not rules: 仅做上述增量，保留已有增长、登录、支付、价格、数据和业务逻辑; 不改后台、部署或统计 — why: The operator wants an incremental fix on the current preview rather than a rebuild. (from owner)
+- 2026-12-21 · The site keeps its English language, guide flow-back, anonymous local input and report export. — owner's words: "保留英文、指南回流、匿名本地输入与报告导出。" — why: These are existing behaviors the operator explicitly wants preserved through the fix. (from owner)
 - 2026-12-20 · PDF 解析与 DOCX 导入失败必须可在恢复网络后于原页面按原按钮真实重试：不重新选文件、不刷新页面，解析用显式新建的浏览器 Worker（PDFWorker({port})）避免单例污染，失败及时报错并清理监听与任务；提示只说保留文件、联网后再按 Review contract，不展示内部错误或网址，损坏/扫描/加密 PDF 不当网络错误。 — owner's words: "继续同项，恢复网络后原页重试必须能重新加载 PDF 解析器。" — examples, not rules: lib/contract-file.ts; ver_641775b7-a56; mammoth/mammoth.browser — why: 此前 worker 脚本被阻断后 PDF.js 缓存 rejected Promise，重试永远失败，DOCX 也显示内部 chunk 加载错误。 (from owner)
 - 2026-12-16 · 保留双版本对照和原文定位，让变更内容与新旧金额、日期等易于辨别；保留本地处理和导出。 — owner's words: "保留双版本对照和原文定位，让变更内容与新旧金额、日期等易于辨别。保留本地处理和导出。" — examples, not rules: 新旧金额、日期 — why: These are explicit capabilities and presentation goals the operator wants preserved for AI Contract Review. (from owner)
 - 2026-12-16 · 按已准备好的修复提案生成预览：单份合同时主输入区占满可用宽度，恢复结果摘录对比度、长编号折行和手机套餐表布局，保留对比、原文定位、下载及全部其他功能和状态，只出预览等人工验收，不发布、不动自动化。 — owner's words: "只生成预览，等待人工验收，不发布，不调整自动化。" — examples, not rules: 保留两份合同对比、原文定位和下载; 保留其他功能、SEO、用户数据、登录、分析、销售状态、价格和额度 — why: 操作员要求本轮按提案修复并人工验收后再决定发布。 (from owner)
@@ -20,6 +22,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-21 · QA keeps finding: commerce:google-sign-in: the Google sign-in control is on the page but never visible to a visitor — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_dbef52ac-da5-infra-qa)
+- 2026-12-20 · 首页 Evergreen Reading Desk 草稿已通过 check_design（0 findings）与 self_check_draft（0 blockers），但 render_draft 因 owner_browser_unavailable:cloud_browser_held 未能执行，桌面与手机像素及截图尚未实测。 — why: render_draft 明确返回 cloud_browser_held；下一轮浏览器可用时优先以 edits 为空重绘该草稿并按反模板清单实测，不得引用未测截图结论。 (from run_8ffd92b2-31b-design)
 - 2026-12-16 · 首页首屏仍未渲染：两轮 render_draft 均因 owner_browser_unavailable 失败，契约已通过（check_design passes:true）、草稿源码自检已通过，但像素/响应式/截图从未实测。 — why: 下一轮浏览器可用时应优先 render_draft 画首页首屏并按反模板清单核对，不得引用任何截图实测声明。 (from run_b0bf042c-c1b-design)
 - 2026-12-15 · 站长浏览器不可用时应保留首页草稿与源码自检结果，但不能声称完成截图、响应式或像素实测。 — why: render_draft 明确返回 owner_browser_unavailable；本轮只能取得 self_check_draft 的源码检查与 check_design 的契约通过结果。 (from run_05d78682-ebc-design)
 
