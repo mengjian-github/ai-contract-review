@@ -198,7 +198,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.ctas?.length ? (
             <p className="acr-lede-links">
               {content.ctas.map((cta) => (
-                <a key={cta.href} href={cta.href}>{cta.label}</a>
+                <a key={cta.href} href={cta.href} className={cta.primary ? "ss-primary" : "ss-secondary"}>{cta.label}</a>
               ))}
             </p>
           ) : null}

@@ -42,7 +42,7 @@ export function SiteHeader({ config, route = "/", currentPath }: { config: SiteC
           )}
           <span>{config.brandName}</span>
         </a>
-        <nav className="acr-nav" aria-label={DEFAULT_UI_STRINGS.navLabel}>
+        <nav className="acr-nav acr-header__nav" aria-label={DEFAULT_UI_STRINGS.navLabel}>
           {config.nav.map((item) => {
             const active = activeFor(item.href);
             return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined}>{item.label}</a>;
