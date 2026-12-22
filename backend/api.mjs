@@ -1,4 +1,5 @@
 import { auth } from './google.mjs';
+import { handleRelay } from './pay-relay.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
 // The local reader stays anonymous. No contract text is stored.
@@ -72,6 +73,10 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/checkout" || path === "/api/pay/portal")
     return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
   if (path === "/api/pay/webhook") return json(503, { ok: false, error: "payment_not_connected" });
+  // The relay is verified server-side (signature over the raw body with
+  // OWNER_RELAY_SECRET) and fails closed without it; it never grants from a
+  // redirect. See backend/pay-relay.mjs.
+  if (path === "/api/pay/relay") return handleRelay(request, env);
   if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
