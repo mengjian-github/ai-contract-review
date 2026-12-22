@@ -173,7 +173,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             New to renewal wording?{" "}
             <a href="/guides/auto-renewal-clause/">auto-renewal clause</a> explained, step by step.
             <br />
-            See the <a href="/faq/">full FAQ</a> and the <a href="/pricing/">plans page</a> for more detail.
+            See the <a href="/#faq">full FAQ</a> and the <a href="/pricing/">plans page</a> for more detail.
           </p>
         </div>
 
@@ -317,7 +317,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
           <div className="acr-col acr-col--faq">
             <p className="acr-faq-cta">
-              <a href="/faq/">See all frequently asked questions</a>
+              <a href="/#faq">See all frequently asked questions</a>
             </p>
           </div>
         </div>

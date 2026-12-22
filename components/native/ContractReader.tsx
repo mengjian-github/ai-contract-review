@@ -12,8 +12,9 @@ import {
   type DiffRow,
   type ReviewResult,
 } from "@/lib/contract-engine";
-import { extractContractFile } from "@/lib/contract-file";
+import { ACCEPTED_FILE_FORMATS, MAX_FILE_SIZE_MB, MAX_FILE_BYTES, extractContractFile } from "@/lib/contract-file";
 import type { UiStrings } from "@/lib/ui-strings";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 // Preserve the source text. Compare complete words and amounts, ignoring
 // whitespace while matching. Bound the work for long pasted clauses.
@@ -266,6 +267,14 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
   const pickFiles = useCallback(
     (files: FileList | null) => {
       if (!files?.length) return;
+      for (const file of Array.from(files)) {
+        if (file.size > MAX_FILE_BYTES) {
+          patch({ mode: "file", ...(state.compare ? { fileA: files[0] } : { fileA: files[0], fileB: null }) });
+          setPhase("error");
+          setError(uiStringsFor().tooLarge);
+          return;
+        }
+      }
       if (files.length >= 2) {
         patch({ mode: "file", fileA: files[0], fileB: files[1], compare: true });
       } else {
@@ -445,7 +454,26 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
       </div>
 
       {phase === "error" && error ? (
-        <p className="reader-error" data-error role="alert">{strings.errorTitle}: {error}</p>
+        <div className="reader-error" data-error role="alert">
+          <p>{strings.errorTitle}: {error}</p>
+          {/* The failure is never a dead end: the tabs, pastes and actions stay
+              available above, and the same failure has one obvious next step. */}
+          <p className="reader-error-fallback">
+            <button
+              type="button"
+              className="ss-secondary"
+              onClick={() => {
+                patch({ mode: "paste", pasteA: "" });
+                setPhase("idle");
+                setError("");
+                requestAnimationFrame(() => pasteRef.current?.focus());
+              }}
+            >
+              {strings.modePaste}
+            </button>{" "}
+            {strings.pasteModeHint}
+          </p>
+        </div>
       ) : null}
 
       {result ? (

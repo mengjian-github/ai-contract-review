@@ -1,4 +1,8 @@
-const MAX_FILE_BYTES = 20 * 1024 * 1024;
+export const MAX_FILE_BYTES = 20 * 1024 * 1024;
+
+// Shown by the tool next to its file input: format, size and the fallback.
+export const ACCEPTED_FILE_FORMATS = "PDF, DOCX, TXT or MD";
+export const MAX_FILE_SIZE_MB = Math.round(MAX_FILE_BYTES / (1024 * 1024));
 
 function readerUnavailable(format: "PDF" | "DOCX"): never {
   throw new Error(`The ${format} reader couldn’t load. Your file is still selected. Once you’re back online, click Review contract again.`);
