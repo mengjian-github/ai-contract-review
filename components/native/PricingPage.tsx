@@ -46,7 +46,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 const [amount, period] = (item.price ?? "").split("/");
                 return (
                   <article key={item.title} className="ss-plan" data-billing={plus ? yearly ? "year" : "month" : undefined}>
-                    <h3>{plus ? "Plus" : item.title}{item.title.includes("Recommended") && <span className="plan-badge">Recommended</span>}</h3>
+                    {/* QA taste-eyebrow: the "Recommended" label above $12 was deleted; "our most popular plan" stays in the card's supporting sentence (pricing.json). */}
+                    <h3>{plus ? "Plus" : item.title}</h3>
                     <p className="ss-plan-price">
                       <span className="ss-plan-amount">{amount}</span>
                       <span className="ss-plan-period">{period ? "/ " + period : item.period}</span>

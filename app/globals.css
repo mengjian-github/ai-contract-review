@@ -535,6 +535,8 @@ body { margin: 0; }
 .acr-page .acr-shell.acr-row--faq .acr-col--lead { text-align: center; text-wrap: balance; }
 .acr-page .acr-row--faq .acr-faq { gap: 12px; margin: 0; }
 .acr-page .acr-row--faq .acr-faq summary { font-size: 18px; line-height: 1.45; }
+.acr-page .acr-faq-cta { margin-top: 18px; }
+.acr-page .acr-faq-cta a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .acr-page .acr-row--faq .acr-faq details p { max-width: 76ch; }
 .acr-page .acr-shell.acr-closing > .acr-prose p { text-wrap: balance; }
 .acr-page .acr-closing .acr-tool-link { margin-top: 4px; }

@@ -172,6 +172,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <p className="acr-hero-link">
             New to renewal wording?{" "}
             <a href="/guides/auto-renewal-clause/">auto-renewal clause</a> explained, step by step.
+            <br />
+            See the <a href="/faq/">full FAQ</a> and the <a href="/pricing/">plans page</a> for more detail.
           </p>
         </div>
 
@@ -314,14 +316,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <SectionProse title={section("faq")?.title} body={section("faq")?.body ?? ""} />
           </div>
           <div className="acr-col acr-col--faq">
-            <div className="acr-faq">
-              {c.faq?.map((f) => (
-                <details key={f.question}>
-                  <summary>{f.question}</summary>
-                  <p>{inline(f.answer, f.question)}</p>
-                </details>
-              ))}
-            </div>
+            <p className="acr-faq-cta">
+              <a href="/faq/">See all frequently asked questions</a>
+            </p>
           </div>
         </div>
 
