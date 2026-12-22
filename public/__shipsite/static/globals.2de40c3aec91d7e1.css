@@ -643,6 +643,17 @@ body { margin: 0; }
  .contract-reader .reader-inputs .reader-advanced-actions { display:grid; }
 }
 
+/* FAQ rows: separate the questions with space, not hairlines. The layout kit
+   paints a 1px rule above .ss-faq and one below each .ss-faq-item; on this
+   site those three lines read as clutter in the homepage's #faq, so the rows
+   are divided by the site's own spacing and a type-scale step instead
+   (kit geometry is read-only, so the look is set here, in the site's
+   stylesheet). */
+#faq .ss-faq { gap: var(--space-2xs-xs); border-block-start: 0; }
+#faq .ss-faq-item { border-block-start: 0; border-block-end: 0; }
+#faq .ss-faq-item > summary { padding-block: var(--space-xs-s); }
+#faq .ss-faq-item > summary::after { font-size: 1.2em; }
+
 /* Home hero copy and the guide link above the fold */
 .acr-hero-text { margin: 12px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 62ch; text-wrap: pretty; }
 .acr-hero-link { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
