@@ -1,8 +1,13 @@
 import { Fragment } from "react";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import ContractReader from "@/components/native/ContractReader";
+import dynamic from "next/dynamic";
 import type { NativeRouteProps } from "@/components/native/registry";
+
+const ContractReader = dynamic(() => import("@/components/native/ContractReader"), {
+  ssr: true,
+  loading: () => null,
+});
 
 type Inline = { title?: string; body: string };
 
