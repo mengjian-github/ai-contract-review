@@ -74,7 +74,7 @@
 
 /* Home hero + tool band */
 .acr-home-hero { padding-block: 28px 16px; }
-.acr-home-hero h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; text-wrap: balance; margin: 0; }
+.acr-home-hero h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.15; text-wrap: balance; margin: 0; cursor: text; }
 .acr-tool-band { padding-block: 4px 40px; }
 .acr-home-hero .acr-hero-text { margin: 12px auto 0; max-width: 53ch; text-wrap: balance; }
 .acr-home-explain { padding-block: 4px 40px; text-align: center; }
@@ -535,6 +535,8 @@ body { margin: 0; }
 .acr-page .acr-shell.acr-row--faq .acr-col--lead { text-align: center; text-wrap: balance; }
 .acr-page .acr-row--faq .acr-faq { gap: 12px; margin: 0; }
 .acr-page .acr-row--faq .acr-faq summary { font-size: 18px; line-height: 1.45; }
+.acr-page .acr-faq-cta { margin-top: 18px; }
+.acr-page .acr-faq-cta a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .acr-page .acr-row--faq .acr-faq details p { max-width: 76ch; }
 .acr-page .acr-shell.acr-closing > .acr-prose p { text-wrap: balance; }
 .acr-page .acr-closing .acr-tool-link { margin-top: 4px; }
