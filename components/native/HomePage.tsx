@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Faq } from "@/components/Layout";
 import dynamic from "next/dynamic";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -138,6 +139,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         title: string; original: string; excerpt: string; question: string; answer: string;
       } }>;
       items?: Array<Inline>;
+      faq?: Array<{ question: string; answer: string }>;
       table?: {
         caption: string;
         columns: string[];
@@ -165,16 +167,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="acr-tool-area" id="tool">
             <ContractReader strings={DEFAULT_UI_STRINGS} />
           </div>
-        </div>
-
-        <div className="acr-shell acr-home-explain">
-          <p className="acr-hero-text">{inline(c.heroText, "hero")}</p>
-          <p className="acr-hero-link">
-            New to renewal wording?{" "}
-            <a href="/guides/auto-renewal-clause/">auto-renewal clause</a> explained, step by step.
-            <br />
-            See the <a href="/#faq">full FAQ</a> and the <a href="/pricing/">plans page</a> for more detail.
-          </p>
         </div>
 
         <div id="how-it-works" className="acr-shell acr-row acr-row--steps">
@@ -316,8 +308,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <SectionProse title={section("faq")?.title} body={section("faq")?.body ?? ""} />
           </div>
           <div className="acr-col acr-col--faq">
+            <Faq
+              items={(section("faq")?.faq ?? []).map((f: { question: string; answer: string }, i: number) => ({
+                question: f.question,
+                answer: f.answer,
+                key: `home-faq-${i}`,
+              }))}
+            />
             <p className="acr-faq-cta">
-              <a href="/#faq">See all frequently asked questions</a>
+              More questions? The <a href="/pricing/">pricing page</a> has the full list.
             </p>
           </div>
         </div>
