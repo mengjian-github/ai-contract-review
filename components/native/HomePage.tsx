@@ -162,6 +162,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <p className="acr-hero-text">
             Check dates, fees and renewal terms in an English contract.
           </p>
+          <p className="acr-hero-link">
+            <a href="#tool">Review a contract now</a>
+          </p>
         </div>
         <div className="acr-shell acr-tool-band">
           <div className="acr-tool-area" id="tool">
