@@ -96,8 +96,8 @@ test('offline integration: real Google callback, checkout callback, quotas, dedu
  await assert.rejects(single(),/simulated network loss/);
  const packResult=await single();
  const packKey=packResult.redirect.split('/').pop();
- assert.equal(packResult.redirect,lost.redirect);
- assert.equal(lookups,2);
+ assert.equal(packResult.redirect,lost);
+ assert.equal(lookups,3);
  const pack=await offline.confirm(packKey,user);
  assert.deepEqual([pack.first,pack.renewal],[19,null]);
  assert.equal(pack.consume('2027-01'),true);

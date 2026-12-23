@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { DEFAULT_UI_STRINGS } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 function Mark({ size = 32 }: { size?: number }) {
   return (
@@ -47,6 +48,9 @@ export function SiteHeader({ config, route = "/", currentPath }: { config: SiteC
             return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined}>{item.label}</a>;
           })}
         </nav>
+        <div className="ss-header-actions" data-shipsite-account>
+          <AccountArea />
+        </div>
         <button className="acr-menu-button" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? DEFAULT_UI_STRINGS.menuClose : DEFAULT_UI_STRINGS.menuOpen} onClick={() => setOpen((value) => !value)}>
           <span>{open ? "Close" : "Menu"}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={open ? "M4 4l12 12M16 4L4 16" : "M3 5h14M3 10h14M3 15h14"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -56,6 +60,9 @@ export function SiteHeader({ config, route = "/", currentPath }: { config: SiteC
         <div className="acr-mobile-menu" id="site-menu">
           <nav className="acr-shell" aria-label="Mobile navigation">
             {config.nav.map((item) => <a key={item.href} href={item.href} aria-current={activeFor(item.href) ? "page" : undefined}>{item.label}</a>)}
+            <div className="ss-header-actions" data-shipsite-account>
+              <AccountArea layout="list" />
+            </div>
           </nav>
         </div>
       )}
