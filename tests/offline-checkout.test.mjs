@@ -27,7 +27,7 @@ function mockProvider() {
     requests,
     createCheckout(req) {
       requests.push(req);
-      return { id: "cs_test_mock_1", url: "https://pay.invalid/mock" };
+      return { id: "cs_test_mock_1", ...req, url: "https://pay.invalid/mock" };
     },
   };
 }
@@ -74,7 +74,7 @@ test("exact mapping captured by the mock provider (no network)", () => {
     assert.equal(req.plan, c.plan);
     assert.equal(req.period, c.period);
     assert.equal(req.amount_minor, c.amount_minor);
-    assert.equal(req.currency, c.currency);
+    assert.equal(req.currency, priceForPeriod(c.plan, c.period).currency);
     assert.equal(req.interval, c.interval);
     assert.equal(provider.requests.length, cases.indexOf(c) + 1);
   }

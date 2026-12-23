@@ -5,7 +5,8 @@
 //   1. OWNER_RELAY_SECRET must be a real secret (no default, no fallback).
 //      Without it the route answers 501 and applies nothing.
 //   2. Stripe-Signature must be fresh (5-minute tolerance, the tolerance
-//      Stripe itself uses) and match HMAC-SHA256(t=<t>,<rawBody>) with every
+//      Stripe itself uses) and match HMAC-SHA256 over "<seconds>.<rawBody>"
+//      (the timestamp, a dot, then the raw UTF-8 body), with every
 //      candidate signature compared in constant time.
 //   3. Only then is the payload read: a shipsite.relay.probe is answered
 //      204 with X-Shipsite-Relay-Host only when its project and host are
@@ -65,6 +66,8 @@ export function parseSignatureHeader(header) {
     const value = part.slice(eq + 1).trim();
     if (key === "t" && !("t" in found)) found.t = value;
     else if (key === "v1") (found.v1 ??= []).push(value);
+    else if (key === "host" && !("host" in found)) found.host = value;
+    else if (key === "project" && !("project" in found)) found.project = value;
   }
   const timestampRaw = Number(found.t);
   const signatures = Array.isArray(found.v1) ? found.v1.filter(safeString) : [];
@@ -86,7 +89,7 @@ export function verifyRelaySignature({ header, rawBody, secret, nowMs = Date.now
   if (typeof rawBody !== "string" || rawBody.length === 0 || rawBody.length > RAW_BODY_LIMIT) return false;
   const parsed = parseSignatureHeader(header);
   if (!parsed || !isFreshTimestamp(parsed.timestampRaw, nowMs)) return false;
-  const signedPayload = `t=${parsed.timestampRaw},${rawBody}`;
+  const signedPayload = `${parsed.timestampRaw}.${rawBody}`;
   const expected = hmacHex(secret, signedPayload);
   for (const candidate of parsed.signatures) {
     if (equalHex(candidate, expected)) return true;
@@ -105,10 +108,11 @@ function projectOf(env) {
 // A probe carries no provider order and no business data; it is answered
 // only when both the project and the host match exactly this site's.
 function probeAnswer(payload, projectId) {
-  const object = payload?.data?.object;
-  const metadata = object?.metadata ?? {};
-  const probeProject = typeof payload?.project_id === "string" ? payload.project_id : (typeof metadata.shipsite_project_id === "string" ? metadata.shipsite_project_id : "");
-  const probeHost = typeof payload?.host === "string" ? payload.host : (typeof metadata.host === "string" ? metadata.host : "");
+  // The probe's own fields are the only input. A missing field never falls
+  // back to this Worker's configuration: it is compared as "" and mismatches.
+  const probeProject = typeof payload?.project === "string" ? payload.project : "";
+  const probeHost = typeof payload?.host === "string" ? payload.host : "";
+  if (!probeProject || !probeHost) return null;
   if (probeProject !== RELAY_PROJECT_ID || probeProject !== projectId || probeHost !== RELAY_HOST) return null;
   return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": RELAY_HOST, "cache-control": "no-store" } });
 }
@@ -300,6 +304,13 @@ export async function handleRelay(request, env) {
 
   const type = typeof payload?.type === "string" ? payload.type : "";
 
+  // A real event must name itself; without an id nothing can be applied or
+  // deduplicated. Checked before any order lookup so a headless body never
+  // reaches fulfillment.
+  if (type !== RELAY_PROBE_EVENT && (!safeString(payload?.id) || typeof payload?.type !== "string")) {
+    return json(400, { ok: false, error: "event_id_required" });
+  }
+
   // 3. Probe: after verification only, exact project + host, no data touched.
   if (type === RELAY_PROBE_EVENT) {
     const answer = probeAnswer(payload, projectId);
@@ -323,8 +334,14 @@ export async function handleRelay(request, env) {
     return json(200, { ok: true, received: true, applied: false, reason: mismatch ?? "no_order" });
   }
 
-  const object = payload?.data?.object ?? {};
+  // Every real event must carry its provider event id; a body without one is
+  // rejected before it can reach fulfillment.
+  const event = payload && typeof payload === "object" ? payload : null;
+  if (!event || !safeString(event.id) || typeof event.type !== "string") {
+    return json(400, { ok: false, error: "event_id_required" });
+  }
 
+  const object = payload?.data?.object ?? {};
   // Purchaser, plan, currency and amount must all match the durable order.
   if (!purchaserMatches(order, object)) {
     return json(200, { ok: true, received: true, applied: false, reason: "purchaser_mismatch" });
