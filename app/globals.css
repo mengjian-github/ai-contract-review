@@ -601,6 +601,7 @@ body { margin: 0; }
 #plans .ss-plan p { margin: 0; font-size: 15px; line-height: 1.58; }
 #plans .ss-plan .ss-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; line-height: 1.15; }
 #plans .ss-plan-amount { font-size: clamp(34px,3vw,44px); font-weight: 650; letter-spacing: -.035em; color: var(--accent); }
+#plans .ss-plan-was { font-size: 17px; font-weight: 500; color: var(--muted, #4c5560); text-decoration: line-through; }
 #plans .ss-plan-period { font-size: 14px; font-weight: 500; color: inherit; }
 #plans .ss-plan .plan-terms { min-height: 4.25em; padding-bottom: 12px; font-size: 14px; font-weight: 600; }
 #plans .ss-plan .plan-terms::first-letter { text-transform: uppercase; }

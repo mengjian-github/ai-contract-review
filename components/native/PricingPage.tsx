@@ -50,7 +50,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <h3>{plus ? "Plus" : item.title}</h3>
                     <p className="ss-plan-price">
                       <span className="ss-plan-amount">{amount}</span>
-                      <span className="ss-plan-period">{period ? "/ " + period : item.period}</span>
+                      {plus && !yearly && <s className="ss-plan-was">$12/month</s>}
+                      <span className="ss-plan-period">{period ? "/ " + period : plus ? undefined : item.period}</span>
                     </p>
                     <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
                     <p>{inline(item.body, "plan-" + item.title)}</p>
