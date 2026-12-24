@@ -188,6 +188,9 @@ function planMatches(order, object, kind) {
   const meta = { ...(object.metadata ?? {}), ...(object.subscription_details?.metadata ?? object.plan?.metadata ?? {}) };
   const stampPlan = typeof meta.shipsite_plan === "string" ? meta.shipsite_plan : "";
   if (stampPlan && stampPlan !== order.plan_id) return false;
+  // Tier stamp, when the event carries one, must be this project's order's tier.
+  const stampTier = typeof meta.shipsite_tier_id === "string" ? meta.shipsite_tier_id : "";
+  if (stampTier && order.tier_id && stampTier !== order.tier_id) return false;
   const plan = PRICING_PLANS[order.plan_id];
   if (!plan) return false;
   if (kind === "purchase" || kind === "renewal") {

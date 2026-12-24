@@ -8,7 +8,8 @@ import pricing from '../content/pricing.json' with {type:'json'};
 
 const origin='https://offline-preview.invalid';
 const db=new DatabaseSync(':memory:');
-db.exec(readFileSync(new URL('../migrations/0005_google_flows.sql',import.meta.url),'utf8'));
+for(const f of ['0005_google_flows.sql','0008_plan_grants.sql','0009_shipsite_sessions_hash.sql'])
+ db.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
 const env={NEXT_PUBLIC_SITE_URL:origin,SHIPSITE_ENVIRONMENT:'preview',SHIPSITE_PROJECT_ID:'offline-preview-project',GOOGLE_CLIENT_ID:'offline-fixture',GOOGLE_CLIENT_SECRET:'offline-fixture',DB:{prepare(sql){return{bind(...args){const q=db.prepare(sql);return{run:()=>q.run(...args),first:()=>q.get(...args)}}}},batch:q=>q.map(x=>x.run())},ASSETS:{fetch:()=>new Response(null,{status:404})}};
 const api=(path,options={})=>worker.fetch(new Request(origin+path,options),env,{});
 const cookieOf=r=>r.headers.getSetCookie().map(x=>x.split(';')[0]).join('; ');
@@ -42,19 +43,32 @@ test('offline integration: real Google callback, checkout callback, quotas, dedu
   return me.status===200?(await me.json()).user:null;
  });
  const signedOut=await(await offline.handle(new Request(origin+'/api/pay/checkout?product=plus',{headers:{'X-Shipsite-Checkout':'inline-v1','Idempotency-Key':crypto.randomUUID()}}))).json();
- const start=await api(new URL(signedOut.redirect).pathname+new URL(signedOut.redirect).search);
- const destination=start.headers.get('location');
- assert.ok(destination,`Google start returned ${start.status}: ${await start.text()}`);
- const auth=new URL(destination);
- assert.equal(auth.origin,'https://accounts.google.com');
- const now=Math.floor(Date.now()/1000),claims={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,sub:'offline-subject',email:'fixture@example.org',email_verified:'true',nonce:auth.searchParams.get('nonce'),iat:String(now),exp:String(now+300)};
- t.mock.method(globalThis,'fetch',async url=>{
-  if(String(url).startsWith('https://oauth2.googleapis.com/tokeninfo'))return Response.json(claims);
-  assert.equal(String(url),'https://oauth2.googleapis.com/token');return Response.json({id_token:'offline-fixture-token'});
- });
- const callback=await api('/api/auth/google/callback?code=offline&state='+auth.searchParams.get('state'),{headers:{cookie:cookieOf(start)}});
- assert.equal(callback.status,302);assert.equal(callback.headers.get('location'),origin+'/pricing/');
- cookie=cookieOf(callback);user=(await(await api('/api/auth/me',{headers:{cookie}})).json()).user;
+ // No direct Google provider is configured offline: the site's own start route
+ // must answer sign_in_unavailable (409 JSON) and never create a session.
+ const start=await api(new URL(signedOut.redirect).pathname+new URL(signedOut.redirect).search,{headers:{accept:'application/json'}});
+ assert.equal(start.status,409);
+ assert.deepEqual(await start.json(),{ok:false,error:'sign_in_unavailable'});
+ assert.equal(start.headers.getSetCookie().some(c=>c.startsWith('shipsite_session=')),false);
+ // A standard auth-module session row (token_hash = hex SHA-256 of the token)
+ // must make /api/auth/me return the user and /api/auth/logout revoke it.
+ const token='offline-session-token',hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+ db.prepare('INSERT INTO shipsite_sessions (id,token_hash,user_sub,user_email,expires_at) VALUES (?,?,?,?,?)').run('sess-offline-fixture',hex,'offline-subject','fixture@example.org',new Date(Date.now()+864e5).toISOString());
+ cookie='shipsite_session='+token;
+ const me=await api('/api/auth/me',{headers:{cookie}});
+ assert.equal(me.status,200);
+ const meBody=await me.json();
+ user=meBody.user;
+ assert.match(user.email,/example\.org/);
+ assert.deepEqual(meBody,{signedIn:true,user:{email:'fixture@example.org',name:null,picture:null},plan:'free',subscription:false});
+ user=meBody.user;
+ const logout=await api('/api/auth/logout',{method:'POST',headers:{cookie,accept:'application/json',Origin:origin}});
+ assert.equal(logout.status,200);
+ assert.deepEqual(await logout.json(),{ok:true});
+ assert.equal((await api('/api/auth/me',{headers:{cookie}})).status,401);
+ // A fresh session for the checkout part: the old token was revoked above.
+ const token2='offline-session-token-2',hex2=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token2)))).map(b=>b.toString(16).padStart(2,'0')).join('');
+ db.prepare('INSERT INTO shipsite_sessions (id,token_hash,user_sub,user_email,expires_at) VALUES (?,?,?,?,?)').run('sess-offline-fixture-2',hex2,'offline-subject','fixture@example.org',new Date(Date.now()+864e5).toISOString());
+ cookie='shipsite_session='+token2;
  let drop=false,lost;
  function submission(tier){
   return intent(async key=>{
@@ -96,8 +110,8 @@ test('offline integration: real Google callback, checkout callback, quotas, dedu
  await assert.rejects(single(),/simulated network loss/);
  const packResult=await single();
  const packKey=packResult.redirect.split('/').pop();
- assert.equal(packResult.redirect,lost.redirect);
- assert.equal(lookups,2);
+ assert.equal(packResult.redirect,lost);
+ assert.equal(lookups,3); // one lookup per provider attempt: monthly, annual retry after drop, pack retry after drop
  const pack=await offline.confirm(packKey,user);
  assert.deepEqual([pack.first,pack.renewal],[19,null]);
  assert.equal(pack.consume('2027-01'),true);

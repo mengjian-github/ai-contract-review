@@ -215,7 +215,20 @@ export function checkoutMetadata({ projectId, planId, orderId, accountId = null 
   return {
     shipsite_project_id: projectId,
     shipsite_plan: planId,
+    shipsite_tier_id: planId,
+    order_id: orderId,
     shipsite_order_id: orderId,
     ...(accountId ? { shipsite_account_id: accountId } : {}),
   };
+}
+
+// Where the stamp rides on a Stripe Checkout Session: subscriptions carry it
+// under subscription_data (it reaches the created Subscription), one-off
+// payments under payment_intent_data (it reaches the PaymentIntent), and the
+// session itself always under metadata.
+export function stripeMetadataPlacement({ mode, metadata }) {
+  const base = { metadata };
+  if (mode === "subscription") return { ...base, subscription_data: { metadata } };
+  if (mode === "payment") return { ...base, payment_intent_data: { metadata } };
+  return base;
 }

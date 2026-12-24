@@ -6,6 +6,7 @@ import {
   priceForPeriod,
   agreedAmountMinor,
   checkoutMetadata,
+  stripeMetadataPlacement,
 } from "../backend/pay-fulfill.mjs";
 
 const plan = JSON.parse(readFileSync(new URL("../.shipsite/plan/offline-checkout.json", import.meta.url), "utf8"));
@@ -45,13 +46,16 @@ function mapPlanToRequest(provider, planId, period, { intro = false } = {}) {
   if (!price) throw new Error("missing_price");
   const amount = agreedAmountMinor(planId, { intro });
   if (amount == null) throw new Error("missing_price");
+  const metadata = checkoutMetadata({ projectId: PROJECT, planId, orderId: `ord_test_${planId}` });
+  const mode = price.interval === "one-time" ? "payment" : "subscription";
   return provider.createCheckout({
     plan: planId,
     period,
     amount_minor: amount,
     currency: price.currency,
     interval: PRICING_PLANS[planId].period,
-    metadata: checkoutMetadata({ projectId: PROJECT, planId, orderId: `ord_test_${planId}` }),
+    mode,
+    ...stripeMetadataPlacement({ mode, metadata }),
   });
 }
 
@@ -77,6 +81,21 @@ test("exact mapping captured by the mock provider (no network)", () => {
     assert.equal(req.currency, priceForPeriod(c.plan, c.period).currency);
     assert.equal(req.interval, c.interval);
     assert.equal(provider.requests.length, cases.indexOf(c) + 1);
+    const md = {
+      shipsite_project_id: PROJECT,
+      shipsite_plan: c.plan,
+      shipsite_tier_id: c.plan,
+      order_id: `ord_test_${c.plan}`,
+      shipsite_order_id: `ord_test_${c.plan}`,
+    };
+    assert.deepEqual(req.metadata, md, "session metadata carries the project, order and tier stamp");
+    if (req.mode === "subscription") {
+      assert.deepEqual(req.subscription_data?.metadata, md, "subscription carries the same stamp");
+      assert.equal(req.payment_intent_data, undefined, "no payment_intent_data on a subscription");
+    } else {
+      assert.deepEqual(req.payment_intent_data?.metadata, md, "one-off payment carries the same stamp");
+      assert.equal(req.subscription_data, undefined, "no subscription_data on a one-off payment");
+    }
   }
   assert.equal(provider.requests.length, cases.length);
 });

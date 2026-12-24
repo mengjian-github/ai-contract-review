@@ -62,6 +62,16 @@ export async function auth(request, env, path) {
          ORDER BY granted_at DESC LIMIT 1`).bind(...digests, now).first() : null;
       return json(200, { signedIn:true, user, plan: grant?.plan_id ?? 'free', subscription: Boolean(grant) });
     }
+    if (path === '/api/auth/config' || path === '/api/auth/google/start' || path === '/api/auth/google/callback') {
+      // Reached only when the platform sign-in module returned null (no
+      // configured provider): never a dead link. Browsers are sent home,
+      // clients get a JSON 409. A failed callback never creates a session.
+      if (request.headers.get('Accept')?.includes('text/html') && !request.headers.has('X-Requested-With')) {
+        headers.set('Location', url.origin + '/');
+        return new Response(null, {status:303, headers});
+      }
+      return fail(409,'sign_in_unavailable');
+    }
     return fail(404,'not_found');
   } catch {
     return fail(503,'authentication_unavailable');

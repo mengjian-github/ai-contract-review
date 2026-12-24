@@ -1,3 +1,11 @@
+// Offline fixtures for the sign-in and session routes (no network, no broker).
+// lib/shipsite-auth.mjs owns the Google flow when the platform bridge is
+// bound; without a provider it returns null and the site's own routes answer:
+//   - /api/auth/google/* and /api/auth/config are never a dead link
+//     (303 home for a browser, JSON 409 for a client), and a failed callback
+//     never creates a session row;
+//   - /api/auth/me and /api/auth/logout read the standard shipsite_sessions
+//     table (token_hash = lower-case hex SHA-256 of the cookie token).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -5,58 +13,79 @@ import { readFileSync } from 'node:fs';
 import worker from '../worker.mjs';
 
 const origin = 'https://aicontractreview.net';
-const callback = origin + '/api/auth/google/callback';
 const db = new DatabaseSync(':memory:');
-db.exec(readFileSync(new URL('../migrations/0005_google_flows.sql',import.meta.url),'utf8'));
-const env = {NEXT_PUBLIC_SITE_URL:origin,SHIPSITE_ENVIRONMENT:'production', GOOGLE_CLIENT_ID:'offline',GOOGLE_CLIENT_SECRET:'offline',
-  DB:{prepare(sql){return {bind(...args){const stmt=db.prepare(sql);return {run:()=>stmt.run(...args),first:()=>stmt.get(...args)}}}},batch:queries=>queries.map(q=>q.run())},
+for (const f of ['0005_google_flows.sql','0008_plan_grants.sql','0009_shipsite_sessions_hash.sql'])
+  db.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));
+const env = {NEXT_PUBLIC_SITE_URL:origin,SHIPSITE_ENVIRONMENT:'production',
+  SHIPSITE_PROJECT_ID:'prj_test',
+  DB:{prepare(sql){const st=db.prepare(sql);return {
+    bind:(...a)=>({
+      run:()=>{st.run(...a);return {success:true}},
+      first:()=>st.get(...a) ?? null,
+      all:()=>({results:st.all(...a)})})}},
+    batch:q=>q.map(x=>x.run())},
   ASSETS:{fetch:()=>Response.json({})}};
-const call = (path,cookie='',method='GET') => worker.fetch(new Request(origin+'/api/auth/'+path,{method,headers:{cookie,origin}}),env,{});
-const cookies = r => r.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');
+const call = (path,{cookie='',method='GET',browser=false}={}) =>
+  worker.fetch(new Request(origin+path,{method,headers:{
+    ...(cookie?{cookie}:{}) , origin,
+    ...(browser?{accept:'text/html'}:{'x-requested-with':'fetch'})}}),env,{});
+const hex = async v => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))).map(b=>b.toString(16).padStart(2,'0')).join('');
 
-test('Google start, state and PKCE, verified subject, persistent session and logout',async t=>{
-  let claims, challenge, exchanges=0;
-  // Google's tokeninfo endpoint (approved oauth2.googleapis.com) verifies the ID token's
-  // signature and expiry, then returns the claims; the Worker enforces iss/aud/nonce/email.
-  t.mock.method(globalThis,'fetch',async (url,options)=>{
-    const u=String(url);
-    if(u.startsWith('https://oauth2.googleapis.com/tokeninfo')) {
-      const now=Math.floor(Date.now()/1000);
-      return Response.json({...claims, email_verified:String(claims.email_verified), iat:String(now), exp:String(now+300)});
-    }
-    assert.equal(u,'https://oauth2.googleapis.com/token');
-    exchanges++;
-    assert.equal(options.body.get('redirect_uri'),callback);
-    assert.equal(Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(options.body.get('code_verifier')))).toString('base64url'),challenge);
-    return Response.json({id_token:'offline.id.token'});
-  });
-  async function begin(overrides={}) {
-    const start=await call('google/start?returnTo=//other.example');
-    assert.equal(start.status,302);
-    const location=new URL(start.headers.get('location'));
-    assert.equal(location.origin,'https://accounts.google.com');
-    const q=location.searchParams;
-    assert.equal(q.get('redirect_uri'),callback);
-    assert.equal(q.get('code_challenge_method'),'S256');
-    challenge=q.get('code_challenge');
-    assert.match(challenge,/^[A-Za-z0-9_-]{43}$/);
-    claims={iss:'https://accounts.google.com',aud:'offline',sub:'123',email:'visitor@example.org',email_verified:true,nonce:q.get('nonce'),...overrides};
-    return (state=q.get('state'))=>call('google/callback?code=abc&state='+state,cookies(start));
+test('without a configured provider, sign-in is unavailable, never a dead link or a session',async()=>{
+  const rows=()=>db.prepare('select count(*) n from shipsite_sessions').get().n;
+  const browser=await call('/api/auth/google/start?returnTo=/',{browser:true});
+  assert.equal(browser.status,303);
+  assert.equal(browser.headers.get('location'),origin+'/');
+  const client=await call('/api/auth/google/start?returnTo=/');
+  assert.equal(client.status,409);
+  assert.equal((await client.json()).error,'sign_in_unavailable');
+  for(const path of ['/api/auth/google/callback?code=abc&state=x','/api/auth/config']) {
+    const r=await call(path);
+    assert.ok([303,409].includes(r.status),path);
+    const b=await call(path,{browser:true});
+    assert.equal(b.status,303);
   }
-  assert.equal((await (await begin())('wrong')).status,400);
-  assert.equal(exchanges,0);
-  for(const changes of [{iss:'other'},{aud:'other'},{email_verified:false},{nonce:'wrong'},{sub:''}]) {
-    assert.equal((await (await begin(changes))()).status,401);
-  }
-  assert.equal(db.prepare('select count(*) n from shipsite_users').get().n,0);
-  const finish=await begin();
-  const result=await finish();
-  assert.equal(result.status,302);
-  assert.equal(result.headers.get('Location'),origin+'/');
-  assert.equal((await finish()).status,400);
-  const cookie=cookies(result);
-  for(const flag of ['Secure','HttpOnly','SameSite=Lax','Max-Age=2592000']) assert.ok(result.headers.get('set-cookie').includes(flag));
-  assert.equal((await (await call('me',cookie)).json()).user.email,claims.email);
-  assert.equal((await call('logout',cookie,'POST')).status,200);
-  assert.equal((await (await call('me',cookie)).json()).user,null);
+  assert.equal(rows(),0,'a failed or refused callback must not create a session');
+});
+
+test('a standard session row answers /api/auth/me and /api/auth/logout clears it',async()=>{
+  const token='offline-session-token';
+  await db.prepare(`insert into shipsite_sessions (id,token_hash,user_sub,user_email,expires_at)
+    values (?,?,?,?,?)`).run('sess-1',await hex(token),'sub-123','visitor@example.org',
+    new Date(Date.now()+86400e3).toISOString());
+  const me=await call('/api/auth/me',{cookie:'shipsite_session='+token});
+  assert.equal(me.status,200);
+  const body=await me.json();
+  assert.equal(body.signedIn,true);
+  assert.equal(body.user.email,'visitor@example.org');
+  assert.equal(body.plan,'free');
+  assert.equal(body.subscription,false);
+  // an expired row is signed out
+  await db.prepare("update shipsite_sessions set expires_at=? where id='sess-1'")
+    .run(new Date(Date.now()-1000).toISOString());
+  const stale=await call('/api/auth/me',{cookie:'shipsite_session='+token});
+  assert.equal(stale.status,401);
+  assert.equal((await stale.json()).signedIn,false);
+  // logout revokes the row and clears the cookies
+  await db.prepare("update shipsite_sessions set expires_at=? where id='sess-1'")
+    .run(new Date(Date.now()+86400e3).toISOString());
+  const out=await call('/api/auth/logout',{cookie:'shipsite_session='+token,method:'POST'});
+  assert.equal(out.status,200);
+  assert.ok((await out.json()).ok);
+  const names=out.headers.getSetCookie().map(c=>c.split('=')[0]);
+  assert.ok(names.includes('shipsite_session')&&names.includes('shipsite_session_hint'));
+  assert.equal(db.prepare('select count(*) n from shipsite_sessions').get().n,0);
+  const gone=await call('/api/auth/me',{cookie:'shipsite_session='+token});
+  assert.equal(gone.status,401);
+});
+
+test('a browser logout goes home with a 303 and clears the cookies',async()=>{
+  const token='offline-browser-token';
+  await db.prepare(`insert into shipsite_sessions (id,token_hash,user_sub,user_email,expires_at)
+    values (?,?,?,?,?)`).run('sess-2',await hex(token),'sub-123','visitor@example.org',
+    new Date(Date.now()+86400e3).toISOString());
+  const out=await call('/api/auth/logout',{cookie:'shipsite_session='+token,method:'POST',browser:true});
+  assert.equal(out.status,303);
+  assert.equal(out.headers.get('location'),origin+'/');
+  assert.equal(db.prepare('select count(*) n from shipsite_sessions').get().n,0);
 });
