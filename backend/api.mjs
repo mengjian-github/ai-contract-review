@@ -1,5 +1,6 @@
 import { auth } from './google.mjs';
-import { handleRelay } from './pay-relay.mjs';
+import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
+import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
 // The local reader stays anonymous. No contract text is stored.
@@ -72,7 +73,26 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/status") return json(200, { keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
   if (path === "/api/pay/checkout" || path === "/api/pay/portal")
     return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
-  if (path === "/api/pay/webhook") return json(503, { ok: false, error: "payment_not_connected" });
+  // Direct Stripe webhook: verify the endpoint secret first, then hand the
+  // verified event to the same shared fulfillment the signed relay uses
+  // (dedupe by Stripe event id and order lives in fulfillStripeEvent).
+  if (path === "/api/pay/webhook") {
+    const secret = env.STRIPE_WEBHOOK_SECRET;
+    if (!secret) return json(503, { ok: false, error: "missing_webhook_secret", detail: "No Stripe webhook secret is configured yet." });
+    const raw = await request.text();
+    const verdict = verifyStripeWebhookSignature({ raw, signatureHeader: request.headers.get("stripe-signature"), secret });
+    if (!verdict.ok) return json(400, { ok: false, error: verdict.code });
+    let event;
+    try { event = JSON.parse(raw); } catch { return json(400, { ok: false, error: "bad_request", detail: "Expected a Stripe event JSON body." }); }
+    try {
+      const result = await fulfillStripeEvent(event, env);
+      if (!result) return json(400, { ok: false, error: "event_not_applicable", detail: "Event carries no recognizable order or plan." });
+      return json(200, result);
+    } catch (err) {
+      console.error("webhook fulfillment failed:", err?.message ?? err);
+      return json(500, { ok: false, error: "webhook_apply_failed" });
+    }
+  }
   // The relay is verified server-side (signature over the raw body with
   // OWNER_RELAY_SECRET) and fails closed without it; it never grants from a
   // redirect. See backend/pay-relay.mjs.

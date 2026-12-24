@@ -1,6 +1,9 @@
 // The site's own API: sign-in config, payments, deep reviews and the
 // contact form (backend/api.mjs, D1-bound).
 import { handleApi } from "./backend/api.mjs";
+import { fulfillStripeEvent } from "./backend/pay-relay.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -227,6 +230,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform auth + relay mounts: before every other handler, including the
+    // site's own /api dispatch. Each returns null for routes it does not own
+    // (including /api/auth/me, /api/auth/logout and /api/pay/webhook).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env);
       return previewHeaders(request, apiResponse, env);

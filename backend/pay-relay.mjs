@@ -320,54 +320,77 @@ export async function handleRelay(request, env) {
 
   if (!env.DB) return json(503, { ok: false, error: "storage_not_connected" });
 
+  // Verification, the project stamp and the probe are relay-specific: they
+  // stay here. Fulfillment itself is shared with the direct Stripe webhook.
+  let result;
+  try {
+    result = await fulfillStripeEvent(payload, env);
+  } catch (err) {
+    // Storage failed after a good signature: report it, apply nothing more.
+    return json(500, { ok: false, error: "relay_apply_failed", detail: String(err?.message ?? err).slice(0, 200) });
+  }
+  if (!result) return json(400, { ok: false, error: "event_id_required" });
+  return json(200, { ok: true, received: true, applied: result.applied, reason: result.reason ?? null });
+}
+
+/**
+ * Shared fulfillment for an ALREADY VERIFIED Stripe event: called by the
+ * direct /api/pay/webhook (verified against STRIPE_WEBHOOK_SECRET) and by the
+ * signed relay via handleShipsiteRelay. No signature or relay-secret check
+ * lives here — the caller verifies first. Returns
+ * { received: true, applied, reason } only after the DB writes commit,
+ * null when the caller passed something unfulfillable, and throws on
+ * storage failure. Deduplication (Stripe event id + order/business effect)
+ * is shared across both entry points through the same tables.
+ */
+export async function fulfillStripeEvent(event, env) {
+  const payload = event && typeof event === "object" ? event : null;
+  const type = typeof payload?.type === "string" ? payload.type : "";
+  const projectId = projectOf(env);
+  // A fulfiller on a Worker without this site's project stamp, or carrying a
+  // different one, cannot be told apart from a misrouted event: fail closed.
+  if (!projectId || projectId !== RELAY_PROJECT_ID) return null;
+  // Probe events are answered by their own relay path, never fulfilled here.
+  if (type === RELAY_PROBE_EVENT) return null;
+  // Every real event must carry its provider event id; a body without one is
+  // rejected before it can reach fulfillment.
+  if (!payload || !safeString(payload.id) || typeof payload.type !== "string") return null;
+  if (!env.DB) return null;
+
   const kind = eventKind(type);
   if (!kind) {
-    // Valid signature, this project, but an event kind we do not act on:
-    // acknowledge with no side effects (a valid signature proves the
-    // account only).
-    return json(200, { ok: true, received: true, applied: false, reason: "unhandled_event" });
+    // An event kind we do not act on: acknowledge with no side effects.
+    return { received: true, applied: false, reason: "unhandled_event" };
   }
 
   const { order, mismatch } = await loadOrderForEvent(env, { type, payload, projectId });
   if (mismatch || !order) {
     // Unrelated or conflicting notification: acknowledge without effects.
-    return json(200, { ok: true, received: true, applied: false, reason: mismatch ?? "no_order" });
-  }
-
-  // Every real event must carry its provider event id; a body without one is
-  // rejected before it can reach fulfillment.
-  const event = payload && typeof payload === "object" ? payload : null;
-  if (!event || !safeString(event.id) || typeof event.type !== "string") {
-    return json(400, { ok: false, error: "event_id_required" });
+    return { received: true, applied: false, reason: mismatch ?? "no_order" };
   }
 
   const object = payload?.data?.object ?? {};
   // Purchaser, plan, currency and amount must all match the durable order.
   if (!purchaserMatches(order, object)) {
-    return json(200, { ok: true, received: true, applied: false, reason: "purchaser_mismatch" });
+    return { received: true, applied: false, reason: "purchaser_mismatch" };
   }
   if (!planMatches(order, object, kind)) {
-    return json(200, { ok: true, received: true, applied: false, reason: "plan_mismatch" });
+    return { received: true, applied: false, reason: "plan_mismatch" };
   }
   const amountMinor = asNumber(object.amount_paid ?? object.amount ?? object.amount_refunded ?? null);
   if (!amountMatches(order, amountMinor, kind)) {
-    return json(200, { ok: true, received: true, applied: false, reason: "amount_mismatch" });
+    return { received: true, applied: false, reason: "amount_mismatch" };
   }
 
   // Paid renewals only: an invoice that is not paid grants nothing.
   if (kind === "renewal" && object.paid !== true && object.status !== "paid") {
-    return json(200, { ok: true, received: true, applied: false, reason: "invoice_unpaid" });
+    return { received: true, applied: false, reason: "invoice_unpaid" };
   }
 
   const refundId = typeof object.refunds?.data?.[0]?.id === "string" ? object.refunds.data[0].id
     : (typeof object.latest_refund === "string" ? object.latest_refund : (safeString(object.refund) ? object.refund : ""));
 
-  try {
-    const result = await applyOnce(env, { order, kind, refundId, amountMinor, event });
-    await recordNotification(env, { payload, projectId, order, kind, planId: order.plan_id, amountMinor });
-    return json(200, { ok: true, received: true, applied: result.applied, reason: result.reason ?? null });
-  } catch (err) {
-    // Storage failed after a good signature: report it, apply nothing more.
-    return json(500, { ok: false, error: "relay_apply_failed", detail: String(err?.message ?? err).slice(0, 200) });
-  }
+  const result = await applyOnce(env, { order, kind, refundId, amountMinor, event });
+  await recordNotification(env, { payload, projectId, order, kind, planId: order.plan_id, amountMinor });
+  return { received: true, applied: result.applied, reason: result.reason ?? null };
 }
