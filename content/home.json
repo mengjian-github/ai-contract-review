@@ -32,7 +32,7 @@
         },
         {
           "title": "See the clauses that decide money and exit",
-          "body": "Contract clause extraction runs locally as a rule-based pass over the text: payment amounts and obligations, key dates, auto-renewal clauses, and termination clauses. Every finding comes with a source excerpt, the exact words from your document, so you can verify each one against the original."
+          "body": "Every finding comes from a rule-based pass over the text on your device, not a guess, and it links back to the exact words from your document so you can verify each one against the original."
         },
         {
           "title": "Compare two versions",
