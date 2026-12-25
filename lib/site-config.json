@@ -78,7 +78,7 @@
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact AI Contract Review",
-      "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question — through the form on this page.",
+      "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question, through the form on this page.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",

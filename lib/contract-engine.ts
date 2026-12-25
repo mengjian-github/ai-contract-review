@@ -135,13 +135,13 @@ export function compareText(before: string, after: string): DiffRow[] {
 
 export function makeMarkdown(review: ReviewResult, diffs: DiffRow[]): string {
   const lines = [
-    "# AI Contract Review — local reading report",
+    "# AI Contract Review: local reading report",
     "",
     `Source: ${review.sourceName}`,
     `Words: ${review.wordCount.toLocaleString("en-US")}`,
     `Clauses found: ${review.excerpts.length}`,
     "",
-    "Rules-based reading aid only — not legal advice, not legal interpretation, not a signing recommendation.",
+    "Rules-based reading aid only: not legal advice, not legal interpretation, not a signing recommendation.",
     "",
     "## Clause excerpts",
     "",

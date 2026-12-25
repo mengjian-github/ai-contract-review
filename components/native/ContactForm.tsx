@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const STATUS =
-  "Thank you — your message is stored and we will reply to the address you gave.";
+  "Thank you. Your message is stored and we will reply to the address you gave.";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("");

@@ -60,7 +60,7 @@ function notFoundCopy(language: string): NotFoundCopy {
 // customer's site that would name the factory instead of the brand. Every
 // authored route overrides it through generateMetadata; this route has none.
 export const metadata = {
-  title: `${notFoundCopy(documentLanguage(siteConfig.language)).title} — ${siteConfig.brandName}`,
+  title: `${notFoundCopy(documentLanguage(siteConfig.language)).title}: ${siteConfig.brandName}`,
   description: notFoundCopy(documentLanguage(siteConfig.language)).body,
 };
 
@@ -74,7 +74,7 @@ export default function NotFound() {
     <html lang={language}>
       <head>
         <meta charSet="utf-8" />
-        <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
+        <title>{`${copy.title}: ${siteConfig.brandName}`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* A 404 is never indexable; links on it still are. */}
         <meta name="robots" content="noindex, follow" />

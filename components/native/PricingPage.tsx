@@ -126,7 +126,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <section className="acr-row acr-row--accent">
           <div className="acr-shell acr-inner acr-closing">
             <p>
-              Try the reader with your own contract first — it runs in your browser and stays free.
+              Try the reader with your own contract first. It runs in your browser and stays free.
             </p>
             <a className="acr-btn" href="/">
               Review my contract free

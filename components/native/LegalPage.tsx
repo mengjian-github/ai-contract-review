@@ -39,7 +39,7 @@ export default function LegalPage({
                   {s.items.map((it) => (
                     <li key={it.title ?? it.body}>
                       {it.title ? <strong>{it.title}</strong> : null}
-                      {it.title && it.body ? " — " : null}
+                      {it.title && it.body ? ": " : null}
                       {it.body ? inline(it.body, `${s.id}-it`) : null}
                     </li>
                   ))}

@@ -128,7 +128,7 @@
     {
       "id": "ai-deep-review",
       "title": "The optional AI deep review",
-      "body": "The free reader shows what a contract says; it does not explain what it means. That explanation is the paid add-on: an AI deep review that walks through your document in plain English, clause by clause. It runs in the cloud and starts only after you explicitly consent to uploading that document. You can buy it by the month or for one contract; the [plans page](/pricing/) has the prices."
+      "body": "The free reader shows what a contract says; it does not explain what it means. That explanation is the paid add-on: an AI deep review that walks through your document in plain English, clause by clause. Every AI contract review finding cites its source, the verbatim excerpt from your document that triggered it, so you can check the answer against the text before you trust it. It runs in the cloud and starts only after you explicitly consent to uploading that document. You can buy it by the month or for one contract; the [plans page](/pricing/) has the prices."
     },
     {
       "id": "faq",
