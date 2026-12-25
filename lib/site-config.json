@@ -222,6 +222,18 @@
       "navLabel": "Auto-renewal clause explained",
       "lastModified": "2026-12-17",
       "canonical": "/guides/auto-renewal-clause/"
+    },
+    {
+      "path": "/compare/best-ai-contract-review-software/",
+      "contentKey": "compare-best-ai-contract-review-software",
+      "role": "guide",
+      "title": "Best AI Contract Review Software: How to Choose",
+      "description": "Compare AI contract review software by clause extraction, document privacy, and workflow fit, and see when a free local reader is enough.",
+      "index": true,
+      "navLabel": "Compare AI contract review software",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-25",
+      "canonical": "/compare/best-ai-contract-review-software/"
     }
   ],
   "nav": [
@@ -1095,6 +1107,14 @@
         {
           "label": "Auto-renewal clause explained",
           "href": "/guides/auto-renewal-clause/"
+        },
+        {
+          "label": "Best AI contract review software",
+          "href": "/compare/best-ai-contract-review-software/"
+        },
+        {
+          "label": "Compare AI contract review software",
+          "href": "/compare/best-ai-contract-review-software/"
         },
         {
           "label": "Pricing",
