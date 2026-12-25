@@ -53,7 +53,7 @@ export const DEFAULT_UI_STRINGS = {
   resultTitle: "Your contract reading",
   resultSummary: "exact source excerpts found",
   resultCompareSummary: "sentence changes found",
-  notLegalAdvice: "A reading aid, not legal advice. Check each excerpt against the document; no risk score or sign/don’t-sign verdict is made.",
+  notLegalAdvice: "Not legal advice: a reading aid only. Check each excerpt against the document; no risk score or sign/don’t-sign verdict is made.",
   sourceTitle: "Exact source text",
   sourceOriginal: "Original",
   sourceRevised: "Revised",
