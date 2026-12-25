@@ -24,6 +24,8 @@ export default function GuidePage({ config, route }: NativeRouteProps) {
                 <h2 className="acr-h2">{s.title}</h2>
                 {s.body.split("\n\n").filter(p => p && !p.startsWith("<div itemscope")).map((p, i) => p.startsWith("> ") ? (
                   <blockquote className="acr-figure" key={i}>{p.slice(2)}</blockquote>
+                ) : p.startsWith("### ") ? (
+                  <h3 key={i}>{p.slice(4)}</h3>
                 ) : (
                   <p key={i} className="acr-prose__p">{inline(p, `${s.id}-${i}`)}</p>
                 ))}
