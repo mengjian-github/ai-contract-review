@@ -29,6 +29,18 @@ export default function GuidePage({ config, route }: NativeRouteProps) {
                 ) : (
                   <p key={i} className="acr-prose__p">{inline(p, `${s.id}-${i}`)}</p>
                 ))}
+                {s.id === "worked-example" ? (
+                  <figure className="acr-figure acr-timeline" aria-label="Timeline of the worked example: notice deadline May 31, 2027, 30 calendar days before the June 30, 2027 expiry">
+                    <div className="acr-timeline__track" aria-hidden="true">
+                      <span className="acr-timeline__node is-deadline"><strong>May 31, 2027</strong><small>Latest receipt date for notice</small></span>
+                      <span className="acr-timeline__link">
+                        <span className="acr-timeline__days">← 30 calendar days</span>
+                      </span>
+                      <span className="acr-timeline__node is-expiry"><strong>June 30, 2027</strong><small>Current term expires, then auto-renews</small></span>
+                    </div>
+                    <figcaption>Count back from expiry, not from the day you signed: May 31, 2027 is the latest receipt date under this teaching clause.</figcaption>
+                  </figure>
+                ) : null}
                 {s.items?.length ? (
                   <ol className="acr-steps">
                     {s.items.map(item => (
