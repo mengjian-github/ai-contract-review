@@ -161,13 +161,16 @@ async function loadOrderForEvent(env, { type, payload, projectId }) {
 
   // Mode: the relay only accepts live-mode notifications for real events.
   const mode = typeof payload?.livemode === "boolean" ? (payload.livemode ? "live" : "test") : (object.livemode === true ? "live" : null);
-  if (mode !== "live") return { mismatch: "mode" };
+  if (!mode) return { mismatch: "mode" };
 
   for (const candidate of eventOrderIds(payload, object)) {
     const order = await env.DB.prepare(
       "SELECT * FROM shipsite_orders WHERE project_id = ?1 AND (order_id = ?2 OR provider_checkout_id = ?2 OR provider_order_id = ?2) LIMIT 1",
     ).bind(projectId, candidate).first();
-    if (order) return { order, providerOrder: candidate };
+    // The event must speak of the order's own mode: a test event never
+    // fulfills a live order and the reverse (the preview has no live key,
+    // the production Worker no test one, so neither can be told apart).
+    if (order) return order.mode === mode ? { order, providerOrder: candidate } : { mismatch: "mode" };
   }
   return { mismatch: "order" };
 }
@@ -177,7 +180,8 @@ async function loadOrderForEvent(env, { type, payload, projectId }) {
 function purchaserMatches(order, object) {
   const accountId = object?.client_reference_id ?? object?.metadata?.shipsite_account_id ?? object?.subscription_details?.metadata?.shipsite_account_id ?? "";
   if (!safeString(accountId)) return false;
-  return sha256Hex(accountId) === order.purchaser_digest;
+  // purchaserDigestOf hashes "account:<id>"; the checkout saved that digest.
+  return sha256Hex(`account:${accountId}`) === order.purchaser_digest;
 }
 
 function sha256Hex(value) {
@@ -194,10 +198,14 @@ function planMatches(order, object, kind) {
   const plan = PRICING_PLANS[order.plan_id];
   if (!plan) return false;
   if (kind === "purchase" || kind === "renewal") {
-    // Amount and currency must match the approved price for this order's period.
-    const expected = priceForPeriod(plan, order.period);
-    if (!expected) return false;
-    return order.currency === expected.currency && order.amount_minor === expected.amount_minor;
+    // Amount and currency must match the approved price for this order's
+    // period. A first-period intro order is a purchase at the intro amount:
+    // the order itself is the record the buyer agreed to that price.
+    const expected = priceForPeriod(order.plan_id, order.period);
+    if (!expected || order.currency !== expected.currency) return false;
+    if (order.amount_minor === expected.amount_minor) return true;
+    const introMinor = plan.introUsd != null ? Math.round(plan.introUsd * 100) : null;
+    return kind === "purchase" && introMinor !== null && order.amount_minor === introMinor;
   }
   return true;
 }
@@ -207,6 +215,13 @@ function amountMatches(order, amountMinor, kind) {
   if (kind === "refund") {
     // A refund may cover part of the order; it must never exceed it.
     return amountMinor > 0 && amountMinor <= order.amount_minor;
+  }
+  if (kind === "renewal") {
+    // A renewal always charges the full price, even when the order opened on
+    // an intro amount: the intro is the first period only.
+    const plan = PRICING_PLANS[order.plan_id];
+    const expectedMinor = plan ? Math.round(plan.priceUsd * 100) : order.amount_minor;
+    return amountMinor === expectedMinor;
   }
   return amountMinor === order.amount_minor;
 }
@@ -227,11 +242,11 @@ async function applyOnce(env, { order, kind, refundId, amountMinor, event, note 
   }
 
   if (kind === "purchase") {
-    await grantPlan(env, { purchaserDigest: order.purchaser_digest, planId: order.plan_id, order: order.order_id, note: note ?? "relay purchase", periodEnd: null });
+    await grantPlan(env, { purchaserDigest: order.purchaser_digest, planId: order.plan_id, orderRef: order.order_id, note: note ?? "purchase", periodEnd: null });
     await env.DB.prepare("UPDATE shipsite_orders SET status = 'fulfilled', provider_order_id = COALESCE(provider_order_id, ?1), updated_at = ?2 WHERE order_id = ?3")
       .bind(order.provider_order_id || null, appliedAt, order.order_id).run();
   } else if (kind === "renewal") {
-    await grantPlan(env, { purchaserDigest: order.purchaser_digest, planId: order.plan_id, order: order.order_id, note: note ?? "renewal", periodEnd: null });
+    await grantPlan(env, { purchaserDigest: order.purchaser_digest, planId: order.plan_id, orderRef: order.order_id, note: note ?? "renewal", periodEnd: null });
     await env.DB.prepare("UPDATE shipsite_orders SET status = 'fulfilled', updated_at = ?1 WHERE order_id = ?2").bind(appliedAt, order.order_id).run();
   } else if (kind === "refund") {
     if (safeString(refundId)) {

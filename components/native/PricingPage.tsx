@@ -5,9 +5,15 @@ import inline from "./inline";
 
 type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
 
-// The paid tiers launch later: this build is free-first (site-config
-// freeFirstLaunch), so paid plan cards carry no checkout control today.
-const COMING_SOON = new Set(["Plus — Recommended", "Plus, yearly", "Single Review"]);
+// Paid tiers take checkout: each tier's own /api/pay/checkout link, with the
+// monthly and the yearly card both in the HTML (the Plans toggle switches
+// which set shows). The checkout itself applies this site's live offer —
+// Plus's first month at $1 for first-time customers — never a typed code.
+const CHECKOUT: Record<string, { plan: string; label: string }> = {
+  "Plus — Recommended": { plan: "plus", label: "Get Plus" },
+  "Plus, yearly": { plan: "plus-annual", label: "Get Plus yearly" },
+  "Single Review": { plan: "single-review", label: "Buy Single Review" },
+};
 
 function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
@@ -40,7 +46,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
             <Plans periods={{ month: "Monthly", year: "Yearly" }}>
               {items.map((item) => {
-                const paid = COMING_SOON.has(item.title);
+                const paid = CHECKOUT[item.title];
                 const plus = item.title.startsWith("Plus");
                 const yearly = item.title.includes("yearly");
                 const [amount, period] = (item.price ?? "").split("/");
@@ -55,8 +61,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     </p>
                     <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
                     <p>{inline(item.body, "plan-" + item.title)}</p>
-                    {plus && !yearly && <p>After launch, cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
-                    {paid ? <p className="plan-state">{item.badge}</p> : <a className="acr-btn" href="/">Start free</a>}
+                    {plus && !yearly && <p>Cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
+                    {paid ? (
+                      <a
+                        className="acr-btn"
+                        href={`/api/pay/checkout?plan=${paid.plan}`}
+                        data-shipsite-checkout
+                        data-product={paid.plan}
+                        data-shipsite-cta
+                        data-shipsite-moment="page"
+                      >
+                        {paid.label}
+                      </a>
+                    ) : <a className="acr-btn" href="/">Start free</a>}
                   </article>
                 );
               })}
