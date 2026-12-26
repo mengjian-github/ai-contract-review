@@ -2,18 +2,23 @@ import { Plans } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
+import CheckoutNotice from "./CheckoutNotice";
 
 type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
 
-// Paid tiers take checkout: each tier's own /api/pay/checkout link, with the
-// monthly and the yearly card both in the HTML (the Plans toggle switches
-// which set shows). The checkout itself applies this site's live offer —
+// The checkout applies this site's live offer —
 // Plus's first month at $1 for first-time customers — never a typed code.
-const CHECKOUT: Record<string, { plan: string; label: string }> = {
-  "Plus — Recommended": { plan: "plus", label: "Get Plus" },
-  "Plus, yearly": { plan: "plus-annual", label: "Get Plus yearly" },
-  "Single Review": { plan: "single-review", label: "Buy Single Review" },
-};
+// Paid tiers take checkout: each tier's own /api/pay/checkout link, matched by
+// plan identity (not by title), so a card title change never breaks the lookup.
+// A monthly/annual toggle only switches which set shows; both sets render.
+function checkoutFor(title: string): { plan: string; label: string } {
+  if (/single\s*review/i.test(title)) return { plan: "single-review", label: "Buy Single Review" };
+  if (/plus/i.test(title)) {
+    if (/year/i.test(title)) return { plan: "plus-annual", label: "Get Plus yearly" };
+    return { plan: "plus", label: "Get Plus — $1 first month" };
+  }
+  return null;
+}
 
 function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
@@ -40,13 +45,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
+        <CheckoutNotice />
         <section id="plans" className="acr-row acr-row--single acr-row--alt">
           <div className="ss-container">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
             <Plans periods={{ month: "Monthly", year: "Yearly" }}>
               {items.map((item) => {
-                const paid = CHECKOUT[item.title];
+                const paid = checkoutFor(item.title);
                 const plus = item.title.startsWith("Plus");
                 const yearly = item.title.includes("yearly");
                 const [amount, period] = (item.price ?? "").split("/");
@@ -62,7 +68,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
                     <p>{inline(item.body, "plan-" + item.title)}</p>
                     {plus && !yearly && <p>Cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
-                    {paid ? (
+                    {paid && paid.plan ? (
                       <a
                         className="acr-btn"
                         href={`/api/pay/checkout?plan=${paid.plan}`}

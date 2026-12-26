@@ -1,5 +1,6 @@
 import { auth } from './google.mjs';
 import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
+import { payStatus, handleCheckout, handleReturn } from './pay-checkout.mjs';
 import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
@@ -70,9 +71,10 @@ export async function handleApi(request, env) {
 
   // Payments (Stripe) — not connected at this launch.
   if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });
-  if (path === "/api/pay/status") return json(200, { keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal")
-    return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
+  if (path === "/api/pay/status") return json(200, payStatus(env));
+  if (path === "/api/pay/checkout") return handleCheckout(request, env);
+  if (path === "/api/pay/portal")
+    return Response.redirect(new URL("/pricing/?checkout=portal", url.origin).toString(), 302);
   // Direct Stripe webhook: verify the endpoint secret first, then hand the
   // verified event to the same shared fulfillment the signed relay uses
   // (dedupe by Stripe event id and order lives in fulfillStripeEvent).
@@ -97,7 +99,7 @@ export async function handleApi(request, env) {
   // OWNER_RELAY_SECRET) and fails closed without it; it never grants from a
   // redirect. See backend/pay-relay.mjs.
   if (path === "/api/pay/relay") return handleRelay(request, env);
-  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
+  if (path === "/api/pay/return") return handleReturn(request, env);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
   // every review route answers auth_required rather than pretending.
