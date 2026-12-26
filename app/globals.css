@@ -63,7 +63,22 @@
 .acr-menu-button { display: none; }
 /* Header words never break mid-word; the Menu button takes over at 1024px so
    brand, AccountArea and nav never squeeze at phone widths. */
-.acr-brand, .acr-nav a, .acr-menu-button { white-space: nowrap; min-width: max-content; }
+.acr-nav a, .acr-menu-button { white-space: nowrap; min-width: max-content; }
+.acr-brand { min-width: 0; }
+.acr-brand > span { white-space: nowrap; min-width: max-content; }
+/* AccountArea's header/menu layout styles (moved out of its inline look so a
+   media query can override them). Both usages: the header chip (.hdr) and the
+   entry inside the open mobile menu (.mob). */
+.hdr, .mob { display: inline-flex; align-items: center; margin-inline-start: auto; }
+@media (max-width: 360px) {
+  .acr-brand > span { white-space: normal; min-width: 0; }
+  .acr-brand { min-width: 0; flex-shrink: 1; }
+}
+@media (max-width: 479px) {
+  /* The header account chip only carries .hdr (not .acr-header__action); the
+     open mobile menu (.acr-mobile-menu .mob) keeps Sign in reachable. */
+  .acr-header .hdr { display: none; }
+}
 @media (max-width: 1024px) {
   .acr-header__inner { gap: 12px; }
   .acr-nav, .acr-header__action { display: none; }
