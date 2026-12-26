@@ -125,10 +125,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main-content">
         <div className="acr-shell acr-home-hero">
           <h1>{c.h1}</h1>
-          <p className="acr-hero-text">{inline(c.heroText, "hero")}</p>
-          <div className="acr-hero-cta">
-            <a className="acr-tool-link" href="#tool">Review a contract now</a>
-          </div>
+          <p className="acr-hero-text">{c.valueLine}</p>
+          <p className="acr-hero-privacy">{inline(c.heroText, "hero")}</p>
         </div>
         <div className="acr-shell acr-tool-band">
           <div className="acr-tool-area" id="tool">
