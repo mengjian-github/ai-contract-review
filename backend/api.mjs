@@ -80,7 +80,9 @@ export async function handleApi(request, env) {
   // (dedupe by Stripe event id and order lives in fulfillStripeEvent).
   if (path === "/api/pay/webhook") {
     const secret = env.STRIPE_WEBHOOK_SECRET;
-    if (!secret) return json(503, { ok: false, error: "missing_webhook_secret", detail: "No Stripe webhook secret is configured yet." });
+    // Signature check first, always: an event that cannot be verified — wrong
+    // signature, missing header, or no endpoint secret configured yet — is a
+    // refusal (400), never a 5xx, or the provider would retry it forever.
     const raw = await request.text();
     const verdict = verifyStripeWebhookSignature({ raw, signatureHeader: request.headers.get("stripe-signature"), secret });
     if (!verdict.ok) return json(400, { ok: false, error: verdict.code });
