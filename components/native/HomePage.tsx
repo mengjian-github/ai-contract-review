@@ -96,6 +96,7 @@ function SectionProse({ title, body }: { title?: string; body: string }) {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
     h1: string;
+    valueLine: string;
     heroText: string;
     sections: Array<{
       id: string;
@@ -125,10 +126,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main-content">
         <div className="acr-shell acr-home-hero">
           <h1>{c.h1}</h1>
-          <p className="acr-hero-text">{inline(c.heroText, "hero")}</p>
-          <div className="acr-hero-cta">
-            <a className="acr-tool-link" href="#tool">Review a contract now</a>
-          </div>
+          <p className="acr-hero-text">{inline(c.valueLine, "value")}</p>
+          <p className="acr-hero-privacy">{inline(c.heroText, "hero")}</p>
         </div>
         <div className="acr-shell acr-tool-band">
           <div className="acr-tool-area" id="tool">
@@ -286,6 +285,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             />
             <p className="acr-faq-cta">
               More questions? The <a href="/pricing/">pricing page</a> has the full list.
+            </p>
+            <p className="acr-hero-text">
+              Before you sign: <a href="#boundaries">what the reader accepts and its limits</a>.
             </p>
           </div>
         </div>

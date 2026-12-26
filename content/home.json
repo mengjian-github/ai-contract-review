@@ -5,7 +5,8 @@
   "title": "AI Contract Review – Free, Private, In Your Browser",
   "description": "Free AI contract review in your browser: payment amounts, key dates, renewal and termination clauses with exact source excerpts. No upload and no sign-up needed.",
   "h1": "AI Contract Review",
-  "heroText": "Drop in an English contract: a text PDF, a DOCX file, a TXT file, or pasted text. Read what you are signing before you sign it. The free reader works offline in browser: everything runs on your own device, so your file is never uploaded. It pulls out payment amounts, key dates, auto-renewal and termination clauses, each with the exact source excerpt so you can check every line yourself. No account required, no usage cap.",
+  "valueLine": "Read what you are signing before you sign it — payment amounts, key dates, and auto-renewal and termination clauses, each with the exact source excerpt.",
+  "heroText": "The free reader runs entirely in your browser — no account, no sign-in, no upload. Accepted files: text-based PDF, DOCX or TXT — or paste the text. Scanned images, OCR and non-English documents are not supported. [Read the limits below](#boundaries).",
   "ctas": [
     {
       "label": "Read a contract now",

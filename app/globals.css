@@ -680,3 +680,7 @@ body { margin: 0; }
 .acr-hero-link { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
 .acr-hero-link a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .acr-hero-link a:hover { color: var(--accent-dark, var(--accent)); }
+
+/* Local-privacy note: the hero's second line sits close under the value line. */
+.acr-home-hero .acr-hero-privacy { margin: 6px auto 0; max-width: 62ch; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; text-wrap: balance; }
+.acr-home-hero .acr-hero-text.acr-hero-privacy { margin-top: 12px; font-size: 17px; line-height: 1.6; }
