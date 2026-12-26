@@ -11,7 +11,7 @@ type PlanItem = { title: string; body: string; badge?: string; price?: string; p
 // Paid tiers take checkout: each tier's own /api/pay/checkout link, matched by
 // plan identity (not by title), so a card title change never breaks the lookup.
 // A monthly/annual toggle only switches which set shows; both sets render.
-function checkoutFor(title: string): { plan: string; label: string } {
+function checkoutFor(title: string): { plan: string; label: string } | null {
   if (/single\s*review/i.test(title)) return { plan: "single-review", label: "Buy Single Review" };
   if (/plus/i.test(title)) {
     if (/year/i.test(title)) return { plan: "plus-annual", label: "Get Plus yearly" };
