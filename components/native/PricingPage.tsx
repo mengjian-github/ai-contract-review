@@ -84,6 +84,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 );
               })}
             </Plans>
+            <p className="acr-smallprint">
+              Already subscribed?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage or cancel your subscription
+              </a>
+              . Manage or cancel your subscription on the pricing page with that link, or open{" "}
+              <code>/api/pay/portal</code> directly.
+            </p>
           </div>
         </section>
 

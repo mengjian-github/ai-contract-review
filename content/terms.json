@@ -50,7 +50,7 @@
         },
         {
           "title": "Cancellation",
-          "body": "Cancel before the next renewal to stop that charge. Paid access continues to the end of the current paid period; the [refund policy](/refund/) explains failed delivery and other requests."
+          "body": "Cancel any time with the “Manage or cancel your subscription” link (/api/pay/portal) on the pricing page, before the next renewal, to stop that charge. Paid access continues to the end of the current paid period; the [refund policy](/refund/) explains failed delivery and other requests."
         },
         {
           "title": "Used allowance",
