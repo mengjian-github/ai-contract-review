@@ -1,6 +1,6 @@
 import { auth } from './google.mjs';
 import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
-import { payStatus, handleCheckout, handleReturn } from './pay-checkout.mjs';
+import { payStatus, handleCheckout, handleReturn, verifiedGrant } from './pay-checkout.mjs';
 import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
@@ -70,7 +70,7 @@ export async function handleApi(request, env) {
   if (path.startsWith("/api/auth/")) return auth(request, env, path);
 
   // Payments (Stripe) — not connected at this launch.
-  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });
+  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS),plan:(await verifiedGrant(request,env))?.plan_id??"free" });
   if (path === "/api/pay/status") return json(200, payStatus(env));
   if (path === "/api/pay/checkout") return handleCheckout(request, env);
   if (path === "/api/pay/portal")

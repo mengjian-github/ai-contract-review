@@ -1,3 +1,4 @@
+import { includeLocalPlan } from "./backend/pay-checkout.mjs";
 // The site's own API: sign-in config, payments, deep reviews and the
 // contact form (backend/api.mjs, D1-bound).
 import { handleApi } from "./backend/api.mjs";
@@ -234,7 +235,7 @@ export default {
     // site's own /api dispatch. Each returns null for routes it does not own
     // (including /api/auth/me, /api/auth/logout and /api/pay/webhook).
     const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
-    if (authResponse) return authResponse;
+    if (authResponse) return includeLocalPlan(request,env,authResponse);
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) {

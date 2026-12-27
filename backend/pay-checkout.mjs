@@ -8,7 +8,7 @@
 // never raw JSON); the page's own fetch calls keep the JSON error.
 import { PRICING_PLANS, purchaserDigestOf, checkoutMetadata } from "./pay-fulfill.mjs";
 
-const GUEST_COOKIE = "acr_guest";
+const GUEST_COOKIE = "__Host-acr-receipt";
 
 export function paymentKeyForEnv(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -27,12 +27,6 @@ export function catalogForEnv(env) {
     "plus-annual": env.STRIPE_PRICE_PLUS_ANNUAL ?? null,
     "single-review": env.STRIPE_PRICE_SINGLE_REVIEW ?? null,
   };
-}
-
-function guestTokenOf(request) {
-  const cookie = request.headers.get("cookie") ?? "";
-  const m = cookie.match(new RegExp(`${GUEST_COOKIE}=([A-Za-z0-9_-]+)`));
-  return m ? m[1] : null;
 }
 
 function newGuestToken() {
@@ -93,6 +87,53 @@ export function payStatus(env) {
 }
 
 // GET/POST /api/pay/checkout?plan=<tier>
+
+function onlyCookie(req,name) {
+  const parts = (req.headers.get('Cookie') || '').split(/;\s*/).filter(c => c.startsWith(name+'='));
+  return parts.length===1 ? parts[0].slice(name.length+1) : null;
+}
+
+async function sessionActor(req,env) {
+  const token = onlyCookie(req,'shipsite_session');
+  if (!token || !env.DB || token.length>2048) return null;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+  const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  const row=await env.DB.prepare('SELECT id,user_sub,expires_at FROM shipsite_sessions WHERE token_hash=?').bind(hash).first();
+  if(!row?.id || !row.user_sub?.trim() || !(Date.parse(row.expires_at)>Date.now())) return null;
+  return row;
+}
+
+async function recipient(request,env,create=false) {
+  const actor=await sessionActor(request,env);
+  if(actor) return {digest:await purchaserDigestOf(actor.user_sub,null),guest:null,session:actor.id};
+  const token=onlyCookie(request,GUEST_COOKIE);
+  const guest=token && /^[a-f0-9]{32}$/.test(token) ? token : create?newGuestToken():null;
+  if(!guest) return null;
+  return {digest:await purchaserDigestOf(null,guest),guest,session:null};
+}
+
+export async function verifiedGrant(request,env) {
+  const buyer=await recipient(request,env);
+  if(!buyer || !env.DB || !env.SHIPSITE_PROJECT_ID)return null;
+  const mode=env.SHIPSITE_ENVIRONMENT==='production'?'live':env.SHIPSITE_ENVIRONMENT==='preview'?'test':null;
+  if (!mode) return null;
+  return env.DB.prepare(
+    "SELECT g.plan_id,g.period_end FROM shipsite_plan_grants g JOIN shipsite_orders o ON o.order_id=g.order_id AND o.plan_id=g.plan_id AND o.purchaser_digest=g.purchaser_digest AND o.status='fulfilled' WHERE o.project_id=? AND o.mode=? AND o.provider='stripe' AND g.purchaser_digest=? AND g.status='active' AND (g.period_end>? OR (g.period_end IS NULL AND o.period='one-time')) ORDER BY g.period_end DESC LIMIT 1"
+  ).bind(env.SHIPSITE_PROJECT_ID,mode,buyer.digest,new Date().toISOString()).first();
+}
+
+export async function includeLocalPlan(request,env,res) {
+  if(!res.ok || !['/api/auth/me','/api/auth/session'].includes(new URL(request.url).pathname))return res;
+  const original=await res.clone().json().catch(()=>null);
+  if(!original?.signedIn || (original.plan && original.plan!=='free') || !await sessionActor(request,env))return res;
+  const paid=await verifiedGrant(request,env);
+  if(!paid)return res;
+  const headers=new Headers(res.headers);
+  for(const h of ['content-length','content-encoding','etag'])headers.delete(h);
+  headers.set('cache-control','private, no-store');
+  return new Response(JSON.stringify({...original,plan:paid.plan_id,subscription:paid.plan_id!=='single-review'}),{status:res.status,headers});
+}
+
 export async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const origin = env.NEXT_PUBLIC_SITE_URL && env.SHIPSITE_ENVIRONMENT === "production"
@@ -113,32 +154,37 @@ export async function handleCheckout(request, env) {
   if (!priceId) return ready("missing_price", `Checkout for this plan is not set up yet. Please try again soon.`);
 
   const mode = plan.mode; // subscription | payment
-  const period = plan.period === "one-time" ? "one_time" : "subscription";
-  const priceKind = mode === "payment" ? "payment_intent" : "subscription";
-  const guest = guestTokenOf(request) ?? newGuestToken();
-  const accountId = url.searchParams.get("account") || null;
-  const purchaserDigest = await purchaserDigestOf(accountId, guest);
+  if(["0","false"].includes(String(env.PUBLIC_SALES_ALLOWED)) || !env.SHIPSITE_PROJECT_ID || !["production","preview"].includes(env.SHIPSITE_ENVIRONMENT) ||
+    paymentModeOf(key)!==(env.SHIPSITE_ENVIRONMENT==="production"?"live":"test"))return ready("wrong_mode","Checkout is unavailable.");
+  const period = plan.period;
+  const priceKind = mode==="payment"?"payment_intent":"subscription";
+  const owner = await recipient(request,env,true);
+  if(!owner) return ready("missing_buyer","Checkout is unavailable.");
+  const {digest:purchaserDigest,guest,session}=owner;
   const bytes = crypto.getRandomValues(new Uint8Array(12));
   const orderId = "ord_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  const amountMinor = Math.round(plan.priceUsd * 100);
+  const introCoupon=planId==="plus"?env.STRIPE_COUPON_PLUS_INTRO:null;
+  const amountMinor = Math.round((introCoupon?plan.introUsd:plan.priceUsd)*100);
   const now = new Date().toISOString();
 
   // The durable order is persisted before the redirect: opaque id, project,
   // tier, mode, approved amount and currency, bound to the buyer/guest session.
   try {
-    await env.DB.prepare(
+    const created=await env.DB.prepare(
       `INSERT INTO shipsite_orders
         (order_id, project_id, plan_id, mode, provider, currency, amount_minor, period, price_kind,
          purchaser_digest, status, provider_price_id, session_id, created_at, updated_at)
        VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,'created',?11,?12,?13,?13)`,
     ).bind(orderId, env.SHIPSITE_PROJECT_ID ?? "", planId, paymentModeOf(key), "stripe", plan.currency,
-      amountMinor, period, priceKind, purchaserDigest, priceId, guest, now).run();
+      amountMinor, period, priceKind, purchaserDigest, priceId, session, now).run();
+    if(!created.success || created.meta.changes!==1) throw Error("order_unavailable");
   } catch (err) {
     console.error("order persist failed:", err?.message ?? err);
     return ready("storage_not_connected", "Checkout could not be started. Please try again.");
   }
 
-  const metadata = checkoutMetadata({ projectId: env.SHIPSITE_PROJECT_ID ?? "", planId, orderId, accountId });
+  const metadata = checkoutMetadata({ projectId: env.SHIPSITE_PROJECT_ID, planId, orderId });
+  metadata.shipsite_buyer_link=await purchaserDigestOf("receipt:"+[env.SHIPSITE_PROJECT_ID,orderId,planId,priceId,amountMinor,purchaserDigest].join("|"),null);
   const params = {
     mode,
     "line_items[0][price]": priceId,
@@ -155,7 +201,7 @@ export async function handleCheckout(request, env) {
   // The $1 first month is Stripe's own mechanism: one coupon for one billing
   // period, restricted to a customer's first purchase. Only the monthly Plus
   // plan carries it.
-  const introCoupon = planId === "plus" ? env.STRIPE_COUPON_PLUS_INTRO : null;
+
   if (introCoupon) {
     params["discounts[0][promotion_code]"] = introCoupon;
     withMetadata("subscription_data[metadata]", metadata);
@@ -166,23 +212,24 @@ export async function handleCheckout(request, env) {
   }
 
   const { ok, data } = await stripeForm(key, "checkout/sessions", params);
-  if (!ok || !data?.url) {
+  if (!ok || !data?.url || !/^cs_[a-zA-Z0-9_]+$/.test(data?.id||"")) {
     console.error("stripe checkout failed:", data?.error?.message ?? data);
     return ready("checkout_failed", "Checkout could not be started. Please try again.");
   }
   try {
-    await env.DB.prepare(
-      "UPDATE shipsite_orders SET status = 'redirecting', provider_checkout_id = ?1, updated_at = ?2 WHERE order_id = ?3",
+    const bound=await env.DB.prepare(
+      "UPDATE shipsite_orders SET status = 'redirecting', provider_checkout_id = ?1, updated_at = ?2 WHERE order_id = ?3 AND status = 'created' AND provider_checkout_id IS NULL",
     ).bind(data.id, new Date().toISOString(), orderId).run();
-  } catch { /* the redirect still stands; the webhook/relay verifies the order */ }
-
+    if(!bound.success||bound.meta.changes!==1) throw Error("unbound");
+  } catch { return ready("persistence_failed","Payment cannot begin safely. Please try again later."); }
+  const receipt=guest?{"set-cookie":guestCookie(guest)}:{};
   if (wantsPage(request)) {
     return new Response(null, {
       status: 303,
-      headers: { location: data.url, "set-cookie": guestCookie(guest), "cache-control": "no-store" },
+      headers: { location: data.url, ...receipt, "cache-control": "no-store" },
     });
   }
-  return json(200, { ok: true, url: data.url, orderId, planId, amountMinor });
+  return new Response(JSON.stringify({ok:true,url:data.url,orderId,planId,amountMinor}),{headers:{...receipt,"cache-control":"no-store","content-type":"application/json"}});
 }
 
 // GET /api/pay/return — the buyer is back from the hosted page. The order
@@ -191,11 +238,12 @@ export async function handleCheckout(request, env) {
 export async function handleReturn(request, env) {
   const url = new URL(request.url);
   const orderId = url.searchParams.get("order");
-  if (orderId && env.DB) {
+  const owner=await recipient(request,env);
+  if (owner && orderId && env.DB) {
     try {
       await env.DB.prepare(
-        "UPDATE shipsite_orders SET status = 'open', updated_at = ?1 WHERE order_id = ?2 AND status = 'redirecting'",
-      ).bind(new Date().toISOString(), orderId).run();
+        "UPDATE shipsite_orders SET status = 'open', updated_at = ?1 WHERE order_id = ?2 AND status = 'redirecting' AND purchaser_digest=?3 AND provider_checkout_id=?4",
+      ).bind(new Date().toISOString(),orderId,owner.digest,url.searchParams.get("session_id")).run();
     } catch { /* status is advisory; fulfillment verifies the provider order */ }
   }
   return Response.redirect(new URL("/pricing/?checkout=return", url.origin).toString(), 302);
