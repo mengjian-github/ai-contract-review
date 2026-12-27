@@ -118,8 +118,46 @@ export async function verifiedGrant(request,env) {
   const mode=env.SHIPSITE_ENVIRONMENT==='production'?'live':env.SHIPSITE_ENVIRONMENT==='preview'?'test':null;
   if (!mode) return null;
   return env.DB.prepare(
-    "SELECT g.plan_id,g.period_end FROM shipsite_plan_grants g JOIN shipsite_orders o ON o.order_id=g.order_id AND o.plan_id=g.plan_id AND o.purchaser_digest=g.purchaser_digest AND o.status='fulfilled' WHERE o.project_id=? AND o.mode=? AND o.provider='stripe' AND g.purchaser_digest=? AND g.status='active' AND (g.period_end>? OR (g.period_end IS NULL AND o.period='one-time')) ORDER BY g.period_end DESC LIMIT 1"
+    "SELECT g.plan_id,g.period_end FROM shipsite_plan_grants g JOIN shipsite_orders o ON o.order_id=g.order_id AND o.plan_id=g.plan_id AND o.status='fulfilled' WHERE o.project_id=? AND o.mode=? AND o.provider='stripe' AND g.purchaser_digest=? AND g.status='active' AND (g.period_end>? OR (g.period_end IS NULL AND o.period='one-time')) ORDER BY g.period_end DESC LIMIT 1"
   ).bind(env.SHIPSITE_PROJECT_ID,mode,buyer.digest,new Date().toISOString()).first();
+}
+
+// Purchase restore for a guest sale: the signed-in visitor's verified Google
+// session email must match the buyer email the provider recorded on a
+// fulfilled order of this project and mode. Nothing is granted from a return
+// URL, and a session without a verified email grants nothing.
+export async function handleRestore(request, env) {
+  if (request.method !== "POST")
+    return json(405, { ok: false, error: "method_not_allowed" });
+  if (!env.DB || !env.SHIPSITE_PROJECT_ID)
+    return json(503, { ok: false, error: "sales_not_open" });
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : null;
+  if (!mode) return json(503, { ok: false, error: "sales_not_open" });
+  const actor = await sessionActor(request, env);
+  if (!actor)
+    return json(401, { ok: false, error: "sign_in_required", detail: "Sign in with the Google account you paid with to restore your purchase." });
+  const sess = await env.DB.prepare(
+    "SELECT s.user_email, u.email AS u_email FROM shipsite_sessions s LEFT JOIN shipsite_users u ON u.id = s.user_id WHERE s.id = ?"
+  ).bind(actor.id).first();
+  const email = String(sess?.u_email ?? sess?.user_email ?? "").trim().toLowerCase();
+  if (!email)
+    return json(401, { ok: false, error: "sign_in_required", detail: "This sign-in carries no verified email, so no purchase can be matched to it." });
+  const order = await env.DB.prepare(
+    "SELECT order_id, plan_id FROM shipsite_orders WHERE status = 'fulfilled' AND buyer_email = ? AND project_id = ? AND mode = ? AND provider = 'stripe' AND plan_id IS NOT NULL ORDER BY created_at DESC LIMIT 1"
+  ).bind(email, env.SHIPSITE_PROJECT_ID, mode).first();
+  if (!order)
+    return json(404, { ok: false, error: "not_found", detail: "No completed purchase is recorded for this account's email." });
+  const digest = await purchaserDigestOf(actor.user_sub, null);
+  // Grant on this account's own digest, bound to the matched order. The grant
+  // row is only ever written server-side; the order_id is what verifiedGrant
+  // joins on, so the same Google account gets the entitlement back on any
+  // device it signs in from.
+  await env.DB.prepare(
+    `INSERT INTO shipsite_plan_grants (purchaser_digest, plan_id, status, granted_at, order_id, note)
+     VALUES (?1, ?2, 'active', ?3, ?4, 'restore_email_match')
+     ON CONFLICT(purchaser_digest, plan_id) DO UPDATE SET status = 'active', revoked_at = NULL, order_id = ?4, note = 'restore_email_match'`,
+  ).bind(digest, order.plan_id, new Date().toISOString(), order.order_id).run();
+  return json(200, { ok: true, planId: order.plan_id });
 }
 
 export async function includeLocalPlan(request,env,res) {

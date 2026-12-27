@@ -245,10 +245,13 @@ async function verifyHosted(env,o,obj,meta,plan,live) {
   const base=Math.round(plan.priceUsd*100), discount=base-obj.amount_total;
   strict(session.amount_subtotal===base && discount>=0 && (!discount ||
     (plan.introUsd!=null && obj.amount_total===Math.round(plan.introUsd*100) && session.total_details?.amount_discount===discount)),'unexpected_discount');
+  // The buyer email the provider itself recorded — the only source this site
+  // trusts for later purchase-restore matching. Never the browser's claim.
+  const email=(session.customer_details?.email ?? session.customer_email ?? '').trim().toLowerCase()||null;
   if(plan.mode==='payment'){
     const ref=keyOf(obj.payment_intent);
     strict(typeof ref==='string' && /^pi_[\w]+$/.test(ref) && keyOf(session.payment_intent)===ref,'intent');
-    return {ref,until:null};
+    return {ref,until:null,email};
   }
   const sub=session.subscription;
   const item=sub?.items?.data?.[0];
@@ -258,9 +261,9 @@ async function verifyHosted(env,o,obj,meta,plan,live) {
     item?.quantity===1 && linePrice(item)===o.provider_price_id &&
     sub.metadata?.shipsite_project_id===o.project_id && sub.metadata?.shipsite_order_id===o.order_id &&
     Number.isSafeInteger(until)&&until*1000>Date.now(),'subscription');
-  return {ref:sub.id,until:new Date(until*1000).toISOString()};
+  return {ref:sub.id,until:new Date(until*1000).toISOString(),email};
 }
-async function settleVerified(env,order,kind,ref,until,amount,event) {
+async function settleVerified(env,order,kind,ref,until,amount,event,email=null) {
   const db=env.DB,paid=kind==='purchase'||kind==='renewal';
   const o=order, stamp=new Date().toISOString(), id=event.id;
   const stage=paid?'fulfilled':kind==='refund'?'refunded':'canceled';
@@ -280,8 +283,8 @@ async function settleVerified(env,order,kind,ref,until,amount,event) {
   if(paid && existing?.status==='revoked' && existing.order_id===o.order_id)return ignored('revoked');
   if(paid && o.refunded_minor>=o.amount_minor)return ignored('already_refunded');
   const group=[];
-  group.push(db.prepare("UPDATE shipsite_orders SET status=?,provider_order_id=coalesce(provider_order_id,?),updated_at=?,refunded_minor=CASE WHEN ?='refunded' THEN ? ELSE refunded_minor END WHERE order_id=? AND project_id=? AND mode=? AND status=? AND (provider_order_id IS NULL OR provider_order_id=?) AND provider_checkout_id=? AND purchaser_digest=? AND amount_minor=? AND provider_price_id=? AND plan_id=? AND currency=?")
-    .bind(stage,ref,stamp,stage,amount,o.order_id,o.project_id,o.mode,o.status,ref,o.provider_checkout_id,o.purchaser_digest,o.amount_minor,o.provider_price_id,o.plan_id,o.currency));
+  group.push(db.prepare("UPDATE shipsite_orders SET status=?,provider_order_id=coalesce(provider_order_id,?),buyer_email=coalesce(buyer_email,?),updated_at=?,refunded_minor=CASE WHEN ?='refunded' THEN ? ELSE refunded_minor END WHERE order_id=? AND project_id=? AND mode=? AND status=? AND (provider_order_id IS NULL OR provider_order_id=?) AND provider_checkout_id=? AND purchaser_digest=? AND amount_minor=? AND provider_price_id=? AND plan_id=? AND currency=?")
+    .bind(stage,ref,email,stamp,stage,amount,o.order_id,o.project_id,o.mode,o.status,ref,o.provider_checkout_id,o.purchaser_digest,o.amount_minor,o.provider_price_id,o.plan_id,o.currency));
   group.push(db.prepare("INSERT INTO shipsite_applied_events(event_key,plan_id,order_id,amount_minor,applied_at) SELECT 'guard',NULL,NULL,0,'' WHERE changes()<>1"));
   if(paid)group.push(db.prepare("INSERT INTO shipsite_plan_grants(purchaser_digest,plan_id,status,granted_at,period_end,order_id,note) VALUES(?,?,'active',?,?,?,?) ON CONFLICT(purchaser_digest,plan_id) DO UPDATE SET status='active',granted_at=CASE WHEN order_id=excluded.order_id THEN granted_at ELSE excluded.granted_at END,period_end=CASE WHEN order_id=excluded.order_id AND period_end>excluded.period_end THEN period_end ELSE excluded.period_end END,revoked_at=NULL,order_id=excluded.order_id,note=excluded.note WHERE (order_id=excluded.order_id AND status='active') OR (order_id<>excluded.order_id AND (status='revoked' OR period_end<=excluded.granted_at))")
     .bind(o.purchaser_digest,o.plan_id,stamp,until,o.order_id,kind));
@@ -322,7 +325,7 @@ export async function fulfillStripeEvent(event,env) {
     Number.isSafeInteger(order.amount_minor) && [plan.priceUsd,plan.introUsd].some(x=>x && Math.round(x*100)===order.amount_minor),'order_terms');
   if(model==='purchase'){
     const result=await verifyHosted(env,order,obj,meta,plan,live);
-    return settleVerified(env,order,model,result.ref,result.until,obj.amount_total,event);
+    return settleVerified(env,order,model,result.ref,result.until,obj.amount_total,event,result.email);
   }
   const ref=order.provider_order_id;
   if(!ref && model!=='refund')throw Error('wait_for_checkout');

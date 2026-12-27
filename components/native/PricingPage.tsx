@@ -92,6 +92,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               . Manage or cancel your subscription on the pricing page with that link, or open{" "}
               <code>/api/pay/portal</code> directly.
             </p>
+            <RestorePurchase />
           </div>
         </section>
 

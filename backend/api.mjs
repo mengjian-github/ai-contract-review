@@ -1,6 +1,6 @@
 import { auth } from './google.mjs';
 import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
-import { payStatus, handleCheckout, handleReturn, verifiedGrant } from './pay-checkout.mjs';
+import { payStatus, handleCheckout, handleReturn, handleRestore, verifiedGrant } from './pay-checkout.mjs';
 import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
@@ -102,6 +102,9 @@ export async function handleApi(request, env) {
   // redirect. See backend/pay-relay.mjs.
   if (path === "/api/pay/relay") return handleRelay(request, env);
   if (path === "/api/pay/return") return handleReturn(request, env);
+  // Restore a purchase onto the signed-in account whose verified email
+  // matches the order's provider-recorded buyer email. POST only.
+  if (path === "/api/pay/restore") return handleRestore(request, env);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
   // every review route answers auth_required rather than pretending.
