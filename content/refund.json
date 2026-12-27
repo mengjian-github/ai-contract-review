@@ -27,7 +27,7 @@
     {
       "id": "cancellation",
       "title": "How cancellation works",
-      "body": "Once Plus launches, cancel it in your account’s Stripe billing portal before the next renewal to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
+      "body": "Cancel any time with the “Manage or cancel your subscription” link (/api/pay/portal) on the pricing page, before the next renewal, to stop that charge. Paid access remains available until the end of the current paid month or year; after that, the free on-device reader remains available."
     },
     {
       "id": "failed-delivery",

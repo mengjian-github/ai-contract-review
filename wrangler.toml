@@ -53,6 +53,13 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_55e7882c-3f3"
 # See [vars]: the validated server stamp for event props.site_version_id.
 SHIPSITE_EVENT_VERSION = "ver_18037de0-2fd"
+# Stripe TEST catalog for the preview (prices provisioned in the site's
+# payment setup, tagged shipsite_project_id=prj_55e7882c-3f3). Production
+# binds its own live price ids when the owner approves go-live.
+STRIPE_PRICE_PLUS = "price_1Uos3hGILeKe9Uoa9FKvb5yy"
+STRIPE_PRICE_PLUS_ANNUAL = "price_1Uos3iGILeKe9UoaUN5E5Hzg"
+STRIPE_PRICE_SINGLE_REVIEW = "price_1Ur2BjGILeKe9UoamJKiKAc0"
+STRIPE_COUPON_PLUS_INTRO = "promo_1Ur2KOGILeKe9UoaOyyMUmOm"
 
 [env.production]
 name = "ai-contract-review"

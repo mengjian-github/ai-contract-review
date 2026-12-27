@@ -138,7 +138,7 @@ export type AccountAreaProps = {
 };
 
 const look: Record<string, CSSProperties> = {
-  area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
+  area: { position: "relative" },
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },

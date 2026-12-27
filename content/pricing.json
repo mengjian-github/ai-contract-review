@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "The reader is free today. Paid plans below launch soon. Nothing is for sale yet; prices shown are what they will cost. Plus is our most popular plan.",
+      "body": "The reader is free today, and paid plans are available now: buy Plus or a Single Review with checkout, and manage or cancel your subscription any time with the “Manage or cancel your subscription” link below the plans. Plus is our most popular plan.",
       "items": [
         {
           "title": "Free",
@@ -24,21 +24,18 @@
         },
         {
           "title": "Plus (Recommended)",
-          "badge": "Coming soon",
           "price": "$1",
           "period": "then $12/mo, first month for new customers only, once, auto-renews",
           "body": "Everything in Free, plus an AI deep review of your contract in plain English, clause by clause. 10 reviews a month, each one starting only after you explicitly consent to upload that document."
         },
         {
           "title": "Plus, yearly",
-          "badge": "Coming soon",
           "price": "$120/year",
           "period": "Auto-renews at $120/year, a $10/month equivalent, 17% saved",
           "body": "The same Plus plan at the yearly rate: 10 AI deep reviews a month, billed as a single payment."
         },
         {
           "title": "Single Review",
-          "badge": "Coming soon",
           "price": "$19",
           "period": "one-time",
           "body": "One AI deep review that never expires: pay once, use it whenever your contract arrives. Everything in Free is always included."
@@ -125,23 +122,23 @@
   "faq": [
     {
       "question": "Does cancelling take effect straight away?",
-      "answer": "Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. The $1 first-month offer is for new customers only and does not return after you cancel."
+      "answer": "Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. You can manage or cancel your subscription at any time with the “Manage or cancel your subscription” link (/api/pay/portal) on this pricing page; the $1 first-month offer is for new customers only and does not return after you cancel."
     },
     {
       "question": "Do review credits expire?",
-      "answer": "On Plus, your 10 monthly reviews reset at the start of each plan month, even on annual billing; unused ones do not roll over. A Single Review never expires; after launch, you can buy one and use it whenever the contract arrives."
+      "answer": "On Plus, your 10 monthly reviews reset at the start of each plan month, even on annual billing; unused ones do not roll over. A Single Review never expires; you can buy one now and use it whenever the contract arrives."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the [refund policy](/refund/) linked in the footer. Once Plus launches, subscriptions can be cancelled at any time, and cancellation takes effect at the end of the paid period."
+      "answer": "Refunds follow the [refund policy](/refund/) linked in the footer. Subscriptions can be cancelled at any time with the “Manage or cancel your subscription” link (/api/pay/portal) on the pricing page, and cancellation takes effect at the end of the paid period."
     },
     {
       "question": "Do I need an account to use the reader?",
-      "answer": "No. The reader never asks you to sign in. If paid plans launch, an account would hold only your review credits, receipts and billing history, never your offline contracts or comparison files."
+      "answer": "No. The reader never asks you to sign in. An account holds only your review credits, receipts and billing history, never your offline contracts or comparison files."
     },
     {
       "question": "Which payment methods work?",
-      "answer": "Checkout is not open yet. Planned payment methods include cards, Apple Pay and Google Pay through Stripe."
+      "answer": "Cards, Apple Pay and Google Pay through Stripe."
     }
   ],
   "schema": {

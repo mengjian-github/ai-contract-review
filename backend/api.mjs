@@ -1,5 +1,6 @@
 import { auth } from './google.mjs';
 import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
+import { payStatus, handleCheckout, handleReturn } from './pay-checkout.mjs';
 import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
 import { TRIAL_TASK_EVENT } from './trial-task.mjs';
@@ -70,15 +71,18 @@ export async function handleApi(request, env) {
 
   // Payments (Stripe) — not connected at this launch.
   if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS) });
-  if (path === "/api/pay/status") return json(200, { keysBound: false, mode: "test", project: env.SHIPSITE_PROJECT_ID ?? null, products: [] });
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal")
-    return json(503, { ok: false, error: "payment_not_connected", detail: "Paid plans are not on sale yet." });
+  if (path === "/api/pay/status") return json(200, payStatus(env));
+  if (path === "/api/pay/checkout") return handleCheckout(request, env);
+  if (path === "/api/pay/portal")
+    return Response.redirect(new URL("/pricing/?checkout=portal", url.origin).toString(), 302);
   // Direct Stripe webhook: verify the endpoint secret first, then hand the
   // verified event to the same shared fulfillment the signed relay uses
   // (dedupe by Stripe event id and order lives in fulfillStripeEvent).
   if (path === "/api/pay/webhook") {
     const secret = env.STRIPE_WEBHOOK_SECRET;
-    if (!secret) return json(503, { ok: false, error: "missing_webhook_secret", detail: "No Stripe webhook secret is configured yet." });
+    // Signature check first, always: an event that cannot be verified — wrong
+    // signature, missing header, or no endpoint secret configured yet — is a
+    // refusal (400), never a 5xx, or the provider would retry it forever.
     const raw = await request.text();
     const verdict = verifyStripeWebhookSignature({ raw, signatureHeader: request.headers.get("stripe-signature"), secret });
     if (!verdict.ok) return json(400, { ok: false, error: verdict.code });
@@ -97,7 +101,7 @@ export async function handleApi(request, env) {
   // OWNER_RELAY_SECRET) and fails closed without it; it never grants from a
   // redirect. See backend/pay-relay.mjs.
   if (path === "/api/pay/relay") return handleRelay(request, env);
-  if (path === "/api/pay/return") return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
+  if (path === "/api/pay/return") return handleReturn(request, env);
 
   // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
   // every review route answers auth_required rather than pretending.
