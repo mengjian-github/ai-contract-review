@@ -143,7 +143,7 @@ export async function handleRestore(request, env) {
   if (!email)
     return json(401, { ok: false, error: "sign_in_required", detail: "This sign-in carries no verified email, so no purchase can be matched to it." });
   const order = await env.DB.prepare(
-    "SELECT order_id, plan_id FROM shipsite_orders WHERE status = 'fulfilled' AND buyer_email = ? AND project_id = ? AND mode = ? AND provider = 'stripe' AND plan_id IS NOT NULL ORDER BY created_at DESC LIMIT 1"
+    "SELECT order_id, plan_id, period FROM shipsite_orders WHERE status = 'fulfilled' AND buyer_email = ? AND project_id = ? AND mode = ? AND provider = 'stripe' AND plan_id IS NOT NULL ORDER BY created_at DESC LIMIT 1"
   ).bind(email, env.SHIPSITE_PROJECT_ID, mode).first();
   if (!order)
     return json(404, { ok: false, error: "not_found", detail: "No completed purchase is recorded for this account's email." });
@@ -152,11 +152,17 @@ export async function handleRestore(request, env) {
   // row is only ever written server-side; the order_id is what verifiedGrant
   // joins on, so the same Google account gets the entitlement back on any
   // device it signs in from.
+  // A subscription grant carries its period end, like the webhook grant does;
+  // a one-time pack stays evergreen. Without it verifiedGrant (which accepts a
+  // NULL period_end only for one-time orders) drops a restored subscription on
+  // the very next check.
+  const periodDays = { monthly: 30, yearly: 365 }[order.period] ?? null;
+  const periodEnd = periodDays ? new Date(Date.now() + periodDays * 864e5).toISOString() : null;
   await env.DB.prepare(
-    `INSERT INTO shipsite_plan_grants (purchaser_digest, plan_id, status, granted_at, order_id, note)
-     VALUES (?1, ?2, 'active', ?3, ?4, 'restore_email_match')
-     ON CONFLICT(purchaser_digest, plan_id) DO UPDATE SET status = 'active', revoked_at = NULL, order_id = ?4, note = 'restore_email_match'`,
-  ).bind(digest, order.plan_id, new Date().toISOString(), order.order_id).run();
+    `INSERT INTO shipsite_plan_grants (purchaser_digest, plan_id, status, granted_at, period_end, order_id, note)
+     VALUES (?1, ?2, 'active', ?3, ?4, ?5, 'restore_email_match')
+     ON CONFLICT(purchaser_digest, plan_id) DO UPDATE SET status = 'active', revoked_at = NULL, period_end = excluded.period_end, order_id = ?5, note = 'restore_email_match'`,
+  ).bind(digest, order.plan_id, new Date().toISOString(), periodEnd, order.order_id).run();
   return json(200, { ok: true, planId: order.plan_id });
 }
 
