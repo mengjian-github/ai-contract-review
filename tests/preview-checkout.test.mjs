@@ -32,7 +32,7 @@ test('real preview catalog matches approved copy without inventing provider read
  assert.equal(preview.get('single-review').limits.ai_deep_reviews_total,1);
  assert.equal((await api('/api/pay/checkout')).status,503);
  const back=await api('/api/pay/return?order=offline-not-provisioned');
- assert.equal(back.status,302);assert.equal(back.headers.get('location'),origin+'/pricing/');
+ assert.equal(back.status,302);assert.equal(back.headers.get('location'),origin+'/pricing/?checkout=return');
 });
 
 test('offline integration: real Google callback, checkout callback, quotas, dedupe and retry',async t=>{

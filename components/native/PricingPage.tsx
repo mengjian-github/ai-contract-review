@@ -3,6 +3,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
 import CheckoutNotice from "./CheckoutNotice";
+import RestorePurchase from "@/components/RestorePurchase";
 
 type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
 
