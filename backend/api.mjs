@@ -1,9 +1,10 @@
 import { auth } from './google.mjs';
 import { handleRelay, fulfillStripeEvent } from './pay-relay.mjs';
-import { payStatus, handleCheckout, handleReturn, handleRestore, verifiedGrant } from './pay-checkout.mjs';
+import { payStatus, handleCheckout, handleReturn, handleRestore, verifiedGrant, verifiedSignedInGrant, sessionActor } from './pay-checkout.mjs';
+import { purchaserDigestOf } from './pay-fulfill.mjs';
 import { verifyStripeWebhookSignature } from './webhook-verify.mjs';
 import { serverEventVersion } from './event-version.mjs';
-import { TRIAL_TASK_EVENT } from './trial-task.mjs';
+import { TRIAL_TASK_EVENT, settleTrialTask } from './trial-task.mjs';
 // The local reader stays anonymous. No contract text is stored.
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -62,6 +63,57 @@ async function handleContact(request, env) {
 // carry one, the property is omitted — the count still counts, without a
 // version claim (no placeholder, no empty token).
 
+// POST /api/reviews — the AI deep review. Auth-aware at every step: an
+// anonymous visitor gets auth_required, a signed-in visitor without an
+// active paid grant gets paid_plan_required, and a signed-in paid account
+// gets the real generation on the owner's LLM key (or the honest
+// not-connected answer while that key is absent — never a blanket 401).
+async function handleDeepReview(request, env) {
+  const actor = await sessionActor(request, env);
+  if (!actor)
+    return json(401, { ok: false, error: "auth_required", detail: "AI deep reviews need a signed-in paid plan. The offline reader needs neither." });
+  const grant = await verifiedSignedInGrant(request, env);
+  if (!grant)
+    return json(403, { ok: false, error: "paid_plan_required", detail: "AI deep reviews are part of the paid plans." });
+  let body;
+  try { body = await request.json(); } catch { return json(400, { ok: false, error: "bad_request", detail: "Expected a JSON body." }); }
+  const text = typeof body?.text === "string" ? body.text : "";
+  if (body?.consent !== true || !text.trim())
+    return json(400, { ok: false, error: "bad_request", detail: "Send { consent: true, text } with the contract text to review." });
+  const apiKey = env.LLM_API_KEY;
+  if (!apiKey)
+    return json(503, { ok: false, error: "api_key_missing", detail: "AI deep review is not connected yet. The offline reader stays available." });
+  const base = env.LLM_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta/openai";
+  let data;
+  try {
+    const res = await fetch(`${base}/chat/completions`, {
+      method: "POST",
+      headers: { "authorization": `Bearer ${apiKey}`, "content-type": "application/json" },
+      body: JSON.stringify({
+        model: env.LLM_MODEL ?? "gemini-2.0-flash",
+        messages: [
+          { role: "system", content: "You are a contract reviewer. Identify risks, unclear terms, renewal and termination dates, payment obligations and missing protections. Answer in plain English, structured with short headings." },
+          { role: "user", content: text.slice(0, 120000) },
+        ],
+      }),
+    });
+    data = await res.json();
+    if (!res.ok) return json(502, { ok: false, error: "review_failed" });
+  } catch {
+    return json(502, { ok: false, error: "review_failed" });
+  }
+  const review = data?.choices?.[0]?.message?.content;
+  if (!review) return json(502, { ok: false, error: "review_failed" });
+  await settleTrialTask(env, {
+    stableJobId: `deep-review:${(await purchaserDigestOf(actor.user_sub, null)).slice(0, 32)}:${Date.now()}`,
+    final: true,
+    accountId: actor.user_sub,
+    reservedEntitlement: { access: "paid" },
+    delivered: true,
+  });
+  return json(200, { ok: true, review });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
@@ -70,7 +122,10 @@ export async function handleApi(request, env) {
   if (path.startsWith("/api/auth/")) return auth(request, env, path);
 
   // Payments (Stripe) — not connected at this launch.
-  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS),plan:(await verifiedGrant(request,env))?.plan_id??"free" });
+  // A cookie-free visitor sees only the public catalog ("free" entitlement);
+  // the buyer's own plan is answered only to a verified signed-in session,
+  // never to a guest receipt cookie.
+  if (path === "/api/pay/plan") return json(200, { project: env.SHIPSITE_PROJECT_ID ?? null, plans: Object.values(PLANS),plan:(await verifiedSignedInGrant(request,env))?.plan_id??"free" });
   if (path === "/api/pay/status") return json(200, payStatus(env));
   if (path === "/api/pay/checkout") return handleCheckout(request, env);
   if (path === "/api/pay/portal")
@@ -106,12 +161,18 @@ export async function handleApi(request, env) {
   // matches the order's provider-recorded buyer email. POST only.
   if (path === "/api/pay/restore") return handleRestore(request, env);
 
-  // Deep reviews need sign-in and a paid entitlement; neither exists yet, so
-  // every review route answers auth_required rather than pretending.
+  // Deep reviews need a verified signed-in session and a paid entitlement;
+  // the offline reader stays free and anonymous. A signed-in paid account
+  // reaches the real review path below — never a blanket 401.
   if (path === "/api/reviews" && method === "POST")
-    return json(401, { ok: false, error: "auth_required", detail: "AI deep reviews need a signed-in paid plan. The offline reader needs neither." });
+    return handleDeepReview(request, env);
   const reviewId = path.match(/^\/api\/reviews\/([^/]+)$/);
-  if (reviewId) return json(method === "GET" ? 401 : 405, { ok: false, error: "auth_required" });
+  if (reviewId) {
+    if (method !== "GET") return json(405, { ok: false, error: "method_not_allowed" });
+    if (!(await sessionActor(request, env)))
+      return json(401, { ok: false, error: "auth_required", detail: "AI deep reviews need a signed-in paid plan." });
+    return json(404, { ok: false, error: "not_found" });
+  }
 
   if (path === "/api/_site/contact") return handleContact(request, env);
 

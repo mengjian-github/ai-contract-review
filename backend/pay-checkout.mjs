@@ -93,7 +93,7 @@ function onlyCookie(req,name) {
   return parts.length===1 ? parts[0].slice(name.length+1) : null;
 }
 
-async function sessionActor(req,env) {
+export async function sessionActor(req,env) {
   const token = onlyCookie(req,'shipsite_session');
   if (!token || !env.DB || token.length>2048) return null;
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
@@ -122,6 +122,21 @@ export async function verifiedGrant(request,env) {
   ).bind(env.SHIPSITE_PROJECT_ID,mode,buyer.digest,new Date().toISOString()).first();
 }
 
+// The plan endpoint's entitlement: only a signed-in, verified session may see
+// its own paid plan. A guest cookie never identifies a buyer here, so a
+// cookie-free or merely-anonymous visitor is answered "free" with no grant.
+export async function verifiedSignedInGrant(request,env) {
+  const actor=await sessionActor(request,env);
+  if(!actor) return null;
+  const digest=await purchaserDigestOf(actor.user_sub,null);
+  if(!env.DB || !env.SHIPSITE_PROJECT_ID)return null;
+  const mode=env.SHIPSITE_ENVIRONMENT==='production'?'live':env.SHIPSITE_ENVIRONMENT==='preview'?'test':null;
+  if (!mode) return null;
+  return env.DB.prepare(
+    "SELECT g.plan_id,g.period_end FROM shipsite_plan_grants g JOIN shipsite_orders o ON o.order_id=g.order_id AND o.plan_id=g.plan_id AND o.status='fulfilled' WHERE o.project_id=? AND o.mode=? AND o.provider='stripe' AND g.purchaser_digest=? AND g.status='active' AND (g.period_end>? OR (g.period_end IS NULL AND o.period='one-time')) ORDER BY g.period_end DESC LIMIT 1"
+  ).bind(env.SHIPSITE_PROJECT_ID,mode,digest,new Date().toISOString()).first();
+}
+
 // Purchase restore for a guest sale: the signed-in visitor's verified Google
 // session email must match the buyer email the provider recorded on a
 // fulfilled order of this project and mode. Nothing is granted from a return
@@ -147,22 +162,30 @@ export async function handleRestore(request, env) {
   ).bind(email, env.SHIPSITE_PROJECT_ID, mode).first();
   if (!order)
     return json(404, { ok: false, error: "not_found", detail: "No completed purchase is recorded for this account's email." });
+  // Restore copies the grant the provider's verified webhook actually wrote
+  // for this exact order — its own period end and status — never a fresh
+  // period computed from now. An expired subscription, a canceled (revoked)
+  // grant or a refunded order restores nothing.
+  const grant = await env.DB.prepare(
+    "SELECT period_end, status FROM shipsite_plan_grants WHERE order_id = ? AND plan_id = ? ORDER BY period_end IS NULL DESC, period_end DESC LIMIT 1"
+  ).bind(order.order_id, order.plan_id).first();
+  const now = new Date().toISOString();
+  if (!grant || grant.status !== 'active')
+    return json(410, { ok: false, error: "restore_unavailable", detail: "This purchase's access is canceled, so there is no active entitlement to restore." });
+  if (grant.period_end && !(Date.parse(grant.period_end) > Date.now()))
+    return json(410, { ok: false, error: "restore_expired", detail: "This purchase's paid period has ended. Renew on the pricing page to regain access." });
   const digest = await purchaserDigestOf(actor.user_sub, null);
   // Grant on this account's own digest, bound to the matched order. The grant
   // row is only ever written server-side; the order_id is what verifiedGrant
   // joins on, so the same Google account gets the entitlement back on any
-  // device it signs in from.
-  // A subscription grant carries its period end, like the webhook grant does;
-  // a one-time pack stays evergreen. Without it verifiedGrant (which accepts a
-  // NULL period_end only for one-time orders) drops a restored subscription on
-  // the very next check.
-  const periodDays = { monthly: 30, yearly: 365 }[order.period] ?? null;
-  const periodEnd = periodDays ? new Date(Date.now() + periodDays * 864e5).toISOString() : null;
+  // device it signs in from. Repeated restores are idempotent: the same
+  // period_end is written again, never extended, and historical access on the
+  // original digest is untouched.
   await env.DB.prepare(
     `INSERT INTO shipsite_plan_grants (purchaser_digest, plan_id, status, granted_at, period_end, order_id, note)
      VALUES (?1, ?2, 'active', ?3, ?4, ?5, 'restore_email_match')
      ON CONFLICT(purchaser_digest, plan_id) DO UPDATE SET status = 'active', revoked_at = NULL, period_end = excluded.period_end, order_id = ?5, note = 'restore_email_match'`,
-  ).bind(digest, order.plan_id, new Date().toISOString(), periodEnd, order.order_id).run();
+  ).bind(digest, order.plan_id, now, grant.period_end ?? null, order.order_id).run();
   return json(200, { ok: true, planId: order.plan_id });
 }
 
