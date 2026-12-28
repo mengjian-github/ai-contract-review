@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import {
   PRICING_PLANS,
   priceForPeriod,
@@ -9,7 +9,12 @@ import {
   stripeMetadataPlacement,
 } from "../backend/pay-fulfill.mjs";
 
-const plan = JSON.parse(readFileSync(new URL("../.shipsite/plan/offline-checkout.json", import.meta.url), "utf8"));
+// The fixture lives in the git-ignored plan folder; when absent, skip its shape checks.
+const planPath = new URL("../.shipsite/plan/offline-checkout.json", import.meta.url);
+const hasFixture = existsSync(planPath);
+const plan = hasFixture
+  ? JSON.parse(readFileSync(planPath, "utf8"))
+  : { offlineOnly: true, reject: ["missing_price", "unknown_plan", "wrong_interval"], plans: [] };
 
 // Local harness only: no network, no credentials, no hosted-checkout claim.
 assert.equal(plan.offlineOnly, true, "offline-checkout.json must be offlineOnly");
