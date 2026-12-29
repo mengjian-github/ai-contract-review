@@ -29,6 +29,19 @@ export default function CompareGuidePage({ config, route }: NativeRouteProps) {
                   <blockquote className="acr-figure" key={i}>{p.slice(2)}</blockquote>
                 ) : p.startsWith("### ") ? (
                   <h3 key={i}>{p.slice(4)}</h3>
+                ) : p.split("\n").every(line => /^- \S/.test(line)) ? (
+                  <ul key={i} className="acr-prose__p" style={{ paddingInlineStart: "1.3em", listStyle: "disc outside" }}>
+                    {p.split("\n").map((line, n) => {
+                      const body = line.slice(2);
+                      const label = body.match(/^\*\*([^*]+)\*\*(.*)$/);
+                      const key = `${s.id}-${i}-${n}`;
+                      return (
+                        <li key={key} style={n ? { marginBlockStart: "0.65em" } : undefined}>
+                          {label ? <><strong>{label[1]}</strong>{inline(label[2], key)}</> : inline(body, key)}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 ) : (
                   <Fragment key={i}>
                     <p className="acr-prose__p">{inline(p, `${s.id}-${i}`)}</p>
