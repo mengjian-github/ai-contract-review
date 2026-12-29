@@ -122,7 +122,7 @@
   "faq": [
     {
       "question": "Does cancelling take effect straight away?",
-      "answer": "Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. You can manage or cancel your subscription at any time with the “Manage or cancel your subscription” link (/api/pay/portal) on this pricing page; the $1 first-month offer is for new customers only and does not return after you cancel."
+      "answer": "Your plan stays active to the end of the period you have paid for, and the free reader is unaffected either way. For example, if you cancel on 10 March after paying through 31 March, your Plus reviews keep working until 31 March and no April charge is made; the $1 first-month offer is for new customers only and does not return after you cancel."
     },
     {
       "question": "Do review credits expire?",
