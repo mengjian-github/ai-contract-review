@@ -439,7 +439,7 @@ export default function ContractReader({ strings }: { strings: UiStrings }) {
                 <span className="reader-check" aria-hidden="true">{state.compare ? "✓" : ""}</span>
                 {strings.compareToggle}
               </button>
-              <button type="button" className="reader-toggle" onClick={loadSample}>{strings.sample}</button>
+              <button type="button" className="reader-toggle" onClick={loadSample} data-shipsite-sample>{strings.sample}</button>
             </div>
           </details>
         </div>

@@ -29,7 +29,7 @@
       "steps": [
         {
           "title": "Give it the contract",
-          "body": "Open a text-based PDF, DOCX or TXT file, or paste the text in. The parsers are bundled with the page, so a file is read on your device the moment you drop it in. A scanned contract is flagged as unsupported rather than guessed at."
+          "body": "The parsers are bundled with the page, so a file is read on your device the moment you drop it in. A scanned contract is flagged as unsupported rather than guessed at."
         },
         {
           "title": "See the clauses that decide money and exit",
