@@ -43,7 +43,7 @@
       "copyContractRef": "copy:c0ed908447ae049124ba02a802ad279a865cbb07407d3e85fd9989485f56d458",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-21"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -220,7 +220,7 @@
       "description": "Learn when an English contract renews, for how long, and when and how to give notice of non-renewal. Follow a worked example using 30 calendar days.",
       "index": true,
       "navLabel": "Auto-renewal clause explained",
-      "lastModified": "2026-12-17",
+      "lastModified": "2026-12-31",
       "canonical": "/guides/auto-renewal-clause/"
     },
     {
@@ -232,7 +232,7 @@
       "index": true,
       "navLabel": "Compare AI contract review software",
       "routeArchetype": "article_guide",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-31",
       "canonical": "/compare/best-ai-contract-review-software/"
     }
   ],

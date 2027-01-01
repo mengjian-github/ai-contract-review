@@ -25,30 +25,30 @@
     {
       "id": "how-it-works",
       "title": "How the free reader works",
-      "body": "Four steps, all on your device. Nothing leaves your browser during a free read.",
+      "body": "Try an AI contract review with a fictional consulting agreement first. You can follow a fee from the result back to the sentence that sets it, then change a date in one copy to check which version you are reading. Use a spare tab for the exercise so your working text stays in place.",
       "steps": [
         {
           "title": "Give it the contract",
-          "body": "Open a text-based PDF, DOCX or TXT file, or paste the text in. The parsers are bundled with the page, so a file is read on your device the moment you drop it in. A scanned contract is flagged as unsupported rather than guessed at."
+          "body": "Open Compare versions and choose Try a sample comparison. The reader switches to Paste text and fills both boxes. Check that the first draft begins with CONSULTING AGREEMENT and that section 2 gives a monthly fee of $2,400.00. Look in the revised box for $2,750.00. If you see the same fee twice, check the two inputs before running the comparison. For a single document, use a fresh page, choose Paste text and paste only the first agreement. Choose Review contract. A local TXT file with the same text is a useful second check. In File mode choose the file, read the selected name and start the review. Keep your original file available so you can check where headings, paragraphs and amounts came from."
         },
         {
           "title": "See the clauses that decide money and exit",
-          "body": "Every finding is flagged on your device and links back to the exact words from your document, so you can verify each one against the original."
+          "body": "Start with the monthly fee in Amounts. Choose Show this excerpt in the source and read through the words about invoicing on the first business day. Close the source view and find the same sentence again under Payment terms. The two cards point to one provision. Counting both as separate charges would double the amount in your notes. In this AI contract review the first draft has one amount match and five payment matches. Two of the payment matches are short headings. A heading such as Fees tells you where to look. Read the sentence that follows for the actual amount. Copy the amount, its frequency and the section number together so a colleague can find it without reading every result."
         },
         {
           "title": "Compare two versions",
-          "body": "Sent a revised draft? Drop in both versions and the tool shows what changed between them side by side, so a quiet edit to a renewal or termination clause cannot slip past you."
+          "body": "With both samples loaded, select Compare contract versions. The heading reports five sentence changes. Read the Original and Revised columns across each row. The monthly fee rises by $350 and the payment interval changes from 30 days to 14 days. The start moves from 1 March to 15 March 2027. Both drafts still say 28 February 2028 at the end of that sentence. The renewal notice changes from 60 to 90 days. The separate termination provision changes from 30 to 45 days. Reading across a row helps you distinguish a changed number from the date beside it that stayed the same. In the sample, two unrelated provisions contain the number 30. Attach each number to its action before sharing your findings."
         },
         {
           "title": "Export a report, clear the session",
-          "body": "Download a local report export of everything found, saved straight to your device. When you are done, one click clears session data and nothing from this read remains in the browser."
+          "body": "Select Export local report. Open the Markdown file in a text editor and find the Dates heading. In a comparison, the categories at the top describe the original input. The Changed between versions entries farther down contain the revised sentences. For a quick check, search for $2,400.00 near the beginning and $2,750.00 under Compared with. Save both source drafts alongside the report if you need the original and revised wording side by side. Clear session empties the reader and removes the result from view. A file you already downloaded remains on your device. Check your downloads folder separately if you work on a shared computer."
         }
       ]
     },
     {
       "id": "boundaries",
       "title": "What it does and does not do",
-      "body": "The tool is a reading assistant, and its limits are stated plainly rather than papered over.",
+      "body": "Use the free AI contract review to find text you can point to. A short heading, a missing result and a date in a different section each need a different check. The following exercises use only the fictional agreement.",
       "items": [
         {
           "title": "Not legal advice",
@@ -65,6 +65,50 @@
         {
           "title": "English contracts only",
           "body": "The parser is built for contracts written in English. Other languages are not supported, and the tool does not pretend otherwise."
+        },
+        {
+          "title": "Check a notice against the source",
+          "body": "In Auto-renewal the sample has two matches. One is the heading Renewal. Open the longer excerpt and find the highlighted sentence containing 60 days. Read from the words about successive terms through the final reference to the renewal date. Save that whole sentence in your notes. A cropped number loses the link between the length of the interval and the event it refers to."
+        },
+        {
+          "title": "Separate three kinds of time",
+          "body": "Draw three lines on paper for invoicing, renewal and termination. On the first line write receipt of invoice, on the next write renewal date, and on the last write written notice. As you move through the AI contract review, add the interval printed beside each action. In the revised sample those numbers are 14, 90 and 45. If you recorded 14 as the renewal interval, reopen the payment sentence and move the number back to its own line."
+        },
+        {
+          "title": "Make a date disappear",
+          "body": "Copy the original sample into a new single-document session. Remove the entire line beginning with 4. Term. Leave the following renewal paragraph in place. Run Review contract. The Dates category should show zero and the words No exact matching text in this category. Auto-renewal still has two matches. The notice period survived your edit, even though you removed the sentence with the calendar dates."
+        },
+        {
+          "title": "Recover the date without guessing",
+          "body": "Put the complete Term line back into your copy. Repeat the AI contract review and open Dates. The start and end appear together in a single excerpt, so the count rises to one even though you can read two dates. Export the report again and compare its Dates section with the previous file. If an actual document has no match, check the original for a schedule or amendment. Record the missing information as an open question."
+        },
+        {
+          "title": "Identify an older download",
+          "body": "Change only the revised sample years from 2027 and 2028 to 2031 and 2032. The previous result disappears when you edit the second box. Compare again and save a new copy. Look for 15 March 2031 under Compared with. The first Dates entry still describes the original agreement. A file containing 15 March 2027 in the revised sentence belongs to the earlier run."
+        },
+        {
+          "title": "Build a short handoff for a colleague",
+          "body": "A useful AI contract review note could read, “Section 5, original 60 days, revised 90 days, both measured before the renewal date.” Add the names of the two files and the date of your comparison. Ask a colleague to find the wording in each version using only your note. If they find the termination clause instead, add a few words from the opening of the renewal sentence."
+        },
+        {
+          "title": "Check text extracted from a file",
+          "body": "Find a distinctive phrase near the end of your file, such as the line about keeping information secret in the sample. Compare the wording in the document with the text you can select and copy. If the letters come out scrambled or the selection skips a column, obtain a readable text copy. You can try a short pasted paragraph first to isolate a file-reading problem from a missing phrase."
+        },
+        {
+          "title": "Decide what to keep",
+          "body": "Save a short list of unresolved questions with your AI contract review. For the sample, you might ask where the referenced Schedule A can be found. The opening line mentions that schedule but the pasted sample ends with confidentiality. Keep a note of that gap. Someone reviewing only the extracted amounts could easily miss a reference to a separate document."
+        },
+        {
+          "title": "Check the copy that went into the reader",
+          "body": "Open the TXT input in a plain text editor before you compare it with a pasted copy. Look for the heading and the first line after it. A repeated page number or an extra line copied from a footer can make two otherwise similar passages look different. Our test used a file named example.txt containing the original 139 words from the sample. The file report and the pasted report carried the same five categories. The Source line recorded which input we used."
+        },
+        {
+          "title": "Read a result from the bottom up",
+          "body": "Begin with the last entry under Termination in the sample. The text starts with Client and mentions material breach. Move up one entry and you will see different wording about either party and written notice. Keep each quotation intact. If your notes say there is only one sentence about ending the agreement, a second pass from the bottom will help you catch the one you skipped."
+        },
+        {
+          "title": "Give a reviewer a way to repeat your check",
+          "body": "Save an unchanged copy before testing edits. Write down whether you opened one file or compared two versions and identify the first draft. A single review has no changed sentences section. If your colleague sees one, ask which two boxes were filled when they began. Return to a clean session and use the same input method before comparing the reports again."
         }
       ]
     },
@@ -140,6 +184,11 @@
       "id": "closing",
       "title": "Read your contract now",
       "body": "The reader is ready at the top of this page: drop your contract in and see the clauses. Unlike a summariser, this AI contract review shows the verbatim excerpt behind every finding, so you can check the source before you trust the answer. If you are weighing up your options, our [guide to ai contract review software](/compare/best-ai-contract-review-software/) compares how the leading tools handle clause extraction and source excerpts."
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Keep the two reports separate",
+      "body": "Label the first report with the two draft names. Label the second with the changed year so you can tell the files apart. Check [the pricing page](/pricing/) separately for plan details."
     }
   ],
   "faq": [
