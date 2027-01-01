@@ -9,34 +9,14 @@ import "./frame.css";
 import "./globals.css";
 import { AnalyticsTags } from "../components/AnalyticsTags";
 import { SiteEvents } from "../components/SiteEvents";
+import { Webfonts } from "../components/Webfonts";
 
-// The two web fonts (Inter for UI, Zilla Slab for display) were loaded with a
-// render-blocking <link rel="stylesheet"> to fonts.googleapis.com: a third
-// round trip on the critical path, which held first paint for seconds on a
-// cold visit. fetch() runs alongside parsing instead, and only the link it
-// appends — a stylesheet in <head> after the page has painted — re-lays the
-// text with the web font. The system stacks already in app/globals.css paint
-// immediately, so nothing waits on the network. This component renders no DOM.
-function adoptFonts() {
-  if (typeof document === "undefined") return;
-  if (document.querySelector("link[data-site-webfont]")) return;
-  const href = "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Zilla+Slab:wght@600;700&display=swap";
-  const css = fetch(href, { mode: "cors", credentials: "omit" })
-    .then((response) => (response.ok ? response.text() : ""))
-    .catch(() => "");
-  css.then((text) => {
-    if (!text) return; // Offline: the system stacks stay, nothing breaks.
-    // Only latin and latin-ext are needed; drop the other subsets so the
-    // page never fetches a font it does not use.
-    const latin = text.split("@font-face").filter((face) => /unicode-range:[^;]*(U\+0000-00FF|U\+0100-02AF)/.test(face)).map((face) => `@font-face${face}`).join("\n");
-    if (!latin) return;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.setAttribute("data-site-webfont", "lato-zilla");
-    link.textContent = latin;
-    document.head.appendChild(link);
-  });
-}
+// Webfonts (IBM Plex Sans body, Zilla Slab headings — the recipe's families)
+// are loaded non-render-blocking by PageRenderer: each font CSS is preloaded
+// in <head> and promoted to a stylesheet on load, with display=swap and the
+// recipe's system stacks painting first. The old adoptFonts() client fetch
+// (Lato + Zilla Slab, families the recipe never uses) is gone: one mechanism,
+// no duplicate font CSS, and first paint never waits on fonts.googleapis.com.
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -49,6 +29,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // first-party /api/_site/events path (no independent countPageView /
   // sendBeacon beacons), stamps the rendered version and marks webdriver
   // probes, and keeps GPC/DNT and consent-gated measurement intact.
-  adoptFonts();
-  return <><AnalyticsTags /><SiteEvents />{children}</>;
+  return <><AnalyticsTags /><SiteEvents /><Webfonts />{children}</>;
 }
