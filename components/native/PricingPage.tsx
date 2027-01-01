@@ -4,22 +4,14 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import inline from "./inline";
 import CheckoutNotice from "./CheckoutNotice";
 import RestorePurchase from "@/components/RestorePurchase";
+import PlanSizePicker, { type PlanSize } from "@/components/native/PlanSizePicker";
 
 type PlanItem = { title: string; body: string; badge?: string; price?: string; period?: string };
 
-// The checkout applies this site's live offer —
-// Plus's first month at $1 for first-time customers — never a typed code.
-// Paid tiers take checkout: each tier's own /api/pay/checkout link, matched by
-// plan identity (not by title), so a card title change never breaks the lookup.
-// A monthly/annual toggle only switches which set shows; both sets render.
-function checkoutFor(title: string): { plan: string; label: string } | null {
-  if (/single\s*review/i.test(title)) return { plan: "single-review", label: "Buy Single Review" };
-  if (/plus/i.test(title)) {
-    if (/year/i.test(title)) return { plan: "plus-annual", label: "Get Plus yearly" };
-    return { plan: "plus", label: "Get Plus — $1 first month" };
-  }
-  return null;
-}
+// Paid tiers take checkout: each tier's own /api/pay/checkout link. Plus lists
+// its monthly and yearly sizes as selectable rows; the column keeps one buy
+// button that follows the selected row (PlanSizePicker). The checkout applies
+// this site's live offer — Plus's first month at $1 for first-time customers.
 
 function section(content: NativeRouteProps["content"], id: string) {
   return content.sections.find((s) => s.id === id);
@@ -34,6 +26,58 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     "AI deep reviews": "1", Billing: "$19 once", "Offline reader": "Included",
     "Document upload": "Consent per review", "Reviews expire": "Never",
   };
+
+  const freeItem = items.find((i) => i.title === "Free");
+  const plusMonthly = items.find((i) => /plus/i.test(i.title) && !/year/i.test(i.title));
+  const plusYearly = items.find((i) => /plus/i.test(i.title) && /year/i.test(i.title));
+  const singleItem = items.find((i) => /single/i.test(i.title));
+
+  const plusSizes: PlanSize[] = [
+    {
+      product: "plus",
+      reviews: "10 AI deep reviews a month",
+      reviewCount: 10,
+      price: (
+        <>
+          <span className="acr-plan-size__amount">$1</span> first month, then $12/month
+        </>
+      ),
+      priceUsd: 12,
+      perReview: "$1.20 per review",
+      perReviewUsd: 1.2,
+      note: plusMonthly?.period,
+    },
+    {
+      product: "plus-annual",
+      reviews: "10 AI deep reviews a month",
+      reviewCount: 10,
+      price: (
+        <>
+          <span className="acr-plan-size__amount">$120</span> /year
+        </>
+      ),
+      priceUsd: 120,
+      perReview: "$1.00 per review",
+      perReviewUsd: 1,
+      note: [plusYearly?.body, plusYearly?.period].filter(Boolean).join(" "),
+    },
+  ];
+
+  const singleSizes: PlanSize[] = [
+    {
+      product: "single-review",
+      reviews: "1 AI deep review",
+      reviewCount: 1,
+      price: (
+        <>
+          <span className="acr-plan-size__amount">$19</span> once
+        </>
+      ),
+      priceUsd: 19,
+      perReview: "$19 per review",
+      perReviewUsd: 19,
+    },
+  ];
 
   return (
     <div className="acr-page">
@@ -51,39 +95,39 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="ss-container">
             <h2 className="acr-h2">{plans?.title}</h2>
             <p className="acr-smallprint">{inline(plans?.body ?? "", "plans")}</p>
-            <Plans periods={{ month: "Monthly", year: "Yearly" }}>
-              {items.map((item) => {
-                const paid = checkoutFor(item.title);
-                const plus = item.title.startsWith("Plus");
-                const yearly = item.title.includes("yearly");
-                const [amount, period] = (item.price ?? "").split("/");
-                return (
-                  <article key={item.title} className="ss-plan" data-billing={plus ? yearly ? "year" : "month" : undefined}>
-                    {/* QA taste-eyebrow: the "Recommended" label above $12 was deleted; "our most popular plan" stays in the card's supporting sentence (pricing.json). */}
-                    <h3>{plus ? "Plus" : item.title}</h3>
-                    <p className="ss-plan-price">
-                      <span className="ss-plan-amount">{amount}</span>
-                      {plus && !yearly && <s className="ss-plan-was">$12/month</s>}
-                      <span className="ss-plan-period">{period ? "/ " + period : plus ? undefined : item.period}</span>
-                    </p>
-                    <p className="plan-terms">{plus ? item.period : paid ? "One review. No renewal." : "Read on this device"}</p>
-                    <p>{inline(item.body, "plan-" + item.title)}</p>
-                    {plus && !yearly && <p>Cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>}
-                    {paid && paid.plan ? (
-                      <a
-                        className="acr-btn"
-                        href={`/api/pay/checkout?plan=${paid.plan}`}
-                        data-shipsite-checkout
-                        data-product={paid.plan}
-                        data-shipsite-cta
-                        data-shipsite-moment="page"
-                      >
-                        {paid.label}
-                      </a>
-                    ) : <a className="acr-btn" href="/">Start free</a>}
-                  </article>
-                );
-              })}
+            <Plans>
+              <article className="ss-plan">
+                <h3>Free</h3>
+                <p className="ss-plan-price">
+                  <span className="ss-plan-amount">{freeItem?.price ?? "$0"}</span>
+                  <span className="ss-plan-period">{freeItem?.period}</span>
+                </p>
+                <p className="plan-terms">Read on this device</p>
+                <p>{inline(freeItem?.body ?? "", "plan-free")}</p>
+                <a className="acr-btn" href="/">Start free</a>
+              </article>
+              <article className="ss-plan">
+                {/* QA taste-eyebrow: the "Recommended" label above $12 was deleted; "our most popular plan" stays in the card's supporting sentence (pricing.json). */}
+                <h3>Plus</h3>
+                <p className="plan-terms">10 AI deep reviews a month</p>
+                <p>{inline(plusMonthly?.body ?? "", "plan-plus")}</p>
+                <p>Cancel in the billing portal before renewal. Access continues through the paid period. Cancellation doesn’t automatically refund a charge. <a href="/refund/">Refund policy</a></p>
+                <PlanSizePicker
+                  name="plus-size"
+                  sizes={plusSizes}
+                  labels={{ plus: "Get Plus — $1 first month", "plus-annual": "Get Plus yearly" }}
+                />
+              </article>
+              <article className="ss-plan">
+                <h3>Single Review</h3>
+                <p className="plan-terms">One review. No renewal.</p>
+                <p>{inline(singleItem?.body ?? "", "plan-single")}</p>
+                <PlanSizePicker
+                  name="single-size"
+                  sizes={singleSizes}
+                  labels={{ "single-review": "Buy Single Review" }}
+                />
+              </article>
             </Plans>
             <p className="acr-smallprint">
               Already subscribed?{" "}

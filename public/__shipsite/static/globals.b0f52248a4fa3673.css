@@ -656,6 +656,21 @@ body { margin: 0; }
 #plans .ss-plan > :is(a,.plan-state) { margin-top: auto; }
 #plans .ss-plan > a { display: flex; justify-content: center; align-items: center; width: 100%; color: white; }
 #plans .ss-plan > .plan-state { text-align: center; font-weight: 600; padding: 12px 0; color: var(--accent); }
+/* Size rows: each paid column lists its sizes vertically; one buy button follows the selected row. */
+#plans .acr-plan-picker { display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 0; }
+#plans .acr-plan-sizes { display: flex; flex-direction: column; gap: 10px; }
+#plans .acr-plan-size { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; min-width: 0; }
+#plans .acr-plan-size[data-selected] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#plans .acr-plan-size input { margin-top: 4px; accent-color: var(--accent); flex: none; width: 16px; height: 16px; }
+#plans .acr-plan-size:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+#plans .acr-plan-size__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#plans .acr-plan-size__reviews { font-size: 14px; font-weight: 650; }
+#plans .acr-plan-size__price { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+#plans .acr-plan-size__amount { font-size: 22px; font-weight: 650; letter-spacing: -.02em; color: var(--accent); }
+#plans .acr-plan-size__price s { color: var(--muted, #4c5560); font-weight: 500; }
+#plans .acr-plan-size__unit { font-size: 13px; font-weight: 600; color: var(--accent); }
+#plans .acr-plan-size__note { font-size: 12.5px; line-height: 1.45; color: var(--muted, #4c5560); overflow-wrap: anywhere; }
+#plans .acr-plan-picker .acr-btn { margin-top: auto; width: 100%; }
 #plans:has(.ss-plans-wrap) + section table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
 #plans:has(.ss-plans-wrap) + section :is(th,td) { text-align: left; padding: 14px; font-size: 15px; line-height: 1.5; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
 #plans:has(.ss-plans-wrap) + section thead th { background: var(--surface-alt); color: inherit; }
