@@ -578,9 +578,9 @@ body { margin: 0; }
 .acr-page .acr-row--compare .acr-table__caption { padding: 0 0 14px; }
 .acr-page .acr-row--compare .acr-table :is(th,td) { line-height: 1.5; }
 .acr-page .acr-row--compare .acr-table :is(th,td):first-child { overflow-wrap: normal; }
-.acr-page .acr-shell.acr-deep { margin-block: 16px; padding-inline: 0; text-align: left; }
+.acr-page .acr-shell.acr-deep { margin-block: 16px; padding-block: clamp(28px, 3.5vw, 44px); padding-inline: 0; text-align: left; }
 .acr-page .acr-shell.acr-deep .acr-prose { display: grid; margin-inline: 0; width: 100%; max-width: none; }
-.acr-page .acr-shell.acr-deep .acr-prose :is(h2,p) { margin: 0; max-width: none; }
+.acr-page .acr-shell.acr-deep .acr-prose :is(h2,p) { margin: 28px 0 0; max-width: none; }
 .acr-page .acr-shell.acr-deep h2 { padding-inline-start: clamp(20px, 4vw, 40px); }
 .acr-page .acr-shell.acr-deep .acr-prose .acr-deep__table { grid-column: 1 / -1; }
 .acr-page .acr-shell.acr-deep p { padding-inline-end: clamp(20px, 4vw, 40px); }

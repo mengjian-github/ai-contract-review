@@ -207,7 +207,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   <span className="acr-boundary__tag" aria-hidden="true" />
                   <div>
                     <h3>{it.title}</h3>
-                    <p>{inline(it.body ?? "", it.title)}</p>
+                    <ScanProse text={it.body ?? ""} keyBase={it.title ?? "boundary"} />
                   </div>
                 </div>
               ))}
