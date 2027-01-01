@@ -34,10 +34,10 @@ export interface DiffRow {
   after?: string;
 }
 
-const amountPattern = /(?:[$£€¥₹]\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|EUR|euros?|GBP|pounds?)\b)/i;
+export const amountPattern =/(?:[$£€¥₹]\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|EUR|euros?|GBP|pounds?)\b)/i;
 const paymentPattern = /\b(?:payment|payments|payable|invoice|invoices|invoiced|billing|billed|fee|fees|deposit|due|net\s*\d+|late\s+(?:fee|payment)|remuneration|compensation|retainer)\b/i;
 const month = "(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)";
-const datePattern = new RegExp(`(?:\\b${month}\\.?(?:\\s+\\d{1,2}(?:st|nd|rd|th)?,?)?\\s+\\d{4}\\b|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${month}\\.?\\s+\\d{4}\\b|\\b\\d{4}-\\d{1,2}-\\d{1,2}\\b|\\b\\d{1,2}[\\/]\\d{1,2}[\\/]\\d{2,4}\\b)`, "i");
+export const datePattern =new RegExp(`(?:\\b${month}\\.?(?:\\s+\\d{1,2}(?:st|nd|rd|th)?,?)?\\s+\\d{4}\\b|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+${month}\\.?\\s+\\d{4}\\b|\\b\\d{4}-\\d{1,2}-\\d{1,2}\\b|\\b\\d{1,2}[\\/]\\d{1,2}[\\/]\\d{2,4}\\b)`, "i");
 const renewalPattern = /\b(?:auto(?:matic(?:ally)?)?[ -]?renew\w*|automatic\s+renewal|renewal|renews?|evergreen|successive\s+(?:terms?|periods?)|extend(?:s|ed|ing)?\s+(?:automatically|for\s+(?:an?|successive|additional)))\b/i;
 const renewalUnlessPattern = /\bunless\b[\s\S]{0,180}\b(?:terminat\w+|cancel\w*|non-?renew\w*)\b/i;
 const terminationPattern = /\b(?:terminat\w+|cancel(?:lation|lations|led|ling|ing)?|notice\s+period|end(?:s|ing)?\s+(?:this\s+)?(?:agreement|contract)|expir(?:es|ed|ation|y))\b/i;

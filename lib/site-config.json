@@ -78,7 +78,7 @@
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact AI Contract Review",
-      "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question, through the form on this page.",
+      "description": "Write to AI Contract Review about a result that looks wrong, a missing feature, or a billing or privacy question — through the form on this page.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -164,7 +164,7 @@
       "title": "AI Contract Review | Cookie Policy",
       "description": "How AI Contract Review uses essential browser storage for sign-in and checkout while keeping the free editor free of tracking cookies.",
       "index": false,
-      "canonical": "/https://site.example/cookies/",
+      "canonical": "/cookies/",
       "navLabel": "AI Contract Review | Cookie Policy",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -191,7 +191,7 @@
       "title": "AI Contract Review | Refund and Cancellation Policy",
       "description": "How AI Contract Review handles Plus cancellation, Single Review purchases, failed paid reviews and refund requests.",
       "index": false,
-      "canonical": "/https://site.example/refund/",
+      "canonical": "/refund/",
       "navLabel": "AI Contract Review | Refund and Cancellation Policy",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -234,6 +234,18 @@
       "routeArchetype": "article_guide",
       "lastModified": "2026-12-31",
       "canonical": "/compare/best-ai-contract-review-software/"
+    },
+    {
+      "id": "contract-analyzer-110-kd27",
+      "path": "/contract-analyzer-110-kd27/",
+      "contentKey": "contract-analyzer-110-kd27",
+      "title": "Contract Analyzer: Key Clauses, Checked Against the Source | AI Contract Review",
+      "description": "Analyze a contract into five clause groups and check every amount, date and clause number against the original text — with a full sample contract, its reader output and a two-version comparison.",
+      "index": true,
+      "navLabel": "Contract analyzer",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-30",
+      "canonical": "/contract-analyzer-110-kd27/"
     }
   ],
   "nav": [
@@ -1107,6 +1119,10 @@
         {
           "label": "Auto-renewal clause explained",
           "href": "/guides/auto-renewal-clause/"
+        },
+        {
+          "label": "Contract analyzer",
+          "href": "/contract-analyzer-110-kd27/"
         },
         {
           "label": "Best AI contract review software",

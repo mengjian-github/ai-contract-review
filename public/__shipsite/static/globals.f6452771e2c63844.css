@@ -253,6 +253,8 @@
 .reader-source-close { border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 14px; cursor: pointer; min-height: 44px; padding: 8px; }
 .reader-source-text { margin: 12px 0 0; padding: 14px; background: var(--surface); border-radius: 8px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; }
 .reader-source-text mark { background: var(--accent-soft, #F2D5E0); color: var(--text); border-radius: 3px; }
+.acr-copy-sample { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.acr-copy-sample__status { color: var(--muted); font-size: 14px; }
 .reader-clauses { display: flex; flex-direction: column; gap: 16px; }
 .reader-group h3 { font-size: 18px; margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .reader-group-count { font-family: var(--body-font); font-size: 13px; font-weight: 600; color: var(--on-accent); background: var(--accent); border-radius: 10px; padding: 1px 8px; }

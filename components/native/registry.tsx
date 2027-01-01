@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import GuidePage from "./GuidePage";
 import CompareGuidePage from "./CompareGuidePage";
+import ContractAnalyzerPage from "./ContractAnalyzerPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/guides/auto-renewal-clause/": GuidePage,
   "/compare/best-ai-contract-review-software/": CompareGuidePage,
+  "/contract-analyzer-110-kd27/": ContractAnalyzerPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
