@@ -125,7 +125,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // content.ctas; a self-referencing href becomes the in-page #tool anchor
   // the closing link already uses.
   const primaryCta = c.ctas?.find((cta) => cta.primary) ?? c.ctas?.[0];
-  const heroCtaHref = primaryCta && primaryCta.href !== route.path && primaryCta.href !== "/" ? primaryCta.href : "#tool";
+  const heroCtaHref = primaryCta && primaryCta.href !== "/" ? primaryCta.href : "#tool";
   const deep = section("ai-deep-review");
   const deepTable = deep?.table;
 
