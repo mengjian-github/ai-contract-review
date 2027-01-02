@@ -115,8 +115,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       };
     }>;
     faq?: Array<{ question: string; answer: string }>;
+    ctas?: Array<{ label: string; href: string; primary?: boolean }>;
   };
   const section = (id: string) => c.sections.find((s) => s.id === id);
+  // The patrol (chg: dead click on the hero at 6s) showed the hero had no
+  // interactive element until the bottom of the page. The primary CTA is a
+  // server-rendered native anchor, so it is clickable as soon as its text is
+  // readable — no hydration or slow script involved. Its owner copy stays in
+  // content.ctas; a self-referencing href becomes the in-page #tool anchor
+  // the closing link already uses.
+  const primaryCta = c.ctas?.find((cta) => cta.primary) ?? c.ctas?.[0];
+  const heroCtaHref = primaryCta && primaryCta.href !== "/" ? primaryCta.href : "#tool";
   const deep = section("ai-deep-review");
   const deepTable = deep?.table;
 
@@ -126,6 +135,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main-content">
         <div className="acr-shell acr-home-hero">
           <h1>{c.h1}</h1>
+          {primaryCta && (
+            <p className="acr-hero-cta">
+              <a className="acr-tool-link" href={heroCtaHref}>{primaryCta.label}</a>
+            </p>
+          )}
         </div>
         <div className="acr-shell acr-tool-band">
           <div className="acr-tool-area" id="tool">
